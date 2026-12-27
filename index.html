@@ -2099,7 +2099,7 @@
     return d;
   }
 
-  function sparkSvg(values, w = 60, h = 26, i = 0) {
+  function sparkSvg(values, w = 60, h = 26, i = 0, pct = null) {
     if (!Array.isArray(values) || values.length < 2) return "";
     const min = Math.min(...values);
     const max = Math.max(...values);
@@ -2112,7 +2112,9 @@
     const d = smoothPath(pts);
     const first = values[0];
     const last = values[values.length - 1];
-    const dir = last > first ? " spark-up" : last < first ? " spark-down" : "";
+    const dir = (typeof pct === "number" && !isNaN(pct))
+      ? (pct > 0 ? " spark-up" : pct < 0 ? " spark-down" : "")
+      : (last > first ? " spark-up" : last < first ? " spark-down" : "");
     return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true" style="--i:${Math.min(i, 10)}"><path class="spark-line${dir}" pathLength="1" d="${d}"></path></svg>`;
   }
 
@@ -2199,7 +2201,7 @@
         const c = fmtChg(r.change_pct);
         pctHtml = `<span class="tile-pct ${c.cls} num">${c.text}</span>`;
         if (Array.isArray(r.spark) && r.spark.length > 1) {
-          sparkHtml = sparkSvg(r.spark, 100, 22, idx);
+          sparkHtml = sparkSvg(r.spark, 100, 22, idx, r.change_pct);
         }
       }
       return `<div class="tile" data-asset="${q.id}">
@@ -2887,7 +2889,7 @@
   // ---------- Service worker (offline app shell) ----------
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then(reg => reg.update()).catch(() => {});
     });
   }
 })();

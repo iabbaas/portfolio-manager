@@ -1,10 +1,11 @@
 /* Offline app-shell service worker for «مدیریت دارایی» (static PWA).
- * Shell assets are served cache-first (with silent background refresh);
- * external market APIs are never intercepted or cached. */
-const CACHE_NAME = "darayi-shell-v2";
+ * HTML document is network-first (with cache fallback offline) so updates show
+ * up immediately; other shell assets are cache-first with background refresh.
+ * External market APIs are never intercepted or cached. */
+const CACHE_NAME = "darayi-shell-v3";
 const SHELL_ASSETS = [
   "./",
-  "./index.html",
+  "./index.html?v=3",
   "./manifest.json",
   "./fonts/Vazirmatn-Regular.ttf",
   "./fonts/Vazirmatn-Medium.ttf",
@@ -14,11 +15,12 @@ const SHELL_ASSETS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];
+const INDEX_URL = new URL("./index.html", self.registration.scope).href;
 
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(SHELL_ASSETS))
+      .then(cache => cache.addAll(SHELL_ASSETS.map(u => new Request(u, { cache: "reload" }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -41,11 +43,29 @@ self.addEventListener("fetch", event => {
   } catch (e) {
     return;
   }
-  // External requests (nerkhara.com, data-api.binance.vision, api.coingecko.com, ...):
-  // leave untouched so they go straight to the network.
+  // External requests: leave untouched so they go straight to the network.
   if (url.origin !== self.location.origin) return;
 
-  // Same-origin shell assets: cache-first, then network, then cached index fallback.
+  const isDoc = req.mode === "navigate" || req.destination === "document" ||
+    url.pathname === "/portfolio-manager/" || url.pathname.endsWith("/index.html");
+
+  if (isDoc) {
+    // Network-first for the app document (bypass HTTP cache), fall back to cache offline.
+    event.respondWith(
+      fetch(req, { cache: "no-cache" }).then(res => {
+        if (res && res.ok && res.type === "basic") {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(INDEX_URL, copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() =>
+        caches.match(INDEX_URL, { ignoreSearch: true }).then(cached => cached || Response.error())
+      )
+    );
+    return;
+  }
+
+  // Other same-origin shell assets: cache-first, refresh silently in background.
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then(cached => {
       const networkUpdate = fetch(req).then(res => {
@@ -57,17 +77,10 @@ self.addEventListener("fetch", event => {
       }).catch(() => null);
 
       if (cached) {
-        // Refresh the cached copy silently in the background.
         event.waitUntil(networkUpdate.catch(() => {}));
         return cached;
       }
-      return networkUpdate.then(res => {
-        if (res) return res;
-        if (req.mode === "navigate") {
-          return caches.match("./index.html").then(fallback => fallback || Response.error());
-        }
-        return Response.error();
-      });
+      return networkUpdate.then(res => res || Response.error());
     })
   );
 });
