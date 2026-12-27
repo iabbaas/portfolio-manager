@@ -74,6 +74,7 @@
     --toast-fg: #FFFFFF;
     --nav-shadow: 0 10px 30px rgba(17, 18, 20, 0.12), 0 1px 2px rgba(17, 18, 20, 0.06);
     --sheet-shadow: 0 -10px 44px rgba(10, 12, 16, 0.18);
+    --card-shadow: 0 1px 2px rgba(17, 18, 20, 0.04), 0 6px 16px rgba(17, 18, 20, 0.06);
     --r-card: 22px;
     --r-inner: 14px;
     --r-pill: 999px;
@@ -108,6 +109,7 @@
       --toast-fg: #111214;
       --nav-shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
       --sheet-shadow: 0 -10px 44px rgba(0, 0, 0, 0.5);
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 20px rgba(0, 0, 0, 0.35);
     }
   }
 
@@ -366,6 +368,7 @@
     padding: 11px 12px 10px;
     min-width: 0;
     overflow: hidden;
+    box-shadow: var(--card-shadow);
   }
   .tile-top {
     display: flex;
@@ -437,7 +440,7 @@
   .btn .glyph { width: 18px; height: 18px; }
   .btn-primary { flex: 1; background: var(--key); color: var(--on-key); }
   .btn-primary:active { opacity: .86; }
-  .btn-secondary { flex: 1; background: var(--card); color: var(--text); }
+  .btn-secondary { flex: 1; background: var(--card); color: var(--text); box-shadow: var(--card-shadow); }
   .btn-secondary:active { background: var(--fill); }
   .btn-fill { background: var(--fill); color: var(--text); }
   .btn-fill:active { opacity: .78; }
@@ -451,6 +454,7 @@
     background: var(--card);
     border-radius: var(--r-card);
     padding: 18px;
+    box-shadow: var(--card-shadow);
   }
   .card + .card { margin-top: 12px; }
   .card-head {
@@ -639,6 +643,7 @@
     padding: 0 16px;
     border-radius: var(--r-pill);
     background: var(--card);
+    box-shadow: var(--card-shadow);
     color: var(--text);
     font-size: 13px;
     font-weight: 500;
@@ -648,7 +653,7 @@
     white-space: nowrap;
     flex: none;
   }
-  .card .chip { background: var(--fill); }
+  .card .chip { background: var(--fill); box-shadow: none; }
   .chip:active { background: var(--fill); }
   .chip.active {
     background: var(--key);
@@ -750,13 +755,14 @@
     height: 48px;
     border-radius: var(--r-pill);
     background: var(--card);
+    box-shadow: var(--card-shadow);
     padding: 0 44px 0 18px;
     font-size: 14px;
     color: var(--text);
     transition: box-shadow 160ms ease-out;
   }
   .search-input::placeholder { color: var(--faint); }
-  .search-input:focus { box-shadow: 0 0 0 2px var(--accent); }
+  .search-input:focus { box-shadow: var(--card-shadow), 0 0 0 2px var(--accent); }
 
   .chips-scroll {
     display: flex;
