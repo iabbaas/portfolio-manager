@@ -894,14 +894,14 @@
   .bottom-nav {
     position: fixed;
     left: 50%;
-    bottom: max(6px, calc(env(safe-area-inset-bottom) - 16px));
+    bottom: 0;
     transform: translateX(-50%);
     width: calc(100% - 32px);
     max-width: 400px;
     z-index: 30;
     display: flex;
-    padding: 5px;
-    border-radius: var(--r-pill);
+    padding: 5px 5px calc(5px + env(safe-area-inset-bottom));
+    border-radius: 28px 28px 20px 20px;
     background: var(--nav-bg);
     -webkit-backdrop-filter: blur(24px) saturate(1.6);
     backdrop-filter: blur(24px) saturate(1.6);
@@ -910,7 +910,7 @@
   .nav-thumb {
     position: absolute;
     top: 5px;
-    bottom: 5px;
+    bottom: calc(5px + env(safe-area-inset-bottom));
     right: 5px;
     width: calc((100% - 10px) / 3);
     border-radius: var(--r-pill);
