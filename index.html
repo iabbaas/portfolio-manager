@@ -1374,6 +1374,26 @@
   </div>
 </div>
 
+<!-- VOICE COMMAND SHEET -->
+<div class="backdrop" id="voiceBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <h3 class="sheet-title">دستور صوتی</h3>
+      <button type="button" class="sheet-close" id="voiceClose" aria-label="بستن">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <p style="margin:0 0 12px;color:var(--quiet);font-size:13.5px;line-height:1.7">
+      روی دکمه‌ی میکروفن کیبورد بزن و بگو؛ مثلاً «ده دلار اضافه کن» یا «نیم گرم طلای ۲۴ عیار اضافه کن».
+    </p>
+    <input type="text" class="search-input" id="voiceText" placeholder="مثلاً: ده دلار اضافه کن" autocomplete="off" enterkeyhint="done" style="padding-right:18px" />
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-fill" style="flex:1" id="voiceCancel">انصراف</button>
+      <button type="button" class="btn btn-primary" style="flex:1" id="voiceSubmit">ثبت</button>
+    </div>
+  </div>
+</div>
+
 <!-- CONFIRM CLEAR MODAL -->
 <div class="backdrop" id="confirmBackdrop">
   <div class="sheet" role="dialog" aria-modal="true">
@@ -2945,55 +2965,22 @@
     showToast((r ? r.name : (meta ? meta.name : found.id)) + " اضافه شد");
   }
 
-  function startVoice() {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
-      showToast("این مرورگر دستور صوتی را پشتیبانی نمی‌کند");
-      return;
-    }
-    const btn = $("btnVoice");
-    if (voiceListening) {
-      try { if (voiceRec) voiceRec.stop(); } catch (e) {}
-      return;
-    }
-    try {
-      voiceRec = new SR();
-    } catch (e) {
-      showToast("دستور صوتی شروع نشد");
-      return;
-    }
-    voiceRec.lang = "fa-IR";
-    voiceRec.continuous = false;
-    voiceRec.interimResults = false;
-    voiceRec.maxAlternatives = 1;
-    voiceListening = true;
-    btn.classList.add("listening");
-    btn.setAttribute("aria-pressed", "true");
-    showToast("بگو چی اضافه کنم");
-    voiceRec.onresult = ev => {
-      let said = "";
-      for (let i = 0; i < ev.results.length; i++) {
-        if (ev.results[i][0]) said += ev.results[i][0].transcript + " ";
-      }
-      handleVoiceText(said);
-    };
-    voiceRec.onerror = ev => {
-      const err = ev && ev.error;
-      if (err === "not-allowed" || err === "service-not-allowed") showToast("اجازه میکروفن را بدهید");
-      else if (err === "no-speech") showToast("چیزی نشنیدم، دوباره بگو");
-      else if (err === "network") showToast("برای تشخیص گفتار اینترنت لازم است");
-    };
-    voiceRec.onend = () => {
-      voiceListening = false;
-      btn.classList.remove("listening");
-      btn.setAttribute("aria-pressed", "false");
-    };
-    try {
-      voiceRec.start();
-    } catch (e) {
-      voiceListening = false;
-      btn.classList.remove("listening");
-    }
+  function openVoiceSheet() {
+    const inp = $("voiceText");
+    inp.value = "";
+    $("voiceBackdrop").classList.add("open");
+    setTimeout(() => { try { inp.focus(); } catch (e) {} }, 180);
+  }
+
+  function closeVoiceSheet() {
+    $("voiceBackdrop").classList.remove("open");
+  }
+
+  function submitVoiceSheet() {
+    const val = ($("voiceText").value || "").trim();
+    if (!val) { showToast("اول دستور را بگویید"); return; }
+    closeVoiceSheet();
+    handleVoiceText(val);
   }
 
   // ---------- Wire events ----------
@@ -3018,7 +3005,12 @@
     renderHeroAndPortfolio();
   });
 
-  $("btnVoice").addEventListener("click", startVoice);
+  $("btnVoice").addEventListener("click", openVoiceSheet);
+  $("voiceClose").addEventListener("click", closeVoiceSheet);
+  $("voiceCancel").addEventListener("click", closeVoiceSheet);
+  $("voiceBackdrop").addEventListener("click", e => { if (e.target === $("voiceBackdrop")) closeVoiceSheet(); });
+  $("voiceSubmit").addEventListener("click", submitVoiceSheet);
+  $("voiceText").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submitVoiceSheet(); } });
   $("btnRefresh").addEventListener("click", () => refreshRates(true));
   $("btnAddAsset").addEventListener("click", () => openAssetSheet(null, null));
   $("btnQuickSnapshot").addEventListener("click", saveSnapshot);
