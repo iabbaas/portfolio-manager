@@ -2,7 +2,7 @@
  * HTML document is network-first (with cache fallback offline) so updates show
  * up immediately; other shell assets are cache-first with background refresh.
  * External market APIs are never intercepted or cached. */
-const CACHE_NAME = "darayi-shell-v4";
+const CACHE_NAME = "darayi-shell-v5";
 const SHELL_ASSETS = [
   "./",
   "./index.html?v=3",
@@ -13,7 +13,47 @@ const SHELL_ASSETS = [
   "./fonts/Vazirmatn-Bold.ttf",
   "./icons/icon-180.png",
   "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./icons/icon-512.png",
+  "./icons/assets/gold-18k.svg",
+  "./icons/assets/gold-24k.svg",
+  "./icons/assets/gold-mesghal.svg",
+  "./icons/assets/coin-emami.svg",
+  "./icons/assets/coin-bahar-azadi.svg",
+  "./icons/assets/coin-half.svg",
+  "./icons/assets/coin-quarter.svg",
+  "./icons/assets/coin-gram.svg",
+  "./icons/assets/silver-999.svg",
+  "./icons/assets/xau.svg",
+  "./icons/assets/xag.svg",
+  "./icons/assets/usd.svg",
+  "./icons/assets/usdt.svg",
+  "./icons/assets/eur.svg",
+  "./icons/assets/gbp.svg",
+  "./icons/assets/aed.svg",
+  "./icons/assets/cad.svg",
+  "./icons/assets/aud.svg",
+  "./icons/assets/chf.svg",
+  "./icons/assets/try.svg",
+  "./icons/assets/cny.svg",
+  "./icons/assets/kwd.svg",
+  "./icons/assets/sar.svg",
+  "./icons/assets/qar.svg",
+  "./icons/assets/omr.svg",
+  "./icons/assets/jpy.svg",
+  "./icons/assets/btc.svg",
+  "./icons/assets/eth.svg",
+  "./icons/assets/sol.svg",
+  "./icons/assets/bnb.svg",
+  "./icons/assets/xrp.svg",
+  "./icons/assets/ton.svg",
+  "./icons/assets/paxg.svg",
+  "./icons/assets/trx.svg",
+  "./icons/assets/doge.svg",
+  "./icons/assets/ada.svg",
+  "./icons/assets/dot.svg",
+  "./icons/assets/ltc.svg",
+  "./icons/assets/bch.svg",
+  "./icons/assets/irt.svg"
 ];
 const INDEX_URL = new URL("./index.html", self.registration.scope).href;
 

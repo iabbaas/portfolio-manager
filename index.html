@@ -487,33 +487,24 @@
   .asset-ico {
     width: 36px;
     height: 36px;
-    border-radius: 11px;
+    border-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex: none;
     overflow: hidden;
+    background: var(--fill);
+    color: var(--quiet);
   }
-  .asset-ico.gold { background: var(--amber-bg); color: var(--amber); }
-  .asset-ico.fiat { background: var(--accent-soft); color: var(--accent); }
-  .asset-ico.crypto { background: var(--fill); color: var(--text); }
-  .asset-ico.custom { background: var(--fill); color: var(--quiet); }
-  .asset-ico svg {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.9;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .asset-ico img {
+    width: 100%;
+    height: 100%;
     display: block;
+    object-fit: cover;
   }
   .asset-ico .ico-txt { font-size: 13px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; }
-  .asset-ico .ico-fa { font-size: 11px; letter-spacing: 0; }
-  .tile .asset-ico { width: 20px; height: 20px; border-radius: 6px; }
-  .tile .asset-ico svg { width: 13px; height: 13px; stroke-width: 2.1; }
+  .tile .asset-ico { width: 20px; height: 20px; }
   .tile .asset-ico .ico-txt { font-size: 9px; }
-  .tile .asset-ico .ico-fa { font-size: 7.5px; }
 
   /* ---------- Rows (holdings & markets) ---------- */
   .list { display: flex; flex-direction: column; }
@@ -2177,44 +2168,15 @@
     return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true" style="--i:${Math.min(i, 10)}"><path class="spark-line${dir}" pathLength="1" d="${d}"></path></svg>`;
   }
 
-  const FIAT_MARKS = {
-    usd: ["$", 0], eur: ["€", 0], gbp: ["£", 0], aed: ["د.إ", 1], cad: ["C$", 0], aud: ["A$", 0],
-    chf: ["₣", 0], try: ["₺", 0], cny: ["¥", 0], kwd: ["د.ك", 1], sar: ["ر.س", 1],
-    qar: ["ر.ق", 1], omr: ["ر.ع", 1], jpy: ["¥", 0], irt: ["ت", 0]
-  };
-  const CRYPTO_MARKS = {
-    usdt: "₮", btc: "₿", eth: "Ξ", sol: "◎", bnb: "B", xrp: "X", ton: "◈",
-    paxg: "Au", trx: "T", doge: "Ð", ada: "₳", dot: "●", ltc: "Ł", bch: "₿"
-  };
-  const INGOT_SVG = '<svg viewBox="0 0 24 24"><path d="M4.2 17.6 6.4 10.6h11.2l2.2 7z"/><path d="M9.4 14.1h5.2"/></svg>';
-  const COIN_SVG = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.1"/></svg>';
-  const SILVER_SVG = '<svg viewBox="0 0 24 24"><path d="M4.2 17.6 6.4 10.6h11.2l2.2 7z"/><path d="M9.4 14.1h5.2"/><path d="M12 13.6v2"/></svg>';
+  const ICON_IDS = new Set(["gold-18k","gold-24k","gold-mesghal","coin-emami","coin-bahar-azadi","coin-half","coin-quarter","coin-gram","silver-999","xau","xag","usd","usdt","eur","gbp","aed","cad","aud","chf","try","cny","kwd","sar","qar","omr","jpy","btc","eth","sol","bnb","xrp","ton","paxg","trx","doge","ada","dot","ltc","bch","irt"]);
 
   function assetIconHtml(id, category) {
     const mid = id || "";
-    const r = state.ratesMap && state.ratesMap[mid];
-    const meta = (typeof ASSET_META !== "undefined" && ASSET_META.find(m => m.id === mid)) || null;
-    const cat = category || (r && r.category) || (meta && meta.category) || "custom";
-    let cls = "custom", inner = "";
-    if (cat === "gold") {
-      cls = "gold";
-      if (mid === "silver-999") inner = SILVER_SVG;
-      else if (mid.indexOf("coin") === 0) inner = COIN_SVG;
-      else if (mid === "xau" || mid === "xag") inner = '<span class="ico-txt">oz</span>';
-      else inner = INGOT_SVG;
-    } else if (cat === "crypto") {
-      cls = "crypto";
-      const mark = CRYPTO_MARKS[mid] || mid.toUpperCase().slice(0, 3);
-      inner = `<span class="ico-txt">${escapeHtml(mark)}</span>`;
-    } else if (cat === "fiat" || cat === "cash") {
-      cls = "fiat";
-      const fm = FIAT_MARKS[mid];
-      if (fm) inner = `<span class="ico-txt${fm[1] ? " ico-fa" : ""}">${fm[0]}</span>`;
-      else inner = `<span class="ico-txt">${escapeHtml(mid.toUpperCase().slice(0, 2))}</span>`;
-    } else {
-      inner = `<span class="ico-txt">${escapeHtml((mid || "C").toUpperCase().slice(0, 2))}</span>`;
+    if (ICON_IDS.has(mid)) {
+      return `<span class="asset-ico" aria-hidden="true"><img src="icons/assets/${mid}.svg" alt="" loading="lazy" decoding="async"></span>`;
     }
-    return `<span class="asset-ico ${cls}" aria-hidden="true">${inner}</span>`;
+    const mark = (mid || "C").toUpperCase().slice(0, 2);
+    return `<span class="asset-ico" aria-hidden="true"><span class="ico-txt">${escapeHtml(mark)}</span></span>`;
   }
 
   // ---------- Renderers ----------
