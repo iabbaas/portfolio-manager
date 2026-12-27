@@ -584,6 +584,8 @@
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
   }
+  .spark-line.spark-up { stroke: var(--green); }
+  .spark-line.spark-down { stroke: var(--red); }
   .view.enter .spark-line {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
@@ -892,7 +894,7 @@
   .bottom-nav {
     position: fixed;
     left: 50%;
-    bottom: calc(12px + env(safe-area-inset-bottom));
+    bottom: calc(4px + env(safe-area-inset-bottom));
     transform: translateX(-50%);
     width: calc(100% - 32px);
     max-width: 400px;
@@ -1471,6 +1473,13 @@
   const RATES_TIMEOUT_MS = 8000;
   const SPARKS_TIMEOUT_MS = 6000;
   const SPARKS_WAIT_MS = 4500;
+  // 7-day daily history from NerkhAra (CORS-enabled) for toman-priced assets
+  const NK_HISTORY_URLS = {
+    usd: "https://nerkhara.com/api/v1/history/usd.json",
+    "gold-24k": "https://nerkhara.com/api/v1/history/gold-24k.json"
+  };
+  const HIST_SPARKS_CACHE_KEY = "cache:hist_sparks_v1";
+  const HIST_SPARKS_TTL_MS = 3 * 60 * 60 * 1000;
 
   function toNumber(val) {
     if (val === null || val === undefined || val === "") return null;
@@ -1557,9 +1566,55 @@
     return sparks;
   }
 
+  function readHistSparksCache() {
+    try {
+      const raw = localStorage.getItem(HIST_SPARKS_CACHE_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      if (!obj || typeof obj !== "object") return null;
+      if (!obj._ts || Date.now() - obj._ts > HIST_SPARKS_TTL_MS) return null;
+      return (obj.data && typeof obj.data === "object") ? obj.data : null;
+    } catch (e) { return null; }
+  }
+
+  function writeHistSparksCache(data) {
+    try {
+      localStorage.setItem(HIST_SPARKS_CACHE_KEY, JSON.stringify({ _ts: Date.now(), data: data }));
+    } catch (e) {}
+  }
+
+  async function fetchNerkharaHistorySparks() {
+    const cached = readHistSparksCache();
+    if (cached) return cached;
+    const out = {};
+    await Promise.all(Object.keys(NK_HISTORY_URLS).map(async (id) => {
+      try {
+        const data = await fetchJsonWithTimeout(NK_HISTORY_URLS[id], SPARKS_TIMEOUT_MS);
+        const pts = (data && Array.isArray(data.points)) ? data.points : [];
+        const vals = [];
+        for (const p of pts.slice(-8)) {
+          const v = Array.isArray(p) ? toNumber(p[p.length - 1]) : (p ? toNumber(p.price !== undefined ? p.price : p.value) : null);
+          if (v !== null && v > 0) vals.push(v);
+        }
+        if (vals.length < 2) return;
+        const spark = downsampleSeries(vals);
+        if (spark.length < 2) return;
+        const first = vals[0];
+        const last = vals[vals.length - 1];
+        out[id] = {
+          spark: spark,
+          spark7d_pct: first > 0 ? Math.round((((last - first) / first) * 100) * 100) / 100 : null
+        };
+      } catch (e) {}
+    }));
+    if (Object.keys(out).length > 0) writeHistSparksCache(out);
+    return out;
+  }
+
   async function fetchLiveRates() {
     // Start CoinGecko sparklines in parallel; failures never break rates.
     const sparkPromise = fetchCoinGeckoSparks().catch(() => ({}));
+    const histSparkPromise = fetchNerkharaHistorySparks().catch(() => ({}));
 
     const results = await Promise.allSettled([
       fetchJsonWithTimeout(NERKHARA_URL, RATES_TIMEOUT_MS),
@@ -1649,14 +1704,19 @@
 
     // Wait briefly for CoinGecko sparklines (optional data)
     let coinSparks = {};
+    let histSparks = {};
     try {
       const raced = await Promise.race([
-        sparkPromise,
-        new Promise(resolve => setTimeout(() => resolve({}), SPARKS_WAIT_MS))
+        Promise.all([sparkPromise, histSparkPromise]),
+        new Promise(resolve => setTimeout(() => resolve([{}, {}]), SPARKS_WAIT_MS))
       ]);
-      if (raced && typeof raced === "object") coinSparks = raced;
+      if (raced && Array.isArray(raced)) {
+        if (raced[0] && typeof raced[0] === "object") coinSparks = raced[0];
+        if (raced[1] && typeof raced[1] === "object") histSparks = raced[1];
+      }
     } catch (e) {
       coinSparks = {};
+      histSparks = {};
     }
     if (Object.keys(coinSparks).length > 0) sources.push("coingecko");
 
@@ -1711,6 +1771,11 @@
       if (sp && sp.spark && sp.spark.length) {
         item.spark = sp.spark;
         if (sp.spark7d_pct !== null && sp.spark7d_pct !== undefined) item.spark7d_pct = sp.spark7d_pct;
+      }
+      const hs = histSparks[mid];
+      if (!item.spark && hs && hs.spark && hs.spark.length) {
+        item.spark = hs.spark;
+        if (hs.spark7d_pct !== null && hs.spark7d_pct !== undefined) item.spark7d_pct = hs.spark7d_pct;
       }
       items.push(item);
     }
@@ -2045,7 +2110,10 @@
       h - pad - ((v - min) / span) * (h - pad * 2)
     ]);
     const d = smoothPath(pts);
-    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true" style="--i:${Math.min(i, 10)}"><path class="spark-line" pathLength="1" d="${d}"></path></svg>`;
+    const first = values[0];
+    const last = values[values.length - 1];
+    const dir = last > first ? " spark-up" : last < first ? " spark-down" : "";
+    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true" style="--i:${Math.min(i, 10)}"><path class="spark-line${dir}" pathLength="1" d="${d}"></path></svg>`;
   }
 
   // ---------- Renderers ----------
@@ -2114,7 +2182,7 @@
     // Key-rate ticker strip with 7d sparklines where available
     const quick = [
       { id: "usd", label: "دلار آزاد", mode: "irt" },
-      { id: "xau", label: "انس طلا", mode: "usd" },
+      { id: "gold-24k", label: "گرم طلای ۲۴ عیار", mode: "irt" },
       { id: "btc", label: "بیت‌کوین", mode: "usd" }
     ];
     $("heroTickers").innerHTML = quick.map((q, idx) => {
@@ -2124,7 +2192,7 @@
       let sparkHtml = "";
       if (r) {
         if (q.mode === "irt") {
-          priceHtml = `<div class="tile-price"><span class="num">${faNum(Math.round(r.price_irt), 0)}</span><span class="tile-unit">ت</span></div>`;
+          priceHtml = `<div class="tile-price"><span class="num">${faNum(Math.round(r.price_irt), 0)}</span><span class="tile-unit">تومان</span></div>`;
         } else {
           priceHtml = `<div class="tile-price"><span class="num">${fmtUsd(r.price_usd)}</span></div>`;
         }

@@ -1,7 +1,7 @@
 /* Offline app-shell service worker for «مدیریت دارایی» (static PWA).
  * Shell assets are served cache-first (with silent background refresh);
  * external market APIs are never intercepted or cached. */
-const CACHE_NAME = "darayi-shell-v1";
+const CACHE_NAME = "darayi-shell-v2";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
