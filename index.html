@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl" data-wide>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#F1F1EC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -113,6 +113,8 @@
     }
   }
 
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; }
+  body { touch-action: manipulation; -webkit-touch-callout: none; }
   *, *::before, *::after { box-sizing: border-box; }
 
   html {
@@ -229,12 +231,6 @@
     justify-content: center;
   }
   .icon-btn:active { background: var(--fill); }
-  .icon-btn.listening { color: var(--red); background: var(--red-bg); }
-  .icon-btn.listening .glyph { animation: micpulse 1.1s ease-in-out infinite; }
-  @keyframes micpulse {
-    0%, 100% { opacity: .5; transform: scale(.92); }
-    50% { opacity: 1; transform: scale(1.08); }
-  }
   .icon-btn.spinning .glyph { animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(-360deg); } }
 
@@ -388,7 +384,12 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
   }
+  .tile-name > span:last-child { overflow: hidden; text-overflow: ellipsis; }
   .tile-pct {
     font-size: 10.5px;
     font-weight: 600;
@@ -481,6 +482,38 @@
     font-size: 11.5px;
     color: var(--quiet);
   }
+
+  /* ---------- Asset icons ---------- */
+  .asset-ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    overflow: hidden;
+  }
+  .asset-ico.gold { background: var(--amber-bg); color: var(--amber); }
+  .asset-ico.fiat { background: var(--accent-soft); color: var(--accent); }
+  .asset-ico.crypto { background: var(--fill); color: var(--text); }
+  .asset-ico.custom { background: var(--fill); color: var(--quiet); }
+  .asset-ico svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    display: block;
+  }
+  .asset-ico .ico-txt { font-size: 13px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; }
+  .asset-ico .ico-fa { font-size: 11px; letter-spacing: 0; }
+  .tile .asset-ico { width: 20px; height: 20px; border-radius: 6px; }
+  .tile .asset-ico svg { width: 13px; height: 13px; stroke-width: 2.1; }
+  .tile .asset-ico .ico-txt { font-size: 9px; }
+  .tile .asset-ico .ico-fa { font-size: 7.5px; }
 
   /* ---------- Rows (holdings & markets) ---------- */
   .list { display: flex; flex-direction: column; }
@@ -763,7 +796,7 @@
     background: var(--card);
     box-shadow: var(--card-shadow);
     padding: 0 44px 0 18px;
-    font-size: 14px;
+    font-size: 16px;
     color: var(--text);
     transition: box-shadow 160ms ease-out;
   }
@@ -814,7 +847,7 @@
     border-radius: var(--r-inner);
     background: var(--fill);
     padding: 0 14px;
-    font-size: 15px;
+    font-size: 16px;
     color: var(--text);
     transition: box-shadow 160ms ease-out;
   }
@@ -1090,7 +1123,6 @@
 
 <!-- Inline icon sprite -->
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
-  <symbol id="glyph-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
   <symbol id="glyph-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="glyph-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
   <symbol id="glyph-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
@@ -1117,9 +1149,6 @@
       <div class="topbar-sub" id="statusLine">در حال دریافت نرخ زنده…</div>
     </div>
     <div class="topbar-actions">
-      <button type="button" class="icon-btn" id="btnVoice" aria-label="دستور صوتی" aria-pressed="false">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-mic"></use></svg>
-      </button>
       <button type="button" class="icon-btn" id="btnPrivacy" aria-label="نمایش یا مخفی کردن مبالغ" aria-pressed="false">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-eye"></use></svg>
       </button>
@@ -1374,26 +1403,6 @@
   </div>
 </div>
 
-<!-- VOICE COMMAND SHEET -->
-<div class="backdrop" id="voiceBackdrop">
-  <div class="sheet" role="dialog" aria-modal="true">
-    <div class="sheet-head">
-      <h3 class="sheet-title">دستور صوتی</h3>
-      <button type="button" class="sheet-close" id="voiceClose" aria-label="بستن">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
-      </button>
-    </div>
-    <p style="margin:0 0 12px;color:var(--quiet);font-size:13.5px;line-height:1.7">
-      روی دکمه‌ی میکروفن کیبورد بزن و بگو؛ مثلاً «ده دلار اضافه کن» یا «نیم گرم طلای ۲۴ عیار اضافه کن».
-    </p>
-    <input type="text" class="search-input" id="voiceText" placeholder="مثلاً: ده دلار اضافه کن" autocomplete="off" enterkeyhint="done" style="padding-right:18px" />
-    <div class="sheet-actions">
-      <button type="button" class="btn btn-fill" style="flex:1" id="voiceCancel">انصراف</button>
-      <button type="button" class="btn btn-primary" style="flex:1" id="voiceSubmit">ثبت</button>
-    </div>
-  </div>
-</div>
-
 <!-- CONFIRM CLEAR MODAL -->
 <div class="backdrop" id="confirmBackdrop">
   <div class="sheet" role="dialog" aria-modal="true">
@@ -1509,13 +1518,12 @@
   const RATES_TIMEOUT_MS = 8000;
   const SPARKS_TIMEOUT_MS = 6000;
   const SPARKS_WAIT_MS = 4500;
-  // 7-day daily history from NerkhAra (CORS-enabled) for toman-priced assets
-  const NK_HISTORY_URLS = {
-    usd: "https://nerkhara.com/api/v1/history/usd.json",
-    "gold-24k": "https://nerkhara.com/api/v1/history/gold-24k.json"
-  };
-  const HIST_SPARKS_CACHE_KEY = "cache:hist_sparks_v1";
-  const HIST_SPARKS_TTL_MS = 3 * 60 * 60 * 1000;
+  // 7-day daily history from NerkhAra (CORS-enabled) for gold, coins and currencies
+  const NK_HIST_IDS = ["usd", "usdt", "gold-18k", "gold-24k", "gold-mesghal",
+    "coin-emami", "coin-bahar-azadi", "coin-half", "coin-quarter", "coin-gram", "xag"];
+  const NK_HIST_ALIAS = { "silver-999": "xag" };
+  const NK_HIST_CACHE_KEY = "cache:hist_sparks_v2";
+    const HIST_SPARKS_TTL_MS = 3 * 60 * 60 * 1000;
 
   function toNumber(val) {
     if (val === null || val === undefined || val === "") return null;
@@ -1604,7 +1612,7 @@
 
   function readHistSparksCache() {
     try {
-      const raw = localStorage.getItem(HIST_SPARKS_CACHE_KEY);
+      const raw = localStorage.getItem(NK_HIST_CACHE_KEY);
       if (!raw) return null;
       const obj = JSON.parse(raw);
       if (!obj || typeof obj !== "object") return null;
@@ -1615,34 +1623,45 @@
 
   function writeHistSparksCache(data) {
     try {
-      localStorage.setItem(HIST_SPARKS_CACHE_KEY, JSON.stringify({ _ts: Date.now(), data: data }));
+      localStorage.setItem(NK_HIST_CACHE_KEY, JSON.stringify({ _ts: Date.now(), data: data }));
     } catch (e) {}
+  }
+
+  async function fetchNikHistoryOne(id) {
+    const data = await fetchJsonWithTimeout("https://nerkhara.com/api/v1/history/" + id + ".json", SPARKS_TIMEOUT_MS);
+    const pts = (data && Array.isArray(data.points)) ? data.points : [];
+    const vals = [];
+    for (const p of pts.slice(-8)) {
+      const v = Array.isArray(p) ? toNumber(p[p.length - 1]) : (p ? toNumber(p.price !== undefined ? p.price : p.value) : null);
+      if (v !== null && v > 0) vals.push(v);
+    }
+    if (vals.length < 2) return null;
+    const spark = downsampleSeries(vals);
+    if (spark.length < 2) return null;
+    const first = vals[0];
+    const last = vals[vals.length - 1];
+    return {
+      spark: spark,
+      spark7d_pct: first > 0 ? Math.round((((last - first) / first) * 100) * 100) / 100 : null
+    };
   }
 
   async function fetchNerkharaHistorySparks() {
     const cached = readHistSparksCache();
     if (cached) return cached;
     const out = {};
-    await Promise.all(Object.keys(NK_HISTORY_URLS).map(async (id) => {
-      try {
-        const data = await fetchJsonWithTimeout(NK_HISTORY_URLS[id], SPARKS_TIMEOUT_MS);
-        const pts = (data && Array.isArray(data.points)) ? data.points : [];
-        const vals = [];
-        for (const p of pts.slice(-8)) {
-          const v = Array.isArray(p) ? toNumber(p[p.length - 1]) : (p ? toNumber(p.price !== undefined ? p.price : p.value) : null);
-          if (v !== null && v > 0) vals.push(v);
-        }
-        if (vals.length < 2) return;
-        const spark = downsampleSeries(vals);
-        if (spark.length < 2) return;
-        const first = vals[0];
-        const last = vals[vals.length - 1];
-        out[id] = {
-          spark: spark,
-          spark7d_pct: first > 0 ? Math.round((((last - first) / first) * 100) * 100) / 100 : null
-        };
-      } catch (e) {}
-    }));
+    const ids = NK_HIST_IDS.slice();
+    let cursor = 0;
+    async function worker() {
+      while (cursor < ids.length) {
+        const id = ids[cursor++];
+        try {
+          const res = await fetchNikHistoryOne(id);
+          if (res) out[id] = res;
+        } catch (e) {}
+      }
+    }
+    await Promise.all([0, 0, 0, 0].map(worker));
     if (Object.keys(out).length > 0) writeHistSparksCache(out);
     return out;
   }
@@ -1808,10 +1827,14 @@
         item.spark = sp.spark;
         if (sp.spark7d_pct !== null && sp.spark7d_pct !== undefined) item.spark7d_pct = sp.spark7d_pct;
       }
-      const hs = histSparks[mid];
+      const hs = histSparks[NK_HIST_ALIAS[mid] || mid];
       if (!item.spark && hs && hs.spark && hs.spark.length) {
         item.spark = hs.spark;
         if (hs.spark7d_pct !== null && hs.spark7d_pct !== undefined) item.spark7d_pct = hs.spark7d_pct;
+      }
+      // Fiat currencies follow the USD/IRT daily path (same shape, scaled to the currency)
+      if (!item.spark && meta.category === "fiat" && mid !== "usd" && histSparks.usd && histSparks.usd.spark && histSparks.usd.spark.length) {
+        item.spark = histSparks.usd.spark;
       }
       items.push(item);
     }
@@ -2154,6 +2177,46 @@
     return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true" style="--i:${Math.min(i, 10)}"><path class="spark-line${dir}" pathLength="1" d="${d}"></path></svg>`;
   }
 
+  const FIAT_MARKS = {
+    usd: ["$", 0], eur: ["€", 0], gbp: ["£", 0], aed: ["د.إ", 1], cad: ["C$", 0], aud: ["A$", 0],
+    chf: ["₣", 0], try: ["₺", 0], cny: ["¥", 0], kwd: ["د.ك", 1], sar: ["ر.س", 1],
+    qar: ["ر.ق", 1], omr: ["ر.ع", 1], jpy: ["¥", 0], irt: ["ت", 0]
+  };
+  const CRYPTO_MARKS = {
+    usdt: "₮", btc: "₿", eth: "Ξ", sol: "◎", bnb: "B", xrp: "X", ton: "◈",
+    paxg: "Au", trx: "T", doge: "Ð", ada: "₳", dot: "●", ltc: "Ł", bch: "₿"
+  };
+  const INGOT_SVG = '<svg viewBox="0 0 24 24"><path d="M4.2 17.6 6.4 10.6h11.2l2.2 7z"/><path d="M9.4 14.1h5.2"/></svg>';
+  const COIN_SVG = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.1"/></svg>';
+  const SILVER_SVG = '<svg viewBox="0 0 24 24"><path d="M4.2 17.6 6.4 10.6h11.2l2.2 7z"/><path d="M9.4 14.1h5.2"/><path d="M12 13.6v2"/></svg>';
+
+  function assetIconHtml(id, category) {
+    const mid = id || "";
+    const r = state.ratesMap && state.ratesMap[mid];
+    const meta = (typeof ASSET_META !== "undefined" && ASSET_META.find(m => m.id === mid)) || null;
+    const cat = category || (r && r.category) || (meta && meta.category) || "custom";
+    let cls = "custom", inner = "";
+    if (cat === "gold") {
+      cls = "gold";
+      if (mid === "silver-999") inner = SILVER_SVG;
+      else if (mid.indexOf("coin") === 0) inner = COIN_SVG;
+      else if (mid === "xau" || mid === "xag") inner = '<span class="ico-txt">oz</span>';
+      else inner = INGOT_SVG;
+    } else if (cat === "crypto") {
+      cls = "crypto";
+      const mark = CRYPTO_MARKS[mid] || mid.toUpperCase().slice(0, 3);
+      inner = `<span class="ico-txt">${escapeHtml(mark)}</span>`;
+    } else if (cat === "fiat" || cat === "cash") {
+      cls = "fiat";
+      const fm = FIAT_MARKS[mid];
+      if (fm) inner = `<span class="ico-txt${fm[1] ? " ico-fa" : ""}">${fm[0]}</span>`;
+      else inner = `<span class="ico-txt">${escapeHtml(mid.toUpperCase().slice(0, 2))}</span>`;
+    } else {
+      inner = `<span class="ico-txt">${escapeHtml((mid || "C").toUpperCase().slice(0, 2))}</span>`;
+    }
+    return `<span class="asset-ico ${cls}" aria-hidden="true">${inner}</span>`;
+  }
+
   // ---------- Renderers ----------
   function renderStatus() {
     const d = state.ratesData;
@@ -2241,7 +2304,7 @@
         }
       }
       return `<div class="tile" data-asset="${q.id}">
-        <div class="tile-top"><span class="tile-name">${q.label}</span>${pctHtml}</div>
+        <div class="tile-top"><span class="tile-name">${assetIconHtml(q.id)}<span>${q.label}</span></span>${pctHtml}</div>
         ${priceHtml}
         <div class="tile-spark">${sparkHtml}</div>
       </div>`;
@@ -2292,6 +2355,7 @@
 
         return `
           <button type="button" class="row" data-edit-id="${item.h.id}" data-asset="${escapeHtml(item.h.assetId || "")}" data-rise style="--i:${Math.min(idx, 10)}">
+            ${assetIconHtml(item.h.assetId, item.category)}
             <span class="row-main">
               <span class="row-name">${escapeHtml(item.name)}</span>
               <span class="row-sub"><span class="num">${fmtQty(item.h.qty)}</span> ${escapeHtml(item.unitLabel)} · سهم <span class="num">${faFixed(share, 1)}٪</span></span>
@@ -2407,6 +2471,7 @@
 
       return `
         <button type="button" class="row" data-add-market="${it.id}" data-asset="${it.id}" data-rise style="--i:${Math.min(idx, 10)}">
+          ${assetIconHtml(it.id, it.category)}
           <span class="row-main">
             <span class="row-name">${escapeHtml(it.name)}</span>
             <span class="row-sub">هر ${escapeHtml(it.unitLabel)} · ${subHtml}</span>
@@ -2809,180 +2874,6 @@
     btn.setAttribute("aria-label", state.privacy ? "نمایش مبالغ" : "مخفی کردن مبالغ");
   }
 
-  // ---------- Persian voice commands ----------
-  const VOICE_ASSETS = [
-    ["بیت کوین کش", "bch"], ["پکس گلد", "paxg"], ["بایننس کوین", "bnb"], ["بایننس", "bnb"],
-    ["نیم سکه", "coin-half"], ["ربع سکه", "coin-quarter"], ["سکه گرمی", "coin-gram"],
-    ["سکه بهار ازادی", "coin-bahar-azadi"], ["بهار ازادی", "coin-bahar-azadi"],
-    ["سکه امامی", "coin-emami"], ["سکه تمام", "coin-emami"], ["سکه", "coin-emami"],
-    ["مثقال طلا", "gold-mesghal"], ["مثقال", "gold-mesghal"],
-    ["طلای هجده عیار", "gold-18k"], ["طلای 18 عیار", "gold-18k"], ["طلای 18", "gold-18k"],
-    ["طلا 18 عیار", "gold-18k"], ["طلا 18", "gold-18k"], ["هجده عیار", "gold-18k"], ["طلا", "gold-18k"],
-    ["طلای 24 عیار", "gold-24k"], ["طلای 24", "gold-24k"], ["طلا 24 عیار", "gold-24k"], ["طلا 24", "gold-24k"],
-    ["بیست و چهار عیار", "gold-24k"],
-    ["نقره", "silver-999"], ["انس جهانی طلا", "xau"], ["انس طلا", "xau"], ["انس نقره", "xag"],
-    ["دلار کانادا", "cad"], ["دلار استرالیا", "aud"], ["دلار ازاد", "usd"], ["دلار امریکا", "usd"], ["دلار", "usd"],
-    ["تتر", "usdt"], ["یورو", "eur"], ["پوند", "gbp"], ["درهم", "aed"], ["لیر", "try"],
-    ["یوان", "cny"], ["ین ژاپن", "jpy"], ["ین", "jpy"], ["فرانک", "chf"],
-    ["دینار کویت", "kwd"], ["دینار کویت", "kwd"], ["ریال عربستان", "sar"], ["ریال قطر", "qar"], ["ریال عمان", "omr"], ["ریال عمان", "omr"],
-    ["بیت کوین", "btc"], ["اتریوم", "eth"], ["سولانا", "sol"], ["ریپل", "xrp"],
-    ["تون کوین", "ton"], ["تون", "ton"], ["ترون", "trx"],
-    ["دوج کوین", "doge"], ["دوج", "doge"], ["کاردانو", "ada"], ["پولکادات", "dot"], ["لایت کوین", "ltc"],
-    ["تومان", "irt"], ["ریال", "irt"]
-  ];
-  const VOICE_NUM = {
-    "صفر": 0, "یک": 1, "یه": 1, "دو": 2, "سه": 3, "چهار": 4, "پنج": 5, "شش": 6, "شیش": 6,
-    "هفت": 7, "هشت": 8, "نه": 9, "ده": 10, "یازده": 11, "دوازده": 12, "سیزده": 13,
-    "چهارده": 14, "پانزده": 15, "پانزده": 15, "پونزده": 15, "شانزده": 16, "شونزده": 16,
-    "هفده": 17, "هیفده": 17, "هجده": 18, "هیجده": 18, "نوزده": 19,
-    "بیست": 20, "سی": 30, "چهل": 40, "پنجاه": 50, "شصت": 60, "هفتاد": 70,
-    "هشتاد": 80, "نود": 90, "صد": 100, "یکصد": 100, "دویست": 200, "دیویست": 200,
-    "سیصد": 300, "چهارصد": 400, "پانصد": 500, "پونصد": 500, "ششصد": 600, "شیشصد": 600,
-    "هفتصد": 700, "هشتصد": 800, "نهصد": 900,
-    "هزار": 1000, "میلیون": 1000000, "میلیارد": 1000000000
-  };
-  let voiceRec = null;
-  let voiceListening = false;
-
-  function voiceNorm(input) {
-    let t = String(input || "").toLowerCase();
-    t = t.replace(/[\u200c\u200e\u200f\u0640\u064b-\u065f]/g, " ");
-    t = t.replace(/[يىئ]/g, "ی").replace(/ك/g, "ک").replace(/[أإآ]/g, "ا").replace(/ؤ/g, "و").replace(/ة/g, "ه");
-    t = t.replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0));
-    t = t.replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660));
-    t = t.replace(/[،؛:!؟?.,]/g, " ");
-    return t.replace(/\s+/g, " ").trim();
-  }
-
-  function voiceFindAsset(t) {
-    const list = VOICE_ASSETS
-      .map(([alias, id]) => [voiceNorm(alias), id])
-      .sort((a, b) => b[0].length - a[0].length);
-    for (const [alias, id] of list) {
-      if (alias && t.includes(alias)) return { id: id, alias: alias };
-    }
-    return null;
-  }
-
-  function voiceQty(t) {
-    let base = null;
-    const digits = t.match(/\d+(?:[.,]\d+)?/);
-    if (digits) {
-      base = parseFloat(digits[0].replace(",", "."));
-    } else {
-      let total = 0, current = 0, seen = false;
-      for (const tk of t.split(" ")) {
-        const v = VOICE_NUM[tk];
-        if (v === undefined) continue;
-        seen = true;
-        if (v >= 1000) {
-          current = (current || 1) * v;
-          total += current;
-          current = 0;
-        } else {
-          current += v;
-        }
-      }
-      if (seen) base = total + current;
-    }
-    const hasHalf = /(^| )نیم( |$)/.test(t);
-    if (base === null) return hasHalf ? 0.5 : null;
-    if (hasHalf) base += 0.5;
-    return base > 0 ? base : null;
-  }
-
-  function voiceAddTo(assetId, qty) {
-    const r = state.ratesMap[assetId];
-    const meta = ASSET_META.find(m => m.id === assetId);
-    const existing = state.holdings.find(h => h.assetId === assetId);
-    if (existing) {
-      existing.qty = (Number(existing.qty) || 0) + qty;
-      existing.updatedAt = new Date().toISOString();
-      localStorage.setItem("asset:" + existing.id, JSON.stringify(existing));
-      return;
-    }
-    const id = "a_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-    const obj = {
-      id: id,
-      assetId: assetId,
-      name: r ? r.name : (meta ? meta.name : assetId),
-      category: r ? r.category : (meta ? meta.category : "custom"),
-      unitLabel: r ? r.unitLabel : (meta ? meta.unitLabel : "واحد"),
-      qty: qty,
-      avgBuyIrt: null,
-      note: "دستور صوتی",
-      customName: "",
-      customPrice: 0,
-      customCurrency: "IRT",
-      updatedAt: new Date().toISOString()
-    };
-    localStorage.setItem("asset:" + id, JSON.stringify(obj));
-  }
-
-  function voiceSubtract(assetId, qty) {
-    const h = state.holdings.find(x => x.assetId === assetId);
-    if (!h) return false;
-    const left = (Number(h.qty) || 0) - (Number.isFinite(qty) ? qty : Infinity);
-    if (!(left > 0)) {
-      localStorage.removeItem("asset:" + h.id);
-      return true;
-    }
-    h.qty = left;
-    h.updatedAt = new Date().toISOString();
-    localStorage.setItem("asset:" + h.id, JSON.stringify(h));
-    return true;
-  }
-
-  function handleVoiceText(text) {
-    const raw = String(text || "").trim();
-    if (!raw) return;
-    const t = voiceNorm(raw);
-    if (/(اسنپ ?شات|اسنپشات|ثبت امروز|امروز رو ثبت|امروز را ثبت|ثبت کن امروز|مارگیری)/.test(t)) {
-      saveSnapshot();
-      return;
-    }
-    const found = voiceFindAsset(t);
-    if (!found) {
-      showToast("دارایی رو تشخیص ندادم");
-      return;
-    }
-    const rest = t.split(found.alias).join(" ").replace(/\s+/g, " ").trim();
-    const qty = voiceQty(rest);
-    const isRemove = /(حذف|پاک کن|بردار|کم کن|کسر|بفروش|فروختم|کم بشه)/.test(t);
-    if (isRemove) {
-      const ok = voiceSubtract(found.id, qty);
-      loadLocalData();
-      renderAll();
-      showToast(ok ? "از دارایی کم شد" : "این دارایی ثبت نشده بود");
-      return;
-    }
-    const amount = (qty === null || !Number.isFinite(qty) || qty <= 0) ? 1 : qty;
-    voiceAddTo(found.id, amount);
-    loadLocalData();
-    renderAll();
-    const r = state.ratesMap[found.id];
-    const meta = ASSET_META.find(m => m.id === found.id);
-    showToast((r ? r.name : (meta ? meta.name : found.id)) + " اضافه شد");
-  }
-
-  function openVoiceSheet() {
-    const inp = $("voiceText");
-    inp.value = "";
-    $("voiceBackdrop").classList.add("open");
-    setTimeout(() => { try { inp.focus(); } catch (e) {} }, 180);
-  }
-
-  function closeVoiceSheet() {
-    $("voiceBackdrop").classList.remove("open");
-  }
-
-  function submitVoiceSheet() {
-    const val = ($("voiceText").value || "").trim();
-    if (!val) { showToast("اول دستور را بگویید"); return; }
-    closeVoiceSheet();
-    handleVoiceText(val);
-  }
-
   // ---------- Wire events ----------
   document.querySelectorAll(".nav-btn").forEach(btn => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
@@ -3005,12 +2896,6 @@
     renderHeroAndPortfolio();
   });
 
-  $("btnVoice").addEventListener("click", openVoiceSheet);
-  $("voiceClose").addEventListener("click", closeVoiceSheet);
-  $("voiceCancel").addEventListener("click", closeVoiceSheet);
-  $("voiceBackdrop").addEventListener("click", e => { if (e.target === $("voiceBackdrop")) closeVoiceSheet(); });
-  $("voiceSubmit").addEventListener("click", submitVoiceSheet);
-  $("voiceText").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submitVoiceSheet(); } });
   $("btnRefresh").addEventListener("click", () => refreshRates(true));
   $("btnAddAsset").addEventListener("click", () => openAssetSheet(null, null));
   $("btnQuickSnapshot").addEventListener("click", saveSnapshot);
@@ -3101,6 +2986,18 @@
   switchTab(state.tab);
   // Shows cached rates instantly, then refreshes in the background when stale.
   refreshRates(false);
+
+  // ---------- Lock viewport zoom (pinch, double-tap, gesture) ----------
+  ["gesturestart", "gesturechange", "gestureend"].forEach(ev => {
+    document.addEventListener(ev, e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+  });
+  document.addEventListener("dblclick", e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+  document.addEventListener("touchmove", e => {
+    if (e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault();
+  }, { passive: false });
+  document.addEventListener("touchstart", e => {
+    if (e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault();
+  }, { passive: false });
 
   // ---------- Service worker (offline app shell) ----------
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
