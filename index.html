@@ -1494,10 +1494,10 @@
 
   /* charts */
   .ap-chart-wrap { margin: 0 -2px; }
-  .ap-chart-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .ap-chart-wrap svg { width: 100%; height: auto; display: block; overflow: visible; direction: ltr; }
   .chart-grid { stroke: var(--fill); stroke-width: 1; }
-  .chart-ylabel { font-size: 9.5px; fill: var(--quiet); font-family: inherit; }
-  .chart-xlabel { font-size: 9.5px; fill: var(--faint); font-family: inherit; }
+  .chart-ylabel { font-size: 9.5px; fill: var(--quiet); font-family: inherit; direction: ltr; unicode-bidi: isolate; }
+  .chart-xlabel { font-size: 9.5px; fill: var(--faint); font-family: inherit; direction: ltr; unicode-bidi: isolate; }
   .chart-line {
     fill: none;
     stroke-width: 2.2;
@@ -1521,6 +1521,8 @@
     font-weight: 600;
     fill: var(--amber);
     font-family: inherit;
+    direction: ltr;
+    unicode-bidi: isolate;
     paint-order: stroke;
     stroke: var(--card);
     stroke-width: 3.5px;
