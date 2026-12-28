@@ -422,6 +422,190 @@
     align-items: center;
   }
   .tile-spark svg { width: 100%; height: 22px; display: block; }
+  .tiles-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .tiles-head-title {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .tiles-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 32px;
+    padding: 0 11px;
+    border-radius: var(--r-pill);
+    background: var(--fill);
+    color: var(--quiet);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .tiles-edit-btn:active { background: var(--accent-soft); color: var(--accent); }
+  .tiles-edit-btn .glyph { width: 14px; height: 14px; }
+  .tickers.has-head { margin-top: 10px; }
+
+  /* ---------- Custom tile editor ---------- */
+  .tile-row {
+    background: var(--fill);
+    border-radius: var(--r-inner);
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+  .tile-row-top { display: flex; align-items: center; gap: 8px; }
+  .tile-row-top .asset-ico { width: 28px; height: 28px; }
+  .tile-row-top .asset-ico .ico-txt { font-size: 11px; }
+  .tile-row-label {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    min-height: 38px;
+    font-size: 13.5px;
+    font-weight: 600;
+    background: var(--card);
+    box-shadow: none;
+  }
+  .tile-row-actions { display: flex; gap: 4px; flex: none; }
+  .tile-row-actions .icon-btn { width: 36px; height: 36px; background: var(--card); }
+  .tile-row-actions .icon-btn .glyph { width: 17px; height: 17px; }
+  .tile-row-actions .tile-rot-up .glyph { transform: rotate(-90deg); }
+  .tile-row-actions .tile-rot-down .glyph { transform: rotate(90deg); }
+  .tile-row-actions .icon-btn:disabled { opacity: .35; }
+  .tile-row-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .tile-row-hint {
+    font-size: 11px;
+    color: var(--quiet);
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tile-unit-seg {
+    display: inline-flex;
+    background: var(--card);
+    border-radius: var(--r-pill);
+    padding: 2px;
+    gap: 2px;
+    flex: none;
+  }
+  .tile-unit-seg button {
+    height: 30px;
+    padding: 0 12px;
+    border-radius: var(--r-pill);
+    font-size: 11.5px;
+    color: var(--quiet);
+  }
+  .tile-unit-seg button.active { background: var(--key); color: var(--on-key); font-weight: 600; }
+  .tile-unit-seg button:disabled { opacity: .4; }
+  .tiles-empty {
+    padding: 18px 8px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--quiet);
+  }
+
+  /* ---------- In-app picker (asset type, currency, tile picker) ---------- */
+  .picker-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 48px;
+    border-radius: var(--r-inner);
+    background: var(--fill);
+    padding: 0 14px;
+    font-size: 15px;
+    color: var(--text);
+    text-align: right;
+    transition: box-shadow 160ms ease-out, background-color 160ms ease-out;
+  }
+  .picker-trigger:active { background: var(--accent-soft); }
+  .picker-trigger:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent); }
+  .picker-trigger .glyph { width: 18px; height: 18px; color: var(--quiet); flex: none; }
+  .picker-trigger-ico { display: inline-flex; flex: none; }
+  .picker-trigger-ico .asset-ico { width: 28px; height: 28px; }
+  .picker-trigger-ico .asset-ico .ico-txt { font-size: 11px; }
+  .picker-trigger-val {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .picker-backdrop { z-index: 72; }
+  .apick-sheet { max-width: 440px; }
+  .apick-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--fill);
+    border-radius: var(--r-inner);
+    padding: 0 12px;
+    height: 46px;
+    margin-bottom: 8px;
+  }
+  .apick-search .glyph { width: 18px; height: 18px; color: var(--quiet); flex: none; }
+  .apick-search .search-input {
+    background: transparent;
+    border: 0;
+    outline: none;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    font-size: 15px;
+    color: var(--text);
+  }
+  .apick-list {
+    max-height: 55dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 0 -6px;
+    padding: 0 6px;
+  }
+  .apick-group {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--quiet);
+    padding: 10px 4px 6px;
+  }
+  .apick-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 6px 8px;
+    border-radius: 14px;
+    text-align: right;
+    color: var(--text);
+  }
+  .apick-item:active { background: var(--fill); }
+  .apick-item.selected { background: var(--accent-soft); }
+  .apick-item .asset-ico { width: 30px; height: 30px; }
+  .apick-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .apick-sym { font-size: 11px; color: var(--quiet); flex: none; }
+  .apick-item.selected .apick-sym { color: var(--accent); font-weight: 700; }
+  .apick-empty { padding: 22px 8px; text-align: center; font-size: 13px; color: var(--quiet); }
 
   /* ---------- Actions ---------- */
   .actions {
@@ -1939,7 +2123,14 @@
             <span class="hero-alt" id="heroAltWrap">≈ <span class="num" id="heroAlt">$۰</span><span id="heroAltUnit"></span></span>
             <span class="chg-pill flat" id="heroChange"><span class="lbl">۲۴ ساعت</span></span>
           </div>
-          <div class="tickers" id="heroTickers" data-rise style="--i:1"></div>
+          <div class="tiles-head">
+            <span class="tiles-head-title">نگاه سریع</span>
+            <button type="button" class="tiles-edit-btn" id="btnEditTiles" aria-haspopup="dialog">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-edit"></use></svg>
+              <span>ویرایش کاشی‌ها</span>
+            </button>
+          </div>
+          <div class="tickers has-head" id="heroTickers" data-rise style="--i:1"></div>
         </section>
 
         <div class="actions" data-rise style="--i:2">
@@ -2009,11 +2200,13 @@
         </div>
         <div class="field-row">
           <div class="field" style="margin-bottom:0">
-            <label for="convAsset">دارایی مبدا</label>
-            <div class="select-wrap">
-              <select class="input" id="convAsset"></select>
-              <svg class="glyph select-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
-            </div>
+            <label for="convAssetBtn">دارایی مبدا</label>
+            <input type="hidden" id="convAsset" value="gold-18k">
+            <button type="button" class="picker-trigger" id="convAssetBtn" aria-haspopup="dialog">
+              <span class="picker-trigger-ico" id="convAssetIco"></span>
+              <span class="picker-trigger-val" id="convAssetText">طلای ۱۸ عیار</span>
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+            </button>
           </div>
           <div class="field" style="margin-bottom:0">
             <label for="convQty">مقدار</label>
@@ -2083,11 +2276,13 @@
     </div>
 
     <div class="field">
-      <label for="fAsset">نوع دارایی</label>
-      <div class="select-wrap">
-        <select class="input" id="fAsset"></select>
-        <svg class="glyph select-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
-      </div>
+      <label for="fAssetBtn">نوع دارایی</label>
+      <input type="hidden" id="fAsset" value="gold-18k">
+      <button type="button" class="picker-trigger" id="fAssetBtn" aria-haspopup="dialog">
+        <span class="picker-trigger-ico" id="fAssetIco"></span>
+        <span class="picker-trigger-val" id="fAssetText">طلای ۱۸ عیار</span>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+      </button>
     </div>
 
     <div id="customFields" class="hidden">
@@ -2101,14 +2296,12 @@
           <input type="text" inputmode="decimal" class="input ltr" id="fCustomPrice" placeholder="مثلاً ۱۰۰۰۰۰۰">
         </div>
         <div class="field">
-          <label for="fCustomCur">واحد قیمت</label>
-          <div class="select-wrap">
-            <select class="input" id="fCustomCur">
-              <option value="IRT">تومان</option>
-              <option value="USD">دلار</option>
-            </select>
-            <svg class="glyph select-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
-          </div>
+          <label for="fCustomCurBtn">واحد قیمت</label>
+          <input type="hidden" id="fCustomCur" value="IRT">
+          <button type="button" class="picker-trigger" id="fCustomCurBtn" aria-haspopup="dialog">
+            <span class="picker-trigger-val" id="fCustomCurText">تومان</span>
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+          </button>
         </div>
       </div>
     </div>
@@ -2142,7 +2335,7 @@
     </div>
 
     <div class="callout callout-compact hidden" id="assetTxNote">
-      <p>این دارایی <strong id="assetTxCount">۰</strong> معامله ثبت‌شده دارد و مقدار و میانگین خرید از تاریخچه محاسبه می‌شود. برای ویرایش معاملات، تاریخچه کامل را باز کنید.</p>
+      <p>این دارایی <strong id="assetTxCount">۰</strong> معامله ثبت‌شده دارد. با تغییر مقدار، قیمت خرید یا تاریخ و ذخیره، تاریخچه به یک خرید خلاصه می‌شود؛ برای ویرایش تک‌تک معاملات، تاریخچه را باز کنید.</p>
       <button type="button" class="btn btn-fill btn-block" id="btnOpenHistoryFromAsset">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-clock"></use></svg>
         <span>مشاهده و ویرایش تاریخچه</span>
@@ -2340,6 +2533,40 @@
       <button type="button" class="btn btn-fill" id="jpCloseBtn">بستن</button>
       <button type="button" class="btn btn-primary" id="jpTodayBtn">امروز</button>
     </div>
+  </div>
+</div>
+
+<!-- IN-APP PICKER (asset type / currency / tile picker) -->
+<div class="backdrop picker-backdrop" id="apickBackdrop" role="dialog" aria-modal="true" aria-labelledby="apickTitle">
+  <div class="sheet apick-sheet">
+    <div class="sheet-head">
+      <h3 class="sheet-title" id="apickTitle">انتخاب</h3>
+      <button type="button" class="sheet-close" id="apickClose" aria-label="بستن">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="apick-search" id="apickSearchWrap">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+      <input type="text" class="search-input" id="apickSearch" placeholder="جست‌وجوی ارز، طلا، سکه یا رمزارز…" autocomplete="off">
+    </div>
+    <div class="apick-list" id="apickList"></div>
+  </div>
+</div>
+
+<!-- HOME TILES EDITOR -->
+<div class="backdrop" id="tilesBackdrop" role="dialog" aria-modal="true" aria-labelledby="tilesTitle">
+  <div class="sheet tiles-sheet">
+    <div class="sheet-head">
+      <h3 class="sheet-title" id="tilesTitle">ویرایش کاشی‌ها</h3>
+      <button type="button" class="sheet-close" id="tilesClose" aria-label="بستن">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div id="tilesEditList"></div>
+    <button type="button" class="btn btn-fill btn-block" id="btnAddTile">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+      <span>افزودن کاشی</span>
+    </button>
   </div>
 </div>
 
@@ -2910,7 +3137,66 @@
     return `<span class="num">${neg ? "-" : ""}${faNum(Math.round(abs), 0)}</span>`;
   }
   function toFaStr(v) {
-    return toFa(String(v)).replace(".", "٫");
+    return toFa(String(v)).replace(/\./g, "٫");
+  }
+  // Normalize free-typed numeric text (Persian/Arabic/ASCII digits + separators) to a plain ASCII number string.
+  function normalizeNumericInput(str) {
+    if (str === null || str === undefined) return "";
+    const map = { "۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9","٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9" };
+    let s = String(str).replace(/[۰-۹٠-٩]/g, c => map[c] || c);
+    s = s.replace(/[٬,\s_]/g, "").replace(/٫/g, ".").replace(/[^0-9.]/g, "");
+    const dot = s.indexOf(".");
+    if (dot >= 0) s = s.slice(0, dot + 1) + s.slice(dot + 1).replace(/\./g, "");
+    if (s.charAt(0) === ".") s = "0" + s;
+    s = s.replace(/^0+(?=\d)/, "");
+    if (/^0+\./.test(s)) s = "0" + s.slice(s.indexOf("."));
+    return s;
+  }
+  // Format a numeric string with Persian digits, thousands separator (٬) and decimal separator (٫).
+  function formatFaNumberInput(str) {
+    const norm = normalizeNumericInput(str);
+    if (!norm) return "";
+    const parts = norm.split(".");
+    const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, "٬");
+    const decPart = parts.length > 1 ? parts[1].slice(0, 8) : null;
+    return toFa(intPart + (decPart !== null ? "٫" + decPart : ""));
+  }
+  // Live formatting while typing: returns the formatted value and the new caret position.
+  function formatNumericInputAt(raw, caretPos) {
+    const str = raw === null || raw === undefined ? "" : String(raw);
+    const formatted = formatFaNumberInput(str);
+    let caret = formatted.length;
+    if (typeof caretPos === "number" && caretPos >= 0) {
+      let sig = 0, dotSeen = false;
+      const upto = str.slice(0, caretPos);
+      for (let i = 0; i < upto.length; i++) {
+        const ch = upto.charAt(i);
+        if (/[0-9۰-۹٠-٩]/.test(ch)) sig++;
+        else if ((ch === "." || ch === "٫") && !dotSeen) { dotSeen = true; sig++; }
+      }
+      if (sig <= 0) caret = 0;
+      else {
+        let seen = 0;
+        caret = formatted.length;
+        for (let i = 0; i < formatted.length; i++) {
+          const ch = formatted.charAt(i);
+          if (ch === "٫" || /[۰-۹]/.test(ch)) seen++;
+          if (seen >= sig) { caret = i + 1; break; }
+        }
+      }
+    }
+    return { value: formatted, caret: caret };
+  }
+  function fmtInputNum(n) {
+    if (n === null || n === undefined || n === "") return "";
+    const num = Number(n);
+    if (!Number.isFinite(num)) return "";
+    return formatFaNumberInput(String(num));
+  }
+  function parseNum(str) {
+    const norm = normalizeNumericInput(str);
+    if (!norm) return NaN;
+    return parseFloat(norm);
   }
 
   // ---------- Jalali (Shamsi) date helpers ----------
@@ -3587,13 +3873,6 @@
   const reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const $ = id => document.getElementById(id);
 
-  function parseNum(str) {
-    if (str === null || str === undefined) return NaN;
-    const map = { "۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9","٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9" };
-    const clean = String(str).replace(/[۰-۹٠-٩]/g, c => map[c] || c).replace(/[,٬\s_]/g, "").replace("٫", ".");
-    return parseFloat(clean);
-  }
-
   function escapeHtml(s) {
     return String(s || "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
   }
@@ -3860,6 +4139,162 @@
     return `<span class="asset-ico" aria-hidden="true"><span class="ico-txt">${escapeHtml(mark)}</span></span>`;
   }
 
+  // ---------- Customizable home tiles ----------
+  const DEFAULT_TILES = [
+    { id: "usd", label: "دلار آزاد", mode: "irt" },
+    { id: "gold-24k", label: "گرم طلای ۲۴ عیار", mode: "irt" },
+    { id: "btc", label: "بیت‌کوین", mode: "usd" }
+  ];
+  const TILES_PREF_KEY = "pref:tiles";
+  const ASSET_META_MAP = {};
+  for (const _am of ASSET_META) ASSET_META_MAP[_am.id] = _am;
+
+  function metaForAsset(id) {
+    if (!id) return null;
+    const r = state.ratesMap && state.ratesMap[id];
+    if (r) return { id: id, name: r.name, category: r.category, symbol: r.symbol, unitLabel: r.unitLabel };
+    return ASSET_META_MAP[id] || null;
+  }
+  function defaultTileMode(id, meta) {
+    const cat = meta && meta.category;
+    return cat === "crypto" ? "usd" : "irt";
+  }
+  function normalizeTile(raw) {
+    if (!raw || typeof raw !== "object" || !raw.id) return null;
+    const id = String(raw.id);
+    return {
+      id: id,
+      label: typeof raw.label === "string" && raw.label.trim() ? raw.label.trim().slice(0, 40) : null,
+      mode: raw.mode === "usd" ? "usd" : "irt"
+    };
+  }
+  function loadTiles() {
+    let raw = null;
+    try { raw = localStorage.getItem(TILES_PREF_KEY); } catch (e) {}
+    if (!raw) return DEFAULT_TILES.map(t => Object.assign({}, t));
+    try {
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return DEFAULT_TILES.map(t => Object.assign({}, t));
+      return arr.map(normalizeTile).filter(Boolean);
+    } catch (e) {
+      return DEFAULT_TILES.map(t => Object.assign({}, t));
+    }
+  }
+  function saveTiles(tiles) {
+    try {
+      localStorage.setItem(TILES_PREF_KEY, JSON.stringify((tiles || []).map(t => ({
+        id: t.id, label: t.label || "", mode: t.mode === "usd" ? "usd" : "irt"
+      }))));
+    } catch (e) {}
+  }
+  function tileDisplayLabel(t) {
+    if (t && t.label) return t.label;
+    const m = tileMeta(t && t.id);
+    return m ? m.name : (t && t.id ? t.id : "");
+  }
+  function tileMeta(id) {
+    return metaForAsset(id);
+  }
+  function tileCanMode(id, mode) {
+    const r = state.ratesMap && state.ratesMap[id];
+    if (!r) return mode === "irt";
+    if (mode === "usd") return Number(r.price_usd) > 0;
+    return Number(r.price_irt) > 0;
+  }
+  function renderHeroTiles() {
+    const el = $("heroTickers");
+    if (!el) return;
+    const tiles = loadTiles();
+    const mask = state.privacy ? " privacy-mask" : "";
+    el.innerHTML = tiles.map((q, idx) => {
+      const r = state.ratesMap[q.id];
+      const meta = tileMeta(q.id);
+      const cat = r ? r.category : (meta ? meta.category : "");
+      let mode = q.mode === "usd" ? "usd" : "irt";
+      if (!tileCanMode(q.id, mode)) mode = mode === "usd" ? "irt" : "usd";
+      let pctHtml = "";
+      let priceHtml = `<div class="tile-price"><span class="num">—</span></div>`;
+      let sparkHtml = "";
+      if (r) {
+        if (mode === "irt") {
+          priceHtml = `<div class="tile-price"><span class="num${mask}">${faNum(Math.round(r.price_irt), 0)}</span><span class="tile-unit">تومان</span></div>`;
+        } else {
+          priceHtml = `<div class="tile-price"><span class="num${mask}">${fmtUsd(r.price_usd)}</span></div>`;
+        }
+        const c = fmtChg(r.change_pct);
+        pctHtml = `<span class="tile-pct ${c.cls} num">${c.text}</span>`;
+        if (Array.isArray(r.spark) && r.spark.length > 1) {
+          sparkHtml = sparkSvg(r.spark, 100, 22, idx, r.change_pct);
+        }
+      }
+      return `<div class="tile" data-asset="${escapeHtml(q.id)}">
+        <div class="tile-top"><span class="tile-name">${assetIconHtml(q.id, cat)}<span>${escapeHtml(tileDisplayLabel(q))}</span></span>${pctHtml}</div>
+        ${priceHtml}
+        <div class="tile-spark">${sparkHtml}</div>
+      </div>`;
+    }).join("");
+  }
+
+  function renderTilesEditor() {
+    const listEl = $("tilesEditList");
+    if (!listEl) return;
+    const tiles = loadTiles();
+    if (tiles.length === 0) {
+      listEl.innerHTML = `<p class="tiles-empty">هنوز کاشی‌ای ندارید. با دکمه زیر کاشی اضافه کنید.</p>`;
+      return;
+    }
+    listEl.innerHTML = tiles.map((t, idx) => {
+      const meta = tileMeta(t.id);
+      const cat = meta ? meta.category : "";
+      const canIrt = tileCanMode(t.id, "irt");
+      const canUsd = tileCanMode(t.id, "usd");
+      const mode = t.mode === "usd" ? "usd" : "irt";
+      const defaultName = meta ? meta.name : t.id;
+      return `<div class="tile-row" data-tile-row="${idx}">
+        <div class="tile-row-top">
+          ${assetIconHtml(t.id, cat)}
+          <input type="text" class="input tile-row-label" data-tile-label="${idx}" value="${escapeHtml(tileDisplayLabel(t))}" maxlength="40" aria-label="نام کاشی" autocomplete="off">
+          <div class="tile-row-actions">
+            <button type="button" class="icon-btn tile-rot-up" data-tile-up="${idx}" aria-label="انتقال به بالا"${idx === 0 ? " disabled" : ""}>
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+            </button>
+            <button type="button" class="icon-btn tile-rot-down" data-tile-down="${idx}" aria-label="انتقال به پایین"${idx === tiles.length - 1 ? " disabled" : ""}>
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+            </button>
+            <button type="button" class="icon-btn" data-tile-del="${idx}" aria-label="حذف کاشی">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>
+            </button>
+          </div>
+        </div>
+        <div class="tile-row-bottom">
+          <span class="tile-row-hint">${escapeHtml(defaultName)}</span>
+          <div class="tile-unit-seg" role="group" aria-label="واحد نمایش">
+            <button type="button" class="${mode === "irt" ? "active" : ""}" data-tile-mode="irt" data-tile-idx="${idx}"${canIrt ? "" : " disabled"}>تومان</button>
+            <button type="button" class="${mode === "usd" ? "active" : ""}" data-tile-mode="usd" data-tile-idx="${idx}"${canUsd ? "" : " disabled"}>دلار</button>
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  function openTilesEditor() {
+    renderTilesEditor();
+    $("tilesBackdrop").classList.add("open");
+  }
+  function closeTilesEditor() {
+    $("tilesBackdrop").classList.remove("open");
+  }
+  function addTile(assetId) {
+    if (!assetId) return;
+    const tiles = loadTiles();
+    if (tiles.some(t => t.id === assetId)) return;
+    const meta = tileMeta(assetId);
+    tiles.push({ id: assetId, label: null, mode: defaultTileMode(assetId, meta) });
+    saveTiles(tiles);
+    renderHeroTiles();
+    renderTilesEditor();
+  }
+
   // ---------- Renderers ----------
   function renderStatus() {
     const d = state.ratesData;
@@ -3923,35 +4358,8 @@
     chgEl.className = "chg-pill " + cls;
     chgEl.innerHTML = `<svg class="glyph" aria-hidden="true"><use href="#glyph-${icon}"></use></svg><span class="lbl">۲۴ ساعت</span><span class="num">${cInfo.text}</span>`;
 
-    // Key-rate ticker strip with 7d sparklines where available
-    const quick = [
-      { id: "usd", label: "دلار آزاد", mode: "irt" },
-      { id: "gold-24k", label: "گرم طلای ۲۴ عیار", mode: "irt" },
-      { id: "btc", label: "بیت‌کوین", mode: "usd" }
-    ];
-    $("heroTickers").innerHTML = quick.map((q, idx) => {
-      const r = state.ratesMap[q.id];
-      let pctHtml = "";
-      let priceHtml = `<div class="tile-price"><span class="num">—</span></div>`;
-      let sparkHtml = "";
-      if (r) {
-        if (q.mode === "irt") {
-          priceHtml = `<div class="tile-price"><span class="num">${faNum(Math.round(r.price_irt), 0)}</span><span class="tile-unit">تومان</span></div>`;
-        } else {
-          priceHtml = `<div class="tile-price"><span class="num">${fmtUsd(r.price_usd)}</span></div>`;
-        }
-        const c = fmtChg(r.change_pct);
-        pctHtml = `<span class="tile-pct ${c.cls} num">${c.text}</span>`;
-        if (Array.isArray(r.spark) && r.spark.length > 1) {
-          sparkHtml = sparkSvg(r.spark, 100, 22, idx, r.change_pct);
-        }
-      }
-      return `<div class="tile" data-asset="${q.id}">
-        <div class="tile-top"><span class="tile-name">${assetIconHtml(q.id)}<span>${q.label}</span></span>${pctHtml}</div>
-        ${priceHtml}
-        <div class="tile-spark">${sparkHtml}</div>
-      </div>`;
-    }).join("");
+    // Customizable key-rate ticker strip with 7d sparklines where available
+    renderHeroTiles();
 
     // Holdings list
     $("holdingsCount").textContent = `${toFa(totals.enriched.length)} مورد`;
@@ -4136,34 +4544,181 @@
     });
   }
 
-  function populateSelects() {
-    const fSel = $("fAsset");
-    const cSel = $("convAsset");
-    const currentF = fSel.value;
-    const currentC = cSel.value || "gold-18k";
+  const APICK_GROUPS = [
+    { cat: "gold", label: "طلا، سکه و فلزات" },
+    { cat: "fiat", label: "ارزهای رایج" },
+    { cat: "crypto", label: "رمزارزها" },
+    { cat: "cash", label: "نقدی" }
+  ];
+  const APICK_CFG = {
+    fAsset: { title: "انتخاب نوع دارایی", kind: "asset", allowCustom: true },
+    convAsset: { title: "انتخاب دارایی مبدا", kind: "asset", allowCustom: false },
+    fCustomCur: { title: "واحد قیمت", kind: "cur" },
+    tile: { title: "افزودن کاشی", kind: "tile", allowCustom: false }
+  };
+  const apickState = { key: null, query: "" };
 
-    const groups = {
-      gold: "طلا، سکه و فلزات",
-      fiat: "ارزهای رایج",
-      crypto: "رمزارزها",
-      cash: "نقدی"
-    };
-    let html = "";
-    for (const [cat, label] of Object.entries(groups)) {
-      const rows = state.items.filter(i => i.category === cat);
-      if (!rows.length) continue;
-      html += `<optgroup label="${label}">` +
-        rows.map(r => `<option value="${r.id}">${r.name} (${toFa(r.symbol)})</option>`).join("") +
-        `</optgroup>`;
+  function pickerAssetList() {
+    if (state.items && state.items.length) {
+      return state.items.map(i => ({ id: i.id, name: i.name, symbol: i.symbol, category: i.category }));
     }
+    return ASSET_META.map(m => ({ id: m.id, name: m.name, symbol: m.symbol, category: m.category }));
+  }
 
-    fSel.innerHTML = html + `<option value="custom">دارایی سفارشی (قیمت دلخواه)</option>`;
-    cSel.innerHTML = html;
-    if (currentF) fSel.value = currentF;
-    if (state.ratesMap[currentC]) cSel.value = currentC;
+  function syncPickerLabels() {
+    const setAssetLabel = (valId, icoId, txtId) => {
+      const hid = $(valId), ico = $(icoId), txt = $(txtId);
+      if (!hid || !txt) return;
+      const id = hid.value || "gold-18k";
+      let name = id;
+      let cat = "";
+      if (id === "custom") {
+        const cn = $("fCustomName") ? $("fCustomName").value.trim() : "";
+        name = cn || "دارایی سفارشی (قیمت دلخواه)";
+        cat = "custom";
+      } else {
+        const m = metaForAsset(id);
+        if (m) { name = m.name; cat = m.category; }
+      }
+      txt.textContent = name;
+      if (ico) ico.innerHTML = assetIconHtml(id, cat);
+    };
+    setAssetLabel("fAsset", "fAssetIco", "fAssetText");
+    setAssetLabel("convAsset", "convAssetIco", "convAssetText");
+    const curHid = $("fCustomCur");
+    const curTxt = $("fCustomCurText");
+    if (curHid && curTxt) curTxt.textContent = curHid.value === "USD" ? "دلار" : "تومان";
+  }
+
+  function populateSelects() {
+    const fHid = $("fAsset");
+    const cHid = $("convAsset");
+    if (fHid && fHid.value !== "custom" && !metaForAsset(fHid.value)) fHid.value = "gold-18k";
+    if (cHid && (!cHid.value || !metaForAsset(cHid.value))) cHid.value = "gold-18k";
+    syncPickerLabels();
+  }
+
+  function openAppPicker(key) {
+    const cfg = APICK_CFG[key];
+    if (!cfg) return;
+    apickState.key = key;
+    apickState.query = "";
+    $("apickTitle").textContent = cfg.title;
+    $("apickSearch").value = "";
+    $("apickSearchWrap").classList.toggle("hidden", cfg.kind === "cur");
+    renderAppPicker();
+    $("apickBackdrop").classList.add("open");
+    if (cfg.kind !== "cur") setTimeout(() => { try { $("apickSearch").focus(); } catch (e) {} }, 120);
+  }
+
+  function closeAppPicker(refocus) {
+    const key = apickState.key;
+    $("apickBackdrop").classList.remove("open");
+    apickState.key = null;
+    if (refocus !== false && key && APICK_CFG[key]) {
+      const btnId = key === "fAsset" ? "fAssetBtn" : key === "convAsset" ? "convAssetBtn" : key === "fCustomCur" ? "fCustomCurBtn" : "btnAddTile";
+      const btn = $(btnId);
+      if (btn) btn.focus({ preventScroll: true });
+    }
+  }
+
+  function renderAppPicker() {
+    const cfg = APICK_CFG[apickState.key];
+    const list = $("apickList");
+    if (!cfg || !list) return;
+    const q = (apickState.query || "").trim().toLowerCase();
+    const match = (it) => !q || String(it.name).toLowerCase().indexOf(q) > -1 ||
+      String(it.symbol || "").toLowerCase().indexOf(q) > -1 || String(it.id).toLowerCase().indexOf(q) > -1;
+    if (cfg.kind === "cur") {
+      const cur = $("fCustomCur").value === "USD" ? "USD" : "IRT";
+      list.innerHTML = [
+        { id: "IRT", name: "تومان", sym: "IRT" },
+        { id: "USD", name: "دلار آمریکا", sym: "USD" }
+      ].map(o => `<button type="button" class="apick-item${cur === o.id ? " selected" : ""}" data-apick-id="${o.id}">
+          <span class="apick-name">${o.name}</span>
+          <span class="apick-sym">${o.sym}</span>
+        </button>`).join("");
+      return;
+    }
+    const all = pickerAssetList();
+    const selectedId = cfg.kind === "asset" ? ($(apickState.key).value || "") : "";
+    const existingTileIds = cfg.kind === "tile" ? loadTiles().map(t => t.id) : [];
+    let html = "";
+    let shown = 0;
+    for (const g of APICK_GROUPS) {
+      const rows = all.filter(it => it.category === g.cat && match(it) && existingTileIds.indexOf(it.id) === -1);
+      if (!rows.length) continue;
+      html += `<div class="apick-group">${g.label}</div>`;
+      html += rows.map(it => `<button type="button" class="apick-item${selectedId === it.id ? " selected" : ""}" data-apick-id="${escapeHtml(it.id)}">
+          ${assetIconHtml(it.id, it.category)}
+          <span class="apick-name">${escapeHtml(it.name)}</span>
+          <span class="apick-sym">${escapeHtml(toFa(it.symbol || ""))}</span>
+        </button>`).join("");
+      shown += rows.length;
+    }
+    if (cfg.allowCustom && !q) {
+      html += `<div class="apick-group">سایر</div>
+        <button type="button" class="apick-item${selectedId === "custom" ? " selected" : ""}" data-apick-id="custom">
+          ${assetIconHtml("custom", "custom")}
+          <span class="apick-name">دارایی سفارشی (قیمت دلخواه)</span>
+          <span class="apick-sym">CST</span>
+        </button>`;
+      shown += 1;
+    }
+    if (!shown) {
+      html = `<div class="apick-empty">${cfg.kind === "tile" && existingTileIds.length ? "همه دارایی‌ها به کاشی‌ها اضافه شده‌اند." : "موردی پیدا نشد."}</div>`;
+    }
+    list.innerHTML = html;
+  }
+
+  function chooseAppPick(id) {
+    const key = apickState.key;
+    const cfg = APICK_CFG[key];
+    if (!cfg || !id) return;
+    if (key === "fAsset") {
+      $("fAsset").value = id;
+      closeAppPicker();
+      syncPickerLabels();
+      updateSheetPreview();
+      return;
+    }
+    if (key === "convAsset") {
+      $("convAsset").value = id;
+      closeAppPicker();
+      syncPickerLabels();
+      renderConverter();
+      return;
+    }
+    if (key === "fCustomCur") {
+      $("fCustomCur").value = id === "USD" ? "USD" : "IRT";
+      closeAppPicker();
+      syncPickerLabels();
+      updateSheetPreview();
+      return;
+    }
+    if (key === "tile") {
+      closeAppPicker();
+      addTile(id);
+      return;
+    }
+  }
+
+  function wireNumericInput(id) {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener("input", () => {
+      const raw = el.value;
+      const pos = typeof el.selectionStart === "number" ? el.selectionStart : raw.length;
+      const next = formatNumericInputAt(raw, pos);
+      if (next.value !== raw) {
+        el.value = next.value;
+        try { el.setSelectionRange(next.caret, next.caret); } catch (e) {}
+      }
+    });
   }
 
   function renderConverter() {
+    syncPickerLabels();
     const srcId = $("convAsset").value || "gold-18k";
     const qty = parseNum($("convQty").value);
     const src = state.ratesMap[srcId];
@@ -4296,6 +4851,7 @@
     const assetId = $("fAsset").value;
     const isCustom = assetId === "custom";
     $("customFields").classList.toggle("hidden", !isCustom);
+    syncPickerLabels();
 
     const qty = parseNum($("fQty").value) || 0;
     let unitIrt = 0;
@@ -4449,23 +5005,23 @@
       const h = state.holdings.find(x => x.id === editId);
       if (!h) return;
       const txList = Array.isArray(h.txs) ? h.txs : [];
-      const locked = txList.length > 1 || txList.some(t => t.type === "sell");
+      const hasLedger = txList.length > 1 || txList.some(t => t.type === "sell");
       $("sheetTitle").textContent = "ویرایش دارایی";
       $("fAsset").value = h.assetId || "gold-18k";
-      $("fQty").value = toFaStr(h.qty !== null && h.qty !== undefined ? h.qty : "");
-      $("fBuyPrice").value = h.avgBuyIrt ? toFaStr(h.avgBuyIrt) : "";
+      $("fQty").value = fmtInputNum(h.qty !== null && h.qty !== undefined ? h.qty : "");
+      $("fBuyPrice").value = h.avgBuyIrt ? fmtInputNum(h.avgBuyIrt) : "";
       $("fNote").value = h.note || "";
       $("fCustomName").value = h.customName || "";
-      $("fCustomPrice").value = h.customPrice ? toFaStr(h.customPrice) : "";
+      $("fCustomPrice").value = h.customPrice ? fmtInputNum(h.customPrice) : "";
       $("fCustomCur").value = h.customCurrency || "IRT";
       $("btnDeleteAsset").classList.remove("hidden");
-      $("assetTxNote").classList.toggle("hidden", !locked);
-      $("buyDateField").classList.toggle("hidden", locked);
-      $("fQty").readOnly = locked;
-      $("fBuyPrice").readOnly = locked;
-      if (locked) {
+      $("assetTxNote").classList.toggle("hidden", !hasLedger);
+      $("buyDateField").classList.remove("hidden");
+      $("fQty").readOnly = false;
+      $("fBuyPrice").readOnly = false;
+      if (hasLedger) {
         $("assetTxCount").textContent = toFa(txList.length);
-        $("fBuyDate").value = "";
+        $("fBuyDate").value = h.buyDate || "";
       } else if (txList.length === 1 && txList[0].type === "buy") {
         $("fBuyDate").value = txList[0].date || "";
       } else {
@@ -4473,7 +5029,7 @@
       }
     } else {
       $("sheetTitle").textContent = "افزودن دارایی";
-      $("fAsset").value = (presetAssetId && (presetAssetId === "custom" || state.ratesMap[presetAssetId])) ? presetAssetId : "gold-18k";
+      $("fAsset").value = (presetAssetId && (presetAssetId === "custom" || state.ratesMap[presetAssetId] || metaForAsset(presetAssetId))) ? presetAssetId : "gold-18k";
       $("fQty").value = "";
       $("fBuyPrice").value = "";
       $("fNote").value = "";
@@ -4502,21 +5058,14 @@
     const assetId = $("fAsset").value;
     const existing = state.editingId ? state.holdings.find(x => x.id === state.editingId) : null;
     const existingTxs = existing && Array.isArray(existing.txs) ? existing.txs : [];
-    const locked = !!existing && (existingTxs.length > 1 || existingTxs.some(t => t.type === "sell"));
 
-    let qty, avgBuyIrt;
-    if (locked) {
-      qty = Number(existing.qty) || 0;
-      avgBuyIrt = existing.avgBuyIrt !== undefined ? existing.avgBuyIrt : null;
-    } else {
-      qty = parseNum($("fQty").value);
-      if (!Number.isFinite(qty) || qty <= 0) {
-        showToast("مقدار معتبر وارد کنید");
-        return;
-      }
-      const avgBuyRaw = parseNum($("fBuyPrice").value);
-      avgBuyIrt = (Number.isFinite(avgBuyRaw) && avgBuyRaw > 0) ? avgBuyRaw : null;
+    const qty = parseNum($("fQty").value);
+    if (!Number.isFinite(qty) || qty <= 0) {
+      showToast("مقدار معتبر وارد کنید");
+      return;
     }
+    const avgBuyRaw = parseNum($("fBuyPrice").value);
+    const avgBuyIrt = (Number.isFinite(avgBuyRaw) && avgBuyRaw > 0) ? avgBuyRaw : null;
     const note = $("fNote").value.trim();
 
     let customName = "", customPrice = 0, customCurrency = "IRT";
@@ -4533,14 +5082,15 @@
     const wasEdit = !!state.editingId;
     const id = state.editingId || ("a_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
     const r = state.ratesMap[assetId];
+    const prevSame = existing && existing.assetId === assetId ? existing : null;
     const buyDateRaw = $("fBuyDate").value;
     const buyDate = isValidYmd(buyDateRaw) ? buyDateRaw : "";
     const obj = {
       id,
       assetId,
-      name: r ? r.name : customName,
-      category: r ? r.category : "custom",
-      unitLabel: r ? r.unitLabel : "واحد",
+      name: r ? r.name : (assetId === "custom" ? customName : (prevSame ? prevSame.name : assetId)),
+      category: r ? r.category : (assetId === "custom" ? "custom" : (prevSame ? prevSame.category : "custom")),
+      unitLabel: r ? r.unitLabel : (assetId === "custom" ? "واحد" : (prevSame ? prevSame.unitLabel : "واحد")),
       qty,
       avgBuyIrt,
       note,
@@ -4550,23 +5100,26 @@
       updatedAt: new Date().toISOString()
     };
 
-    if (locked) {
-      obj.txs = existingTxs;
+    const prevQty = existing ? (Number(existing.qty) || 0) : 0;
+    const prevAvg = existing ? (Number(existing.avgBuyIrt) || 0) : 0;
+    const prevDate = existing && existing.buyDate ? existing.buyDate : "";
+    const posChanged = !existing || Math.abs(prevQty - qty) > 1e-9 ||
+      Math.abs(prevAvg - (avgBuyIrt || 0)) > 1e-6 || prevDate !== buyDate;
+
+    if (existing && !posChanged) {
+      // Position untouched (only note/type/custom data edited): keep the ledger as-is.
+      if (existingTxs.length > 0) obj.txs = existingTxs.map(t => Object.assign({}, t));
       if (existing.buyDate) obj.buyDate = existing.buyDate;
-    } else if (avgBuyIrt) {
+    } else if (avgBuyIrt !== null || buyDate) {
       let fee = 0, txNote = "", txId = genId("tx");
       if (existingTxs.length === 1 && existingTxs[0].type === "buy") {
         fee = Number(existingTxs[0].feeIrt) || 0;
         txNote = existingTxs[0].note || "";
         if (existingTxs[0].id) txId = existingTxs[0].id;
       }
-      // Editing a legacy holding without an explicit buy date keeps it legacy.
-      if (buyDate || !wasEdit) {
-        const txDate = buyDate || todayKey();
-        obj.buyDate = txDate;
-        obj.txs = [{ id: txId, type: "buy", date: txDate, qty, priceIrt: avgBuyIrt, feeIrt: fee, note: txNote }];
-        syncHoldingFromTxs(obj);
-      }
+      const txDate = buyDate || (wasEdit ? "" : todayKey());
+      obj.txs = [{ id: txId, type: "buy", date: txDate, qty, priceIrt: avgBuyIrt || 0, feeIrt: fee, note: txNote }];
+      syncHoldingFromTxs(obj);
     }
 
     localStorage.setItem("asset:" + id, JSON.stringify(obj));
@@ -5470,9 +6023,9 @@
     $("txQtyLabel").textContent = `مقدار (${unitLabel})`;
     $("txDate").value = tx ? (tx.date || todayKey()) : todayKey();
     syncDateField("txDate");
-    $("txQty").value = tx ? toFaStr(tx.qty) : (opts.seedQty > 0 ? toFaStr(opts.seedQty) : "");
-    $("txPrice").value = tx ? (tx.priceIrt > 0 ? toFaStr(tx.priceIrt) : "") : "";
-    $("txFee").value = (tx && tx.feeIrt > 0) ? toFaStr(tx.feeIrt) : "";
+    $("txQty").value = tx ? fmtInputNum(tx.qty) : (opts.seedQty > 0 ? fmtInputNum(opts.seedQty) : "");
+    $("txPrice").value = tx ? (tx.priceIrt > 0 ? fmtInputNum(tx.priceIrt) : "") : "";
+    $("txFee").value = (tx && tx.feeIrt > 0) ? fmtInputNum(tx.feeIrt) : "";
     $("txNote").value = tx ? (tx.note || "") : "";
     $("btnDeleteTx").classList.toggle("hidden", !state.txEditId);
     $("txActionsNormal").classList.remove("hidden");
@@ -5703,8 +6256,85 @@
 
   $("sheetClose").addEventListener("click", closeAssetSheet);
   $("assetBackdrop").addEventListener("click", e => { if (e.target === $("assetBackdrop")) closeAssetSheet(); });
-  $("fAsset").addEventListener("change", updateSheetPreview);
-  ["fQty", "fCustomPrice", "fCustomCur", "fBuyPrice"].forEach(id => $(id).addEventListener("input", updateSheetPreview));
+  ["fQty", "fCustomPrice", "fBuyPrice"].forEach(id => {
+    wireNumericInput(id);
+    $(id).addEventListener("input", updateSheetPreview);
+  });
+  $("fCustomName").addEventListener("input", () => { if ($("fAsset").value === "custom") syncPickerLabels(); });
+  $("fAssetBtn").addEventListener("click", () => openAppPicker("fAsset"));
+  $("fCustomCurBtn").addEventListener("click", () => openAppPicker("fCustomCur"));
+  $("convAssetBtn").addEventListener("click", () => openAppPicker("convAsset"));
+  $("apickClose").addEventListener("click", () => closeAppPicker());
+  $("apickBackdrop").addEventListener("click", e => { if (e.target === $("apickBackdrop")) closeAppPicker(); });
+  $("apickSearch").addEventListener("input", e => {
+    apickState.query = e.target.value || "";
+    renderAppPicker();
+  });
+  $("apickList").addEventListener("click", e => {
+    const btn = e.target && e.target.closest ? e.target.closest("[data-apick-id]") : null;
+    if (!btn) return;
+    chooseAppPick(btn.getAttribute("data-apick-id"));
+  });
+
+  // Editable home tiles
+  $("btnEditTiles").addEventListener("click", openTilesEditor);
+  $("tilesClose").addEventListener("click", closeTilesEditor);
+  $("tilesBackdrop").addEventListener("click", e => { if (e.target === $("tilesBackdrop")) closeTilesEditor(); });
+  $("btnAddTile").addEventListener("click", () => openAppPicker("tile"));
+  $("tilesEditList").addEventListener("click", e => {
+    const target = e.target;
+    if (!target || !target.closest) return;
+    const tiles = loadTiles();
+    const upBtn = target.closest("[data-tile-up]");
+    if (upBtn) {
+      const i = parseInt(upBtn.getAttribute("data-tile-up"), 10);
+      if (i > 0 && i < tiles.length) {
+        const tmp = tiles[i - 1]; tiles[i - 1] = tiles[i]; tiles[i] = tmp;
+        saveTiles(tiles); renderTilesEditor(); renderHeroTiles();
+      }
+      return;
+    }
+    const downBtn = target.closest("[data-tile-down]");
+    if (downBtn) {
+      const i = parseInt(downBtn.getAttribute("data-tile-down"), 10);
+      if (i >= 0 && i < tiles.length - 1) {
+        const tmp = tiles[i + 1]; tiles[i + 1] = tiles[i]; tiles[i] = tmp;
+        saveTiles(tiles); renderTilesEditor(); renderHeroTiles();
+      }
+      return;
+    }
+    const delBtn = target.closest("[data-tile-del]");
+    if (delBtn) {
+      const i = parseInt(delBtn.getAttribute("data-tile-del"), 10);
+      if (i >= 0 && i < tiles.length) {
+        tiles.splice(i, 1);
+        saveTiles(tiles); renderTilesEditor(); renderHeroTiles();
+      }
+      return;
+    }
+    const modeBtn = target.closest("[data-tile-mode]");
+    if (modeBtn) {
+      const i = parseInt(modeBtn.getAttribute("data-tile-idx"), 10);
+      const mode = modeBtn.getAttribute("data-tile-mode") === "usd" ? "usd" : "irt";
+      if (i >= 0 && i < tiles.length && tileCanMode(tiles[i].id, mode)) {
+        tiles[i].mode = mode;
+        saveTiles(tiles); renderTilesEditor(); renderHeroTiles();
+      }
+    }
+  });
+  $("tilesEditList").addEventListener("input", e => {
+    const target = e.target;
+    if (!target || !target.getAttribute) return;
+    const idx = target.getAttribute("data-tile-label");
+    if (idx === null) return;
+    const i = parseInt(idx, 10);
+    const tiles = loadTiles();
+    if (!(i >= 0 && i < tiles.length)) return;
+    const val = String(target.value || "").trim().slice(0, 40);
+    tiles[i].label = val || null;
+    saveTiles(tiles);
+    renderHeroTiles();
+  });
   $("btnSaveAsset").addEventListener("click", saveAsset);
   $("btnDeleteAsset").addEventListener("click", deleteCurrentAsset);
   $("btnOpenHistoryFromAsset").addEventListener("click", () => {
@@ -5779,14 +6409,17 @@
       updateTxPreview();
     });
   });
-  ["txQty", "txPrice", "txFee"].forEach(id => $(id).addEventListener("input", updateTxPreview));
+  ["txQty", "txPrice", "txFee"].forEach(id => {
+    wireNumericInput(id);
+    $(id).addEventListener("input", updateTxPreview);
+  });
   $("btnTxLivePrice").addEventListener("click", () => {
     const h = state.holdings.find(x => x.id === state.txHoldingId);
     if (!h) return;
     const c = computeHoldingValue(h);
     if (!c.unitIrt || c.unitIrt <= 0) { showToast("قیمت لحظه‌ای در دسترس نیست"); return; }
     const p = c.unitIrt >= 1000 ? Math.round(c.unitIrt) : Math.round(c.unitIrt * 1e6) / 1e6;
-    $("txPrice").value = toFaStr(p);
+    $("txPrice").value = fmtInputNum(p);
     updateTxPreview();
   });
   $("btnSaveTx").addEventListener("click", saveTx);
@@ -5838,7 +6471,14 @@
     if (el) el.focus({ preventScroll: true });
   });
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && $("jpBackdrop").classList.contains("open")) {
+    if (e.key !== "Escape") return;
+    if ($("apickBackdrop").classList.contains("open")) {
+      e.preventDefault();
+      closeAppPicker();
+    } else if ($("tilesBackdrop").classList.contains("open")) {
+      e.preventDefault();
+      closeTilesEditor();
+    } else if ($("jpBackdrop").classList.contains("open")) {
       e.preventDefault();
       closeJalaliPicker();
     }
@@ -5896,7 +6536,7 @@
     });
   });
 
-  $("convAsset").addEventListener("change", renderConverter);
+  wireNumericInput("convQty");
   $("convQty").addEventListener("input", renderConverter);
 
   $("inputImport").addEventListener("change", e => {
