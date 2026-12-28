@@ -70,6 +70,7 @@
     --slice-4: #D8DFFB;
     --slice-5: #EAEEFD;
     --nav-bg: rgba(255, 255, 255, 0.78);
+    --topbar-bg: rgba(241, 241, 236, 0.84);
     --toast-bg: #111214;
     --toast-fg: #FFFFFF;
     --nav-shadow: 0 10px 30px rgba(17, 18, 20, 0.12), 0 1px 2px rgba(17, 18, 20, 0.06);
@@ -105,6 +106,7 @@
       --slice-4: #2E3865;
       --slice-5: #242C4A;
       --nav-bg: rgba(30, 32, 38, 0.78);
+      --topbar-bg: rgba(14, 15, 17, 0.84);
       --toast-bg: #F3F4F6;
       --toast-fg: #111214;
       --nav-shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
@@ -1110,37 +1112,6 @@
     gap: 4px 6px;
   }
   .detail-sub .chg { font-size: 10.5px; padding: 1px 7px; }
-  .detail-hero {
-    background: var(--fill);
-    border-radius: var(--r-inner);
-    padding: 14px;
-    margin-bottom: 12px;
-  }
-  .detail-hero-label { font-size: 12px; color: var(--quiet); }
-  .detail-hero-val {
-    margin-top: 4px;
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-  }
-  .detail-hero-unit { font-size: 13px; font-weight: 500; color: var(--quiet); }
-  .detail-hero-sub { margin-top: 4px; font-size: 12px; color: var(--quiet); }
-
-  .be-box {
-    background: var(--fill);
-    border-radius: var(--r-inner);
-    padding: 12px 14px;
-    margin-bottom: 12px;
-  }
-  .be-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .be-title { font-size: 12px; color: var(--quiet); }
   .be-track {
     position: relative;
     height: 8px;
@@ -1220,41 +1191,10 @@
   .callout .btn { min-height: 44px; font-size: 13px; }
   .callout-compact p { margin-bottom: 8px; color: var(--quiet); }
 
-  .tx-section { margin-top: 4px; }
-  .tx-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
-  .tx-title {
-    margin: 0;
-    font-size: 14px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .tx-title .glyph { width: 16px; height: 16px; color: var(--quiet); }
-  .tx-list { display: flex; flex-direction: column; }
-  .tx-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: calc(100% + 16px);
-    margin-inline: -8px;
-    padding: 10px 8px;
-    border-radius: 12px;
-    text-align: right;
-    transition: transform 130ms cubic-bezier(.22, 1, .36, 1), background-color 160ms ease-out;
-  }
-  .tx-row:active { background: var(--fill); }
   .tx-badge {
     flex: none;
-    min-width: 44px;
     text-align: center;
-    padding: 3px 8px;
+    padding: 3px 9px;
     border-radius: var(--r-pill);
     font-size: 11px;
     font-weight: 600;
@@ -1262,34 +1202,12 @@
   }
   .tx-badge.buy { background: var(--green-bg); color: var(--green); }
   .tx-badge.sell { background: var(--red-bg); color: var(--red); }
-  .tx-main {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-  }
-  .tx-line {
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .tx-sub {
-    font-size: 11.5px;
-    color: var(--quiet);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .tx-edit { width: 16px; height: 16px; color: var(--faint); flex: none; }
   .tx-empty {
     margin: 0;
-    padding: 10px 0 4px;
+    padding: 8px 0 10px;
     font-size: 12.5px;
     color: var(--quiet);
-    line-height: 1.7;
+    line-height: 1.8;
   }
 
   .holdings-hint {
@@ -1388,6 +1306,432 @@
   }
   .confirm-inline p { margin: 0 0 12px; }
 
+  /* ---------- Full-screen asset page ---------- */
+  body.asset-page-open { overflow: hidden; }
+  .asset-page {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: var(--ground);
+    color: var(--text);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-28px);
+    transition: opacity 300ms ease-out, transform 420ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 420ms;
+  }
+  .asset-page.open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 300ms ease-out, transform 420ms cubic-bezier(.22, 1, .36, 1);
+  }
+  @media (prefers-reduced-motion: reduce) { .asset-page { transform: none; } }
+
+  .ap-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 8;
+    padding: calc(env(safe-area-inset-top) + 8px) 16px 8px;
+    background: var(--topbar-bg);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    backdrop-filter: blur(18px) saturate(1.5);
+    border-bottom: 1px solid var(--fill);
+  }
+  .ap-topbar-inner {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ap-topbar .icon-btn { width: 44px; height: 44px; background: var(--fill); flex: none; }
+  .ap-topbar .icon-btn .glyph { width: 20px; height: 20px; }
+  .ap-top-title { flex: 1; min-width: 0; text-align: center; line-height: 1.35; }
+  .ap-top-name {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ap-top-sub { display: block; font-size: 10.5px; color: var(--quiet); }
+
+  .ap-body {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 12px 16px 16px;
+    min-height: calc(100dvh - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+  .ap-body > .card + .card { margin-top: 12px; }
+  .ap-card { padding: 16px; }
+
+  .ap-hero { position: relative; padding: 18px 16px 16px; overflow: hidden; }
+  .ap-hero::before {
+    content: "";
+    position: absolute;
+    top: -90px;
+    left: -60px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent-soft) 0%, rgba(0, 0, 0, 0) 70%);
+    pointer-events: none;
+  }
+  .ap-hero-top { display: flex; align-items: center; gap: 12px; position: relative; }
+  .ap-hero-top .asset-ico { width: 52px; height: 52px; box-shadow: var(--card-shadow); }
+  .ap-hero-top .asset-ico .ico-txt { font-size: 17px; }
+  .ap-hero-name { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+  .ap-hero-price {
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--quiet);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 5px;
+  }
+  .ap-hero-price .chg { font-size: 10.5px; padding: 1px 7px; }
+  .ap-hero-value { margin-top: 18px; position: relative; }
+  .ap-hero-label { font-size: 12px; color: var(--quiet); }
+  .ap-hero-num {
+    margin-top: 2px;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ap-hero-num .num {
+    font-size: clamp(30px, 9vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+  .ap-hero-unit { font-size: 14px; font-weight: 500; color: var(--quiet); }
+  .ap-hero-sub {
+    margin-top: 5px;
+    font-size: 12px;
+    color: var(--quiet);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px 7px;
+  }
+  .dot-sep {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--faint);
+    display: inline-block;
+    flex: none;
+  }
+  .ap-ret {
+    margin-top: 14px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: var(--r-inner);
+    background: var(--fill);
+  }
+  .ap-ret.up { background: var(--green-bg); }
+  .ap-ret.down { background: var(--red-bg); }
+  .ap-ret-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .ap-ret-label { font-size: 11px; color: var(--quiet); }
+  .ap-ret-val {
+    font-size: 14.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ap-ret-val .glyph { width: 15px; height: 15px; display: inline-block; vertical-align: -2px; }
+  .ap-ret-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    flex: none;
+    text-align: left;
+  }
+  .ap-ret-pct { font-size: 15px; font-weight: 700; }
+  .ap-ret-hint { font-size: 10.5px; color: var(--quiet); white-space: nowrap; }
+
+  /* range chips */
+  .ap-range-row {
+    display: flex;
+    gap: 6px;
+    margin: 2px 0 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .ap-range-row::-webkit-scrollbar { display: none; }
+  .ap-range {
+    flex: 1 0 auto;
+    min-height: 34px;
+    padding: 0 10px;
+    border-radius: var(--r-pill);
+    background: var(--fill);
+    color: var(--quiet);
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .ap-range.active { background: var(--key); color: var(--on-key); }
+  .ap-range:disabled { opacity: .35; }
+
+  /* charts */
+  .ap-chart-wrap { margin: 0 -2px; }
+  .ap-chart-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .chart-grid { stroke: var(--fill); stroke-width: 1; }
+  .chart-ylabel { font-size: 9.5px; fill: var(--quiet); font-family: inherit; }
+  .chart-xlabel { font-size: 9.5px; fill: var(--faint); font-family: inherit; }
+  .chart-line {
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .chart-line.up { stroke: var(--green); }
+  .chart-line.down { stroke: var(--red); }
+  .chart-line.accent { stroke: var(--accent); }
+  .chart-line.quiet { stroke: var(--faint); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  .stop-up-top { stop-color: var(--green); stop-opacity: .28; }
+  .stop-up-bot { stop-color: var(--green); stop-opacity: 0; }
+  .stop-down-top { stop-color: var(--red); stop-opacity: .26; }
+  .stop-down-bot { stop-color: var(--red); stop-opacity: 0; }
+  .stop-accent-top { stop-color: var(--accent); stop-opacity: .24; }
+  .stop-accent-bot { stop-color: var(--accent); stop-opacity: 0; }
+  .chart-ref { stroke: var(--amber); stroke-width: 1.3; stroke-dasharray: 5 4; }
+  .chart-ref-text {
+    font-size: 9.5px;
+    font-weight: 600;
+    fill: var(--amber);
+    font-family: inherit;
+    paint-order: stroke;
+    stroke: var(--card);
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
+  }
+  .chart-mk { stroke: var(--card); stroke-width: 1.8; }
+  .chart-mk.buy { fill: var(--green); }
+  .chart-mk.sell { fill: var(--red); }
+  .chart-dot { stroke: var(--card); stroke-width: 2; }
+  .chart-dot.up { fill: var(--green); }
+  .chart-dot.down { fill: var(--red); }
+  .chart-dot.accent { fill: var(--accent); }
+  .ap-body.ap-anim .chart-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sparkdraw 1100ms cubic-bezier(.22, 1, .36, 1) forwards; }
+  .ap-body.ap-anim .chart-line.quiet { stroke-dasharray: 4 4; animation: none; }
+  .ap-body.ap-anim .chart-area-fill { opacity: 0; animation: chartAreaIn 700ms ease-out 180ms forwards; }
+  @keyframes chartAreaIn { to { opacity: 1; } }
+
+  .chart-skeleton {
+    height: 200px;
+    border-radius: var(--r-inner);
+    background: var(--fill);
+    position: relative;
+    overflow: hidden;
+  }
+  .chart-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, .4) 50%, transparent 80%);
+    transform: translateX(-100%);
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+  @media (prefers-color-scheme: dark) {
+    .chart-skeleton::after { background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, .07) 50%, transparent 80%); }
+  }
+  @keyframes shimmer { to { transform: translateX(100%); } }
+
+  .ap-chart-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 168px;
+    padding: 20px 16px;
+    border-radius: var(--r-inner);
+    background: var(--fill);
+    text-align: center;
+    color: var(--quiet);
+    font-size: 12.5px;
+    line-height: 1.8;
+  }
+  .ap-chart-empty .glyph { width: 26px; height: 26px; color: var(--faint); }
+  .ap-chart-empty .btn { min-height: 40px; font-size: 12.5px; margin-top: 2px; padding: 0 16px; }
+
+  .ap-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 14px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--quiet);
+  }
+  .ap-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .lg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .lg-dot.buy { background: var(--green); }
+  .lg-dot.sell { background: var(--red); }
+  .lg-line { width: 16px; height: 0; border-top: 2px dashed var(--amber); display: inline-block; }
+  .lg-line.quiet { border-top-color: var(--faint); }
+  .lg-line.accent { border-top: 2px solid var(--accent); }
+
+  .ap-stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .ap-stat { background: var(--fill); border-radius: 12px; padding: 8px 8px 7px; min-width: 0; }
+  .ap-stat-l {
+    display: block;
+    font-size: 10px;
+    color: var(--quiet);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ap-stat-v {
+    display: block;
+    margin-top: 2px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ap-stat-v.up { color: var(--green); }
+  .ap-stat-v.down { color: var(--red); }
+  .ap-stat-s {
+    display: block;
+    margin-top: 1px;
+    font-size: 9px;
+    color: var(--faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ap-chart-note {
+    margin-top: 9px;
+    font-size: 10.5px;
+    color: var(--faint);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    align-items: center;
+  }
+  .ap-cache-tag {
+    background: var(--amber-bg);
+    color: var(--amber);
+    border-radius: var(--r-pill);
+    padding: 1px 7px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  /* break-even card */
+  .ap-card .be-track { background: var(--fill); }
+  .be-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .be-mini { background: var(--fill); border-radius: var(--r-inner); padding: 9px 11px; min-width: 0; }
+  .be-mini-l { font-size: 10.5px; color: var(--quiet); display: block; }
+  .be-mini-v {
+    font-size: 13.5px;
+    font-weight: 700;
+    display: block;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .be-hint { margin: 10px 0 0; font-size: 12px; color: var(--quiet); line-height: 1.8; }
+  .be-hint strong { color: var(--text); font-weight: 600; }
+
+  /* metrics card */
+  .ap-card .metrics { margin-bottom: 0; }
+
+  /* transaction timeline */
+  .ap-tl { position: relative; margin-top: 6px; }
+  .ap-tl::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    right: 7px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--fill);
+  }
+  .tl-item {
+    position: relative;
+    display: block;
+    width: 100%;
+    text-align: right;
+    padding: 5px 26px 5px 0;
+    border-radius: 12px;
+  }
+  .tl-node {
+    position: absolute;
+    right: 2px;
+    top: 16px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--card);
+    z-index: 1;
+  }
+  .tl-node.buy { background: var(--green); }
+  .tl-node.sell { background: var(--red); }
+  .tl-card {
+    display: block;
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 9px 11px;
+    transition: background-color 160ms ease-out;
+  }
+  .tl-item:active .tl-card { background: var(--accent-soft); }
+  .tl-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; }
+  .tl-head .tx-badge { padding: 2px 8px; font-size: 10.5px; }
+  .tl-date { font-size: 11px; color: var(--quiet); }
+  .tl-ago { font-size: 10.5px; color: var(--faint); }
+  .tl-main { display: block; margin-top: 5px; font-size: 13.5px; font-weight: 700; line-height: 1.5; }
+  .tl-sub { display: block; margin-top: 2px; font-size: 11.5px; color: var(--quiet); line-height: 1.7; overflow-wrap: anywhere; }
+  .tl-run { display: block; margin-top: 4px; font-size: 10.5px; color: var(--faint); }
+
+  /* sticky bottom action bar */
+  .ap-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 9;
+    padding: 12px 16px calc(10px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--ground) 64%, rgba(0, 0, 0, 0) 100%);
+  }
+  .ap-bar-inner {
+    width: 100%;
+    max-width: 728px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+  }
+  .ap-bar .btn { min-height: 50px; }
+  .ap-bar .btn:disabled { opacity: .4; }
+
   /* ---------- Wide layout ---------- */
   @media (min-width: 900px) {
     .app { padding: 28px 28px calc(var(--nav-h) + env(safe-area-inset-bottom) + 48px); }
@@ -1427,6 +1771,7 @@
   <symbol id="glyph-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></symbol>
   <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
   <symbol id="glyph-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="glyph-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
   <symbol id="glyph-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
   <symbol id="glyph-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
   <symbol id="glyph-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
@@ -1738,28 +2083,32 @@
   </div>
 </div>
 
-<!-- ASSET DETAIL & ANALYTICS SHEET -->
-<div class="backdrop" id="detailBackdrop">
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
-    <div class="detail-head">
-      <span id="detailIcon"></span>
-      <div class="detail-head-main">
-        <h3 class="sheet-title" id="detailTitle">—</h3>
-        <div class="detail-sub" id="detailPriceLine"></div>
+<!-- FULL-SCREEN ASSET PAGE -->
+<div id="assetPage" class="asset-page" aria-hidden="true" aria-labelledby="apTopName">
+  <header class="ap-topbar">
+    <div class="ap-topbar-inner">
+      <button type="button" class="icon-btn" id="apBack" aria-label="بازگشت به پورتفوی">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+      </button>
+      <div class="ap-top-title">
+        <span class="ap-top-name" id="apTopName">—</span>
+        <span class="ap-top-sub" id="apTopSub">جزئیات دارایی</span>
       </div>
-      <button type="button" class="sheet-close" id="detailClose" aria-label="بستن">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      <button type="button" class="icon-btn" id="apEdit" aria-label="ویرایش اطلاعات دارایی">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-edit"></use></svg>
       </button>
     </div>
-    <div id="detailBody"></div>
-    <div class="sheet-actions">
-      <button type="button" class="btn btn-primary" id="btnDetailAddTx">
+  </header>
+  <main class="ap-body ap-anim" id="apBody"></main>
+  <div class="ap-bar">
+    <div class="ap-bar-inner">
+      <button type="button" class="btn btn-primary" id="apBuyBtn">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
-        <span>ثبت معامله</span>
+        <span>ثبت خرید</span>
       </button>
-      <button type="button" class="btn btn-fill" id="btnDetailEditAsset">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-edit"></use></svg>
-        <span>ویرایش دارایی</span>
+      <button type="button" class="btn btn-secondary" id="apSellBtn">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-minus"></use></svg>
+        <span>ثبت فروش</span>
       </button>
     </div>
   </div>
@@ -2455,6 +2804,399 @@
     return toFa(String(j.jy).padStart(4, "0")) + "/" + toFa(String(j.jm).padStart(2, "0")) + "/" + toFa(String(j.jd).padStart(2, "0"));
   }
 
+  // ---------- History series, range & chart helpers (pure) ----------
+  const RANGE_DEFS = [
+    { key: "7", label: "۷ روز", days: 7 },
+    { key: "30", label: "۳۰ روز", days: 30 },
+    { key: "90", label: "۹۰ روز", days: 90 },
+    { key: "365", label: "۱ سال", days: 365 },
+    { key: "all", label: "همه", days: 0 }
+  ];
+
+  function histNum(v) {
+    if (v === null || v === undefined || v === "") return null;
+    if (typeof v === "number") return Number.isFinite(v) ? v : null;
+    const n = Number(String(v).replace(/,/g, "").trim());
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function ymdFromUtcMs(ms) {
+    const d = new Date(Number(ms));
+    if (isNaN(d.getTime())) return "";
+    const y = d.getUTCFullYear();
+    const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+    const day = String(d.getUTCDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+
+  function addDaysYmd(ymd, delta) {
+    const t = parseYmd(ymd);
+    if (t === null) return "";
+    return ymdFromUtcMs(t + Number(delta || 0) * 86400000);
+  }
+
+  function normalizeHistoryPoints(list) {
+    const byDate = {};
+    const order = [];
+    const arr = Array.isArray(list) ? list : [];
+    for (const row of arr) {
+      if (!row) continue;
+      let d = "", v = null;
+      if (Array.isArray(row)) { d = row[0]; v = histNum(row[1]); }
+      else if (typeof row === "object") { d = row.date; v = histNum(row.price !== undefined ? row.price : row.value); }
+      if (!isValidYmd(d)) continue;
+      if (v === null || !Number.isFinite(v) || v <= 0) continue;
+      const ds = String(d).trim();
+      if (!Object.prototype.hasOwnProperty.call(byDate, ds)) order.push(ds);
+      byDate[ds] = v;
+    }
+    order.sort();
+    const out = [];
+    for (const d of order) out.push([d, byDate[d]]);
+    return out;
+  }
+
+  function filterRangePoints(points, rangeKey, todayStr) {
+    if (!Array.isArray(points) || points.length === 0) return [];
+    let def = RANGE_DEFS[RANGE_DEFS.length - 1];
+    for (const r of RANGE_DEFS) if (r.key === rangeKey) def = r;
+    if (!def.days) return points.slice();
+    const lastDate = points[points.length - 1][0];
+    const today = isValidYmd(todayStr) ? todayStr : lastDate;
+    const cutoff = addDaysYmd(today, -(def.days - 1));
+    const out = [];
+    for (const p of points) if (p[0] >= cutoff) out.push(p);
+    if (out.length >= 2) return out;
+    return points.slice(-Math.min(points.length, def.days));
+  }
+
+  function rangeHasEnough(points, rangeKey, todayStr) {
+    if (!Array.isArray(points) || points.length < 2) return false;
+    if (rangeKey === "all") return true;
+    return filterRangePoints(points, rangeKey, todayStr).length >= 2;
+  }
+
+  function calcRangeStats(points) {
+    if (!Array.isArray(points) || points.length < 2) return null;
+    let high = -Infinity, low = Infinity, sum = 0, highDate = "", lowDate = "";
+    for (const p of points) {
+      const v = Number(p[1]);
+      if (!Number.isFinite(v)) continue;
+      sum += v;
+      if (v > high) { high = v; highDate = p[0]; }
+      if (v < low) { low = v; lowDate = p[0]; }
+    }
+    if (!Number.isFinite(high) || !Number.isFinite(low)) return null;
+    const first = Number(points[0][1]) || 0;
+    const last = Number(points[points.length - 1][1]) || 0;
+    const d0 = parseYmd(points[0][0]);
+    const d1 = parseYmd(points[points.length - 1][0]);
+    return {
+      first: first,
+      last: last,
+      high: high,
+      low: low,
+      highDate: highDate,
+      lowDate: lowDate,
+      avg: sum / points.length,
+      changeAbs: last - first,
+      changePct: first > 0 ? ((last - first) / first) * 100 : 0,
+      volatilityPct: low > 0 ? ((high - low) / low) * 100 : 0,
+      days: (d0 !== null && d1 !== null) ? Math.max(0, Math.round((d1 - d0) / 86400000)) : 0
+    };
+  }
+
+  function buildValueSeries(histPoints, txList, opts) {
+    opts = opts || {};
+    if (!Array.isArray(histPoints) || histPoints.length === 0) return null;
+    const today = isValidYmd(opts.today) ? opts.today : histPoints[histPoints.length - 1][0];
+    const events = Array.isArray(txList) ? txList.slice() : [];
+    events.sort((a, b) => {
+      const da = isValidYmd(a.date) ? a.date : "";
+      const db = isValidYmd(b.date) ? b.date : "";
+      if (da !== db) return da < db ? -1 : 1;
+      if (a.type !== b.type) return a.type === "buy" ? -1 : 1;
+      return (a._i || 0) - (b._i || 0);
+    });
+    let baseQty = 0, baseCost = 0, hasCost = false;
+    const dated = [];
+    for (const ev of events) {
+      const qty = Math.abs(Number(ev.qty)) || 0;
+      if (qty <= 0) continue;
+      const price = Math.max(0, Number(ev.priceIrt) || 0);
+      const fee = Math.max(0, Number(ev.feeIrt) || 0);
+      if (ev.type === "buy" && qty * price + fee > 0) hasCost = true;
+      if (!isValidYmd(ev.date)) {
+        if (ev.type !== "sell") {
+          baseQty += qty;
+          baseCost += qty * price + fee;
+        } else {
+          const sq = Math.min(qty, baseQty);
+          const avg = baseQty > 0 ? baseCost / baseQty : 0;
+          baseQty -= sq;
+          baseCost -= avg * sq;
+          if (baseQty <= 1e-9) { baseQty = 0; baseCost = 0; }
+        }
+      } else {
+        dated.push({ date: String(ev.date).trim(), type: ev.type === "sell" ? "sell" : "buy", qty: qty, price: price, fee: fee });
+      }
+    }
+    if (events.length === 0) {
+      baseQty = Math.max(0, Number(opts.baseQty) || 0);
+      baseCost = Math.max(0, Number(opts.baseCost) || 0);
+      hasCost = opts.hasCost === true && baseCost > 0;
+    }
+    if (baseCost > 0) hasCost = true;
+    const firstDated = dated.length ? dated[0].date : null;
+    let startDate = histPoints[0][0];
+    if (firstDated) {
+      const pre = addDaysYmd(firstDated, -7);
+      if (pre && pre > startDate) startDate = pre;
+    }
+    const out = [];
+    let di = 0;
+    let qtyNow = baseQty, costNow = baseCost;
+    for (const p of histPoints) {
+      const d = p[0];
+      if (d < startDate) continue;
+      while (di < dated.length && dated[di].date <= d) {
+        const ev = dated[di++];
+        if (ev.type === "buy") {
+          qtyNow += ev.qty;
+          costNow += ev.qty * ev.price + ev.fee;
+        } else {
+          const sq = Math.min(ev.qty, qtyNow);
+          const avg = qtyNow > 0 ? costNow / qtyNow : 0;
+          qtyNow -= sq;
+          costNow -= avg * sq;
+          if (qtyNow <= 1e-9) { qtyNow = 0; costNow = 0; }
+        }
+      }
+      const price = Number(p[1]) || 0;
+      out.push([d, qtyNow * price, hasCost ? costNow : null]);
+    }
+    if (out.length === 0) {
+      const lastP = histPoints[histPoints.length - 1];
+      out.push([lastP[0], qtyNow * (Number(lastP[1]) || 0), hasCost ? costNow : null]);
+    }
+    if (out.length < 2) {
+      const prevDay = addDaysYmd(out[0][0], -7);
+      if (prevDay) out.unshift([prevDay, 0, hasCost ? 0 : null]);
+    }
+    let peak = 0, peakDate = "", maxDd = 0, ddDate = "", lastVal = 0;
+    for (const row of out) {
+      const v = row[1];
+      if (!Number.isFinite(v)) continue;
+      lastVal = v;
+      if (v > peak) { peak = v; peakDate = row[0]; }
+      if (peak > 0 && v >= 0) {
+        const dd = ((v - peak) / peak) * 100;
+        if (dd < maxDd) { maxDd = dd; ddDate = row[0]; }
+      }
+    }
+    const d0 = parseYmd(out[0][0]);
+    const d1 = parseYmd(out[out.length - 1][0]);
+    const spanDays = (d0 !== null && d1 !== null) ? Math.max(0, Math.round((d1 - d0) / 86400000)) : 0;
+    return {
+      points: out,
+      summary: {
+        firstValue: out[0][1],
+        lastValue: lastVal,
+        peak: peak,
+        peakDate: peakDate,
+        maxDrawdownPct: maxDd,
+        drawdownDate: ddDate,
+        spanDays: spanDays
+      }
+    };
+  }
+
+  function smoothPath(pts) {
+    if (!pts.length) return "";
+    let d = "M" + pts[0][0].toFixed(2) + "," + pts[0][1].toFixed(2);
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = i > 0 ? pts[i - 1] : pts[i];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = i + 2 < pts.length ? pts[i + 2] : p2;
+      const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+      const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+      const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+      const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+      d += " C" + c1x.toFixed(2) + "," + c1y.toFixed(2) + " " + c2x.toFixed(2) + "," + c2y.toFixed(2) + " " + p2[0].toFixed(2) + "," + p2[1].toFixed(2);
+    }
+    return d;
+  }
+
+  function chartEscape(s) {
+    return String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+  }
+
+  function chartFmtCompact(v) {
+    if (!Number.isFinite(v)) return "—";
+    const a = Math.abs(v);
+    const sign = v < 0 ? "-" : "";
+    if (a >= 1e9) return sign + faNum(a / 1e9, a >= 1e10 ? 1 : 2) + " میلیارد";
+    if (a >= 1e6) return sign + faNum(a / 1e6, a >= 1e8 ? 0 : 1) + " میلیون";
+    if (a >= 1e3) return sign + faNum(a / 1e3, a >= 1e5 ? 0 : 1) + " هزار";
+    return sign + faNum(a, a >= 10 ? 1 : 2);
+  }
+
+  function downsamplePoints(points, maxPoints) {
+    const n = points.length;
+    if (n <= maxPoints) return points.slice();
+    const out = [];
+    let lastIdx = -1;
+    for (let i = 0; i < maxPoints; i++) {
+      const idx = Math.round(i * (n - 1) / (maxPoints - 1));
+      if (idx === lastIdx) continue;
+      lastIdx = idx;
+      out.push(points[idx]);
+    }
+    return out;
+  }
+
+  function chartRefInRange(low, high, refVal) {
+    if (!Number.isFinite(refVal) || refVal <= 0 || !Number.isFinite(low) || !Number.isFinite(high)) return false;
+    const span0 = high - low;
+    const reach = span0 > 0 ? span0 * 2 : Math.max(high * 0.25, 1);
+    return refVal >= low - reach && refVal <= high + reach;
+  }
+
+  function assetLineChart(opts) {
+    opts = opts || {};
+    const W = 360;
+    const H = Number(opts.height) > 0 ? Number(opts.height) : 200;
+    const padL = 6, padR = 66, padT = 14, padB = 26;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const uid = String(opts.id || "chart").replace(/[^a-zA-Z0-9_-]/g, "");
+    const privacyCls = opts.privacy ? " privacy-mask" : "";
+    let minT = Infinity, maxT = -Infinity;
+    let minY = Infinity, maxY = -Infinity;
+    const series = [];
+    const rawSeries = Array.isArray(opts.series) ? opts.series : [];
+    for (let s = 0; s < rawSeries.length; s++) {
+      const def = rawSeries[s] || {};
+      const pts = [];
+      for (const p of (Array.isArray(def.points) ? def.points : [])) {
+        if (!Array.isArray(p)) continue;
+        const t = parseYmd(p[0]);
+        const v = Number(p[1]);
+        if (t === null || !Number.isFinite(v)) continue;
+        pts.push([t, v, p[0]]);
+        if (t < minT) minT = t;
+        if (t > maxT) maxT = t;
+        if (v < minY) minY = v;
+        if (v > maxY) maxY = v;
+      }
+      if (pts.length) {
+        pts.sort((a, b) => a[0] - b[0]);
+        series.push({
+          pts: downsamplePoints(pts, 150),
+          kind: (def.kind === "up" || def.kind === "down" || def.kind === "quiet") ? def.kind : "accent",
+          area: def.area !== false && !def.dash,
+          smooth: def.smooth !== false,
+          dash: !!def.dash
+        });
+      }
+    }
+    if (!series.length || !Number.isFinite(minT) || !Number.isFinite(maxT) || !Number.isFinite(minY) || !Number.isFinite(maxY)) return "";
+    if (maxT === minT) { minT -= 86400000; maxT += 86400000; }
+    let refVal = null;
+    if (opts.refLine && Number.isFinite(Number(opts.refLine.value)) && Number(opts.refLine.value) > 0) {
+      const rv = Number(opts.refLine.value);
+      if (chartRefInRange(minY, maxY, rv)) {
+        refVal = rv;
+        if (rv < minY) minY = rv;
+        if (rv > maxY) maxY = rv;
+      }
+    }
+    let span = maxY - minY;
+    if (!(span > 0)) span = Math.max(Math.abs(maxY) * 0.02, 1);
+    minY -= span * 0.08;
+    maxY += span * 0.08;
+    if (minY < 0 && !opts.allowNegative) minY = 0;
+    span = (maxY - minY) || 1;
+    const xOf = t => padL + ((t - minT) / (maxT - minT)) * plotW;
+    const yOf = v => padT + (1 - (v - minY) / span) * plotH;
+    const f1 = n => n.toFixed(1);
+    let grid = "";
+    const gridCount = 4;
+    for (let i = 0; i < gridCount; i++) {
+      const gy = padT + (i / (gridCount - 1)) * plotH;
+      const gv = maxY - (i / (gridCount - 1)) * span;
+      grid += `<line class="chart-grid" x1="${padL}" y1="${f1(gy)}" x2="${padL + plotW}" y2="${f1(gy)}"></line>`;
+      if (i === 0 || i === gridCount - 1) {
+        grid += `<text class="chart-ylabel${privacyCls}" x="${W - 2}" y="${f1(gy + 3)}" text-anchor="end">${chartFmtCompact(gv)}</text>`;
+      }
+    }
+    let defs = "";
+    let paths = "";
+    for (let s = 0; s < series.length; s++) {
+      const sr = series[s];
+      const xy = [];
+      for (const p of sr.pts) xy.push([xOf(p[0]), yOf(p[1])]);
+      if (!xy.length) continue;
+      let lineD = "";
+      if (sr.smooth) {
+        lineD = smoothPath(xy);
+      } else {
+        lineD = "M" + f1(xy[0][0]) + "," + f1(xy[0][1]);
+        for (let k = 1; k < xy.length; k++) lineD += " L" + f1(xy[k][0]) + "," + f1(xy[k][1]);
+      }
+      const gid = "cg-" + uid + "-" + s;
+      if (sr.area) {
+        defs += `<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" class="stop-${sr.kind}-top"></stop><stop offset="100%" class="stop-${sr.kind}-bot"></stop></linearGradient>`;
+        const firstPt = xy[0], lastPt = xy[xy.length - 1];
+        const areaD = lineD + " L" + f1(lastPt[0]) + "," + f1(padT + plotH) + " L" + f1(firstPt[0]) + "," + f1(padT + plotH) + " Z";
+        paths += `<path class="chart-area-fill" d="${areaD}" fill="url(#${gid})"></path>`;
+      }
+      const cls = "chart-line " + sr.kind + (sr.dash ? " quiet" : "");
+      paths += sr.dash
+        ? `<path class="${cls}" d="${lineD}"></path>`
+        : `<path class="${cls}" pathLength="1" d="${lineD}"></path>`;
+    }
+    let refHtml = "";
+    if (refVal !== null) {
+      const ry = yOf(refVal);
+      refHtml += `<line class="chart-ref" x1="${padL}" y1="${f1(ry)}" x2="${padL + plotW}" y2="${f1(ry)}"></line>`;
+      if (opts.refLine && opts.refLine.label) {
+        const ty = ry < padT + 14 ? ry + 13 : ry - 5;
+        refHtml += `<text class="chart-ref-text${privacyCls}" x="${padL + plotW}" y="${f1(ty)}" text-anchor="end">${chartEscape(opts.refLine.label)}</text>`;
+      }
+    }
+    let markersHtml = "";
+    const main = series[0];
+    if (main && Array.isArray(opts.markers)) {
+      for (const m of opts.markers) {
+        if (!m) continue;
+        const mt = parseYmd(m.date);
+        if (mt === null || mt < minT || mt > maxT) continue;
+        let mv = null;
+        for (const p of main.pts) {
+          if (p[0] <= mt) mv = p[1];
+          else break;
+        }
+        if (mv === null) mv = main.pts[0][1];
+        const mx = xOf(mt), my = yOf(mv);
+        const cls = m.type === "sell" ? "sell" : "buy";
+        markersHtml += `<circle class="chart-mk ${cls}" cx="${f1(mx)}" cy="${f1(my)}" r="4.2"></circle>`;
+      }
+    }
+    let dotHtml = "";
+    if (main && main.pts.length && opts.showEndDot !== false) {
+      const lp = main.pts[main.pts.length - 1];
+      dotHtml = `<circle class="chart-dot ${main.kind}" cx="${f1(xOf(lp[0]))}" cy="${f1(yOf(lp[1]))}" r="4"></circle>`;
+    }
+    const startStr = ymdFromUtcMs(minT), midStr = ymdFromUtcMs(Math.round((minT + maxT) / 2)), endStr = ymdFromUtcMs(maxT);
+    const xLabels = `<text class="chart-xlabel" x="${padL}" y="${H - 6}" text-anchor="start">${fmtShamsiDate(startStr)}</text>` +
+      `<text class="chart-xlabel" x="${f1(padL + plotW / 2)}" y="${H - 6}" text-anchor="middle">${fmtShamsiDate(midStr)}</text>` +
+      `<text class="chart-xlabel" x="${padL + plotW}" y="${H - 6}" text-anchor="end">${fmtShamsiDate(endStr)}</text>`;
+    return `<svg class="ap-svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet">` +
+      `<defs>${defs}</defs>${grid}${paths}${refHtml}${markersHtml}${dotHtml}${xLabels}</svg>`;
+  }
+
   // ---------- Asset analytics (weighted-average cost basis) ----------
   function calcAssetAnalytics(h, currentUnitIrt, usdIrt) {
     const unitNow = Number.isFinite(Number(currentUnitIrt)) ? Number(currentUnitIrt) : 0;
@@ -2600,7 +3342,11 @@
     marketCat: "all",
     marketQuery: "",
     editingId: null,
-    detailId: null,
+    assetPageId: null,
+    assetRange: "30",
+    apHist: null,
+    apHistReq: 0,
+    apPushed: false,
     actionMenuId: null,
     actionMenuOpenedAt: 0,
     txHoldingId: null,
@@ -2855,23 +3601,6 @@
         setTimeout(() => el.classList.remove("flash"), 950);
       }
     });
-  }
-
-  function smoothPath(pts) {
-    if (!pts.length) return "";
-    let d = `M${pts[0][0].toFixed(2)},${pts[0][1].toFixed(2)}`;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p0 = i > 0 ? pts[i - 1] : pts[i];
-      const p1 = pts[i];
-      const p2 = pts[i + 1];
-      const p3 = i + 2 < pts.length ? pts[i + 2] : p2;
-      const c1x = p1[0] + (p2[0] - p0[0]) / 6;
-      const c1y = p1[1] + (p2[1] - p0[1]) / 6;
-      const c2x = p2[0] - (p3[0] - p1[0]) / 6;
-      const c2y = p2[1] - (p3[1] - p1[1]) / 6;
-      d += ` C${c1x.toFixed(2)},${c1y.toFixed(2)} ${c2x.toFixed(2)},${c2y.toFixed(2)} ${p2[0].toFixed(2)},${p2[1].toFixed(2)}`;
-    }
-    return d;
   }
 
   function sparkSvg(values, w = 60, h = 26, i = 0, pct = null) {
@@ -3332,7 +4061,7 @@
     renderBubbleCalc();
     renderSnapshots();
     renderExportLink();
-    if (state.detailId && $("detailBackdrop").classList.contains("open")) renderDetailSheet();
+    if (state.assetPageId) renderAssetPage(true);
   }
 
   // ---------- Sheet handlers ----------
@@ -3506,9 +4235,11 @@
 
   function deleteCurrentAsset() {
     if (!state.editingId) return;
-    localStorage.removeItem("asset:" + state.editingId);
+    const deletedId = state.editingId;
+    localStorage.removeItem("asset:" + deletedId);
     loadLocalData();
     closeAssetSheet();
+    if (state.assetPageId === deletedId) closeAssetPage();
     renderAll();
     showToast("دارایی حذف شد");
   }
@@ -3571,7 +4302,7 @@
         return;
       }
       if (moved) { moved = false; return; }
-      openDetailSheet(id);
+      openAssetPage(id);
     });
   }
 
@@ -3596,25 +4327,280 @@
     state.actionMenuId = null;
   }
 
-  // ---------- Asset detail & analytics sheet ----------
-  function openDetailSheet(id) {
+  // ---------- Asset page: market history, cache & renderer ----------
+  const HIST_CACHE_PREFIX = "cache:hist_daily_v1:";
+  const HIST_CACHE_TTL_MS = 3 * 60 * 60 * 1000;
+  const HIST_FETCH_TIMEOUT_MS = 9000;
+  const HIST_CACHE_MAX_POINTS = 1200;
+
+  function compressHistForCache(points) {
+    if (!Array.isArray(points)) return [];
+    if (points.length <= HIST_CACHE_MAX_POINTS) return points.slice();
+    const recentN = 480;
+    const recent = points.slice(points.length - recentN);
+    const older = points.slice(0, points.length - recentN);
+    const target = HIST_CACHE_MAX_POINTS - recentN;
+    const sampled = [];
+    let lastIdx = -1;
+    for (let i = 0; i < target; i++) {
+      const idx = Math.round(i * (older.length - 1) / (target - 1));
+      if (idx === lastIdx) continue;
+      lastIdx = idx;
+      sampled.push(older[idx]);
+    }
+    return sampled.concat(recent);
+  }
+
+  function readHistCache(assetId) {
+    try {
+      const raw = localStorage.getItem(HIST_CACHE_PREFIX + assetId);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      if (!obj || !Array.isArray(obj.points) || obj.points.length < 2) return null;
+      const ts = Number(obj._ts) || 0;
+      return {
+        fresh: Date.now() - ts <= HIST_CACHE_TTL_MS,
+        ts: ts,
+        native: obj.points,
+        currency: obj.currency === "USD" ? "USD" : "IRT",
+        source: obj.source || "nerkhara",
+        proxy: !!obj.proxy,
+        stale: !!obj.stale,
+        limited: !!obj.limited
+      };
+    } catch (e) { return null; }
+  }
+
+  function writeHistCache(assetId, data) {
+    try {
+      localStorage.setItem(HIST_CACHE_PREFIX + assetId, JSON.stringify({
+        _ts: Date.now(),
+        points: compressHistForCache(data.native),
+        currency: data.currency,
+        source: data.source || "nerkhara",
+        proxy: !!data.proxy,
+        stale: !!data.stale,
+        limited: !!data.limited
+      }));
+    } catch (e) {}
+  }
+
+  function parseNerkharaHistoryData(data) {
+    const pts = (data && Array.isArray(data.points)) ? data.points : [];
+    const rows = [];
+    for (const p of pts) {
+      if (!Array.isArray(p)) continue;
+      const v = histNum(p[1]);
+      if (!isValidYmd(p[0]) || v === null || v <= 0) continue;
+      rows.push([String(p[0]).trim(), v]);
+    }
+    const currency = (data && data.unit === "US dollar") ? "USD" : "IRT";
+    return { native: normalizeHistoryPoints(rows), currency: currency };
+  }
+
+  function parseCoinGeckoChartData(data) {
+    const arr = (data && Array.isArray(data.prices)) ? data.prices : [];
+    const rows = [];
+    for (const p of arr) {
+      if (!Array.isArray(p)) continue;
+      const ms = Number(p[0]);
+      const v = histNum(p[1]);
+      if (!Number.isFinite(ms) || v === null || v <= 0) continue;
+      const d = ymdFromUtcMs(ms);
+      if (isValidYmd(d)) rows.push([d, Math.round(v * 1e6) / 1e6]);
+    }
+    return normalizeHistoryPoints(rows);
+  }
+
+  async function tryNerkharaHistory(id) {
+    const url = "https://nerkhara.com/api/v1/history/" + encodeURIComponent(id) + ".json";
+    const data = await fetchJsonWithTimeout(url, HIST_FETCH_TIMEOUT_MS);
+    return parseNerkharaHistoryData(data);
+  }
+
+  async function tryCoinGeckoHistory(cgId, days) {
+    const url = "https://api.coingecko.com/api/v3/coins/" + encodeURIComponent(cgId) +
+      "/market_chart?vs_currency=usd&days=" + (Number(days) || 365);
+    const data = await fetchJsonWithTimeout(url, HIST_FETCH_TIMEOUT_MS);
+    return parseCoinGeckoChartData(data);
+  }
+
+  async function fetchAssetHistoryNative(assetId) {
+    const cgId = COINGECKO_MAP[assetId];
+    if (cgId) {
+      const native = await tryCoinGeckoHistory(cgId, 365);
+      if (!native || native.length < 2) throw new Error("empty-history");
+      return { native: native, currency: "USD", source: "coingecko", limited: true };
+    }
+    if (assetId === "xau") {
+      let nk = null;
+      try { nk = await tryNerkharaHistory("xau"); } catch (e) { nk = null; }
+      const fresh = nk && nk.native.length >= 2 &&
+        dateDiffDays(nk.native[nk.native.length - 1][0], todayKey()) <= 5;
+      if (fresh) return { native: nk.native, currency: nk.currency, source: "nerkhara", stale: false };
+      try {
+        const proxyPts = await tryCoinGeckoHistory("pax-gold", 365);
+        if (proxyPts && proxyPts.length >= 2) {
+          return { native: proxyPts, currency: "USD", source: "coingecko", proxy: true, limited: true };
+        }
+      } catch (e) {}
+      if (nk && nk.native.length >= 2) return { native: nk.native, currency: nk.currency, source: "nerkhara", stale: true };
+      throw new Error("no-history");
+    }
+    const nkId = NK_HIST_ALIAS[assetId] || assetId;
+    const nk = await tryNerkharaHistory(nkId);
+    if (!nk || nk.native.length < 2) throw new Error("no-history");
+    return { native: nk.native, currency: nk.currency, source: "nerkhara", limited: false };
+  }
+
+  function buildIrtDailyPoints(h) {
+    const today = todayKey();
+    let start = addDaysYmd(today, -29) || today;
+    const a = calcAssetAnalytics(h, 1, 0);
+    if (a.earliestBuyDate && a.earliestBuyDate < today) start = a.earliestBuyDate;
+    const d0 = parseYmd(start);
+    const d1 = parseYmd(today);
+    if (d0 === null || d1 === null || d1 <= d0) {
+      const prev = addDaysYmd(today, -1) || today;
+      return [[prev, 1], [today, 1]];
+    }
+    const days = Math.round((d1 - d0) / 86400000);
+    const step = Math.max(1, Math.ceil(days / 300));
+    const out = [];
+    for (let i = 0; i <= days; i += step) out.push([ymdFromUtcMs(d0 + i * 86400000), 1]);
+    if (out[out.length - 1][0] !== today) out.push([today, 1]);
+    return out;
+  }
+
+  function buildPriceSeriesForPage(hist, c) {
+    if (!hist || !Array.isArray(hist.native)) return [];
+    const usdIrt = (state.ratesData && state.ratesData.usd_irt) || 0;
+    const mult = hist.currency === "USD" ? usdIrt : 1;
+    if (!(mult > 0)) return [];
+    const rows = [];
+    for (const p of hist.native) {
+      const v = Number(p[1]);
+      if (!Number.isFinite(v) || v <= 0) continue;
+      rows.push([p[0], v * mult]);
+    }
+    const live = (c && Number.isFinite(c.unitIrt) && c.unitIrt > 0) ? c.unitIrt : 0;
+    const today = todayKey();
+    if (live > 0) {
+      if (rows.length && rows[rows.length - 1][0] === today) rows[rows.length - 1] = [today, live];
+      else if (!rows.length || rows[rows.length - 1][0] < today) rows.push([today, live]);
+    }
+    return normalizeHistoryPoints(rows);
+  }
+
+  function daysAgoText(dateStr) {
+    if (!isValidYmd(dateStr)) return "";
+    const diff = dateDiffDays(dateStr, todayKey());
+    if (diff === null) return "";
+    if (diff <= 0) return "امروز";
+    if (diff === 1) return "دیروز";
+    if (diff < 31) return faNum(diff, 0) + " روز پیش";
+    if (diff < 365) return faNum(Math.round(diff / 30), 0) + " ماه پیش";
+    return faNum(diff / 365, 1) + " سال پیش";
+  }
+
+  async function loadAssetHistory(h, opts) {
+    opts = opts || {};
+    const assetId = h.assetId || "";
+    const reqId = ++state.apHistReq;
+    if (!assetId || assetId === "custom") {
+      state.apHist = { status: "none", assetId: assetId, reason: "custom" };
+      renderAssetPage(true);
+      return;
+    }
+    if (assetId === "irt") {
+      state.apHist = {
+        status: "ok",
+        assetId: assetId,
+        native: buildIrtDailyPoints(h),
+        currency: "IRT",
+        source: "irt",
+        flat: true,
+        fromCache: false
+      };
+      renderAssetPage(true);
+      return;
+    }
+    const cached = readHistCache(assetId);
+    if (cached && cached.fresh && !opts.force) {
+      state.apHist = Object.assign({ status: "ok", assetId: assetId, fromCache: false }, cached);
+      renderAssetPage(true);
+      return;
+    }
+    state.apHist = { status: "loading", assetId: assetId, hasCache: !!cached };
+    renderAssetPage(true);
+    try {
+      const data = await fetchAssetHistoryNative(assetId);
+      if (reqId !== state.apHistReq || state.assetPageId !== h.id) return;
+      writeHistCache(assetId, data);
+      state.apHist = Object.assign({ status: "ok", assetId: assetId, fromCache: false }, data);
+    } catch (e) {
+      if (reqId !== state.apHistReq || state.assetPageId !== h.id) return;
+      if (cached) {
+        state.apHist = Object.assign({ status: "ok", assetId: assetId, fromCache: true, expiredCache: true }, cached);
+      } else {
+        state.apHist = { status: "error", assetId: assetId, error: String((e && e.message) || e) };
+      }
+    }
+    renderAssetPage(true);
+  }
+
+  function openAssetPage(id) {
     const h = state.holdings.find(x => x.id === id);
     if (!h) return;
-    state.detailId = id;
-    renderDetailSheet();
-    const sheetEl = $("detailBackdrop").querySelector(".sheet");
-    if (sheetEl) sheetEl.scrollTop = 0;
-    $("detailBackdrop").classList.add("open");
+    if (state.assetPageId === id) return;
+    if (!state.assetPageId) {
+      state.apPushed = false;
+      try {
+        if (window.history && history.pushState) {
+          history.pushState({ ap: 1 }, "");
+          state.apPushed = true;
+        }
+      } catch (e) { state.apPushed = false; }
+    }
+    state.assetPageId = id;
+    state.assetRange = "30";
+    state.apHist = null;
+    state.apHistReq++;
+    const page = $("assetPage");
+    renderAssetPage(false);
+    page.scrollTop = 0;
+    page.classList.add("open");
+    page.setAttribute("aria-hidden", "false");
+    document.body.classList.add("asset-page-open");
   }
 
-  function closeDetailSheet() {
-    $("detailBackdrop").classList.remove("open");
-    state.detailId = null;
+  function closeAssetPageNow() {
+    const page = $("assetPage");
+    page.classList.remove("open");
+    page.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("asset-page-open");
+    state.assetPageId = null;
+    state.apHist = null;
+    state.apHistReq++;
   }
 
-  function renderDetailSheet() {
-    const h = state.holdings.find(x => x.id === state.detailId);
-    if (!h) { closeDetailSheet(); return; }
+  function closeAssetPage(opts) {
+    if (!state.assetPageId) return;
+    const pushed = state.apPushed;
+    state.apPushed = false;
+    closeAssetPageNow();
+    if (pushed && !(opts && opts.fromPop)) {
+      try { history.back(); } catch (e) {}
+    }
+  }
+
+  function renderAssetPage(preserveScroll) {
+    const page = $("assetPage");
+    const h = state.holdings.find(x => x.id === state.assetPageId);
+    if (!h) {
+      if (state.assetPageId) closeAssetPage();
+      return;
+    }
     const c = computeHoldingValue(h);
     const usdIrt = (state.ratesData && state.ratesData.usd_irt) || 0;
     const a = calcAssetAnalytics(h, c.unitIrt, usdIrt);
@@ -3625,26 +4611,272 @@
     const unit = escapeHtml(c.unitLabel || "واحد");
     const mask = state.privacy ? " privacy-mask" : "";
     const name = c.name || h.name || "دارایی";
+    const today = todayKey();
+    const assetKey = h.assetId || "";
+    const hist = (state.apHist && state.apHist.assetId === assetKey) ? state.apHist : null;
+    const scrollTop = preserveScroll ? page.scrollTop : 0;
 
-    $("detailIcon").innerHTML = assetIconHtml(h.assetId, c.category);
-    $("detailTitle").textContent = name;
+    $("apTopName").textContent = name;
+    $("apTopSub").textContent = CAT_LABELS[c.category] || "جزئیات دارایی";
+    $("apSellBtn").disabled = !(a.remQty > 0);
 
-    let priceLine = `هر ${unit} · <span class="num${mask}">${c.unitIrt > 0 ? fmtIrtFull(c.unitIrt) + " ت" : "—"}</span>`;
-    if (h.assetId !== "custom" && c.unitUsd > 0) priceLine += ` · <span class="num${mask}">${fmtUsd(c.unitUsd)}</span>`;
+    const signedPnl = (val, pct) => {
+      if (val === null || val === undefined || !Number.isFinite(val)) return "—";
+      const up = val >= 0;
+      const sign = up ? "+" : "-";
+      let html = `<span class="${up ? "text-up" : "text-down"}${mask}"><span class="num">${sign}${fmtIrtFull(Math.abs(val))}</span> ت`;
+      if (pct !== null && pct !== undefined && Number.isFinite(pct)) {
+        html += ` <span class="num">(${sign}${faFixed(Math.abs(pct), 2)}٪)</span>`;
+      }
+      return html + `</span>`;
+    };
+
+    // ----- Hero -----
+    let heroPrice = `هر ${unit} · `;
+    if (c.unitIrt > 0) heroPrice += `<span class="num${mask}">${fmtIrtFull(c.unitIrt)}</span> ت`;
+    else heroPrice += "—";
+    if (h.assetId !== "custom" && c.unitUsd > 0) heroPrice += ` · <span class="num${mask}">${fmtUsd(c.unitUsd)}</span>`;
     if (h.assetId !== "custom" && c.chg !== null && c.chg !== undefined && Number.isFinite(c.chg)) {
       const cc = fmtChg(c.chg);
-      priceLine += ` <span class="chg ${cc.cls}">${cc.text}</span>`;
+      heroPrice += ` <span class="chg ${cc.cls}"><span class="num">${cc.text}</span></span>`;
     }
-    $("detailPriceLine").innerHTML = priceLine;
 
-    let body = "";
-    body += `
-      <div class="detail-hero">
-        <div class="detail-hero-label">ارزش فعلی · <span class="num">${fmtQty(a.remQty)}</span> ${unit}</div>
-        <div class="detail-hero-val"><span class="num${mask}">${fmtIrtFull(valIrt)}</span> <span class="detail-hero-unit">تومان</span></div>
-        <div class="detail-hero-sub"><span class="num${mask}">${fmtUsd(valUsd)}</span> · سهم از پورتفوی <span class="num">${faFixed(share, 1)}٪</span></div>
+    let retHtml = "";
+    if (a.hasCost && a.totalReturnIrt !== null) {
+      const up = a.totalReturnIrt >= 0;
+      const sign = up ? "+" : "-";
+      const arrow = up ? "trending-up" : "trending-down";
+      retHtml = `<div class="ap-ret ${up ? "up" : "down"}">
+        <div class="ap-ret-main">
+          <span class="ap-ret-label">بازدهی کل از اولین خرید</span>
+          <span class="ap-ret-val ${up ? "text-up" : "text-down"}">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-${arrow}"></use></svg>
+            <span class="num${mask}">${sign}${fmtIrtFull(Math.abs(a.totalReturnIrt))}</span> ت
+          </span>
+        </div>
+        <div class="ap-ret-side">
+          <span class="ap-ret-pct ${up ? "text-up" : "text-down"}"><span class="num">${sign}${faFixed(Math.abs(a.totalReturnPct || 0), 2)}٪</span></span>
+          <span class="ap-ret-hint">${a.earliestBuyDate ? ("از " + fmtShamsiDate(a.earliestBuyDate) + (a.daysHeld !== null ? " · " + faNum(a.daysHeld, 0) + " روز" : "")) : "بدون تاریخ خرید"}</span>
+        </div>
+      </div>`;
+    } else if (a.remQty <= 0 && a.txCount > 0) {
+      retHtml = `<div class="ap-ret flat">
+        <div class="ap-ret-main">
+          <span class="ap-ret-label">بازدهی کل</span>
+          <span class="ap-ret-val">فروش کامل</span>
+        </div>
+        <div class="ap-ret-side"><span class="ap-ret-hint">${faNum(a.sellCount, 0)} فروش ثبت‌شده</span></div>
+      </div>`;
+    } else {
+      retHtml = `<div class="ap-ret flat">
+        <div class="ap-ret-main">
+          <span class="ap-ret-label">بازدهی کل</span>
+          <span class="ap-ret-val" style="font-size:12.5px;font-weight:500;color:var(--quiet)">با ثبت قیمت خرید، بازدهی و نقطه سربه‌سر محاسبه می‌شود</span>
+        </div>
+      </div>`;
+    }
+
+    const heroQtyLabel = a.remQty > 0
+      ? `ارزش فعلی · <span class="num">${fmtQty(a.remQty)}</span> ${unit}`
+      : "ارزش فعلی · فروش کامل";
+    const hero = `<section class="card ap-card ap-hero">
+      <div class="ap-hero-top">
+        ${assetIconHtml(h.assetId, c.category)}
+        <div style="min-width:0">
+          <div class="ap-hero-name">${escapeHtml(name)}</div>
+          <div class="ap-hero-price">${heroPrice}</div>
+        </div>
+      </div>
+      <div class="ap-hero-value">
+        <div class="ap-hero-label">${heroQtyLabel}</div>
+        <div class="ap-hero-num"><span class="num${mask}">${fmtIrtFull(valIrt)}</span><span class="ap-hero-unit">تومان</span></div>
+        <div class="ap-hero-sub">
+          <span><span class="num${mask}">${fmtUsd(valUsd)}</span></span>
+          <span class="dot-sep"></span>
+          <span>سهم از پورتفوی <span class="num">${faFixed(share, 1)}٪</span></span>
+          ${h.note ? `<span class="dot-sep"></span><span>${escapeHtml(h.note)}</span>` : ""}
+        </div>
+      </div>
+      ${retHtml}
+    </section>`;
+
+    let callout = "";
+    if (!a.hasCost) {
+      callout = `<div class="callout" style="margin-top:12px">
+        <p style="margin-bottom:10px">برای این دارایی هنوز قیمت یا تاریخ خرید ثبت نشده است. با ثبت خرید، قیمت سربه‌سر، بازدهی و تحلیل کامل محاسبه می‌شود.</p>
+        <button type="button" class="btn btn-primary btn-block" data-seed-buy="1">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+          <span>ثبت تاریخ و قیمت خرید</span>
+        </button>
+      </div>`;
+    }
+
+    // ----- Price chart -----
+    const pricePoints = (hist && hist.status === "ok") ? buildPriceSeriesForPage(hist, c) : [];
+    const hasPriceSeries = pricePoints.length >= 2;
+    let priceCard = `<section class="card ap-card">
+      <div class="card-head">
+        <h2 class="card-title">نمودار قیمت</h2>
+        <span class="card-meta">قیمت هر ${unit} · تومان</span>
       </div>`;
 
+    if (!hist || hist.status === "loading") {
+      priceCard += `<div class="ap-range-row">${RANGE_DEFS.map(r => `<span class="ap-range${r.key === state.assetRange ? " active" : ""}">${r.label}</span>`).join("")}</div>
+        <div class="chart-skeleton" aria-hidden="true"></div>
+        <div class="ap-chart-note">در حال دریافت تاریخچه قیمت…</div>`;
+    } else if (hist.status === "error") {
+      priceCard += `<div class="ap-chart-empty">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
+          <span>دریافت تاریخچه قیمت ممکن نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.</span>
+          <button type="button" class="btn btn-fill" data-ap-retry="1">تلاش دوباره</button>
+        </div>`;
+    } else if (hist.status === "none") {
+      priceCard += `<div class="ap-chart-empty">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
+          <span>برای دارایی‌های سفارشی تاریخچه قیمت بازار وجود ندارد؛ قیمت هر واحد را خودتان در ویرایش دارایی تعیین می‌کنید.</span>
+        </div>`;
+    } else if (hist.flat) {
+      priceCard += `<div class="ap-chart-empty">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-wallet"></use></svg>
+          <span>تومان نقد قیمت ثابت دارد و نمودار قیمت برای آن معنا ندارد؛ ارزش آن همیشه همان مبلغ تومانی است.</span>
+        </div>`;
+    } else if (!hasPriceSeries) {
+      priceCard += `<div class="ap-chart-empty">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
+          <span>تاریخچه قیمت کافی برای این دارایی در دسترس نیست.</span>
+          <button type="button" class="btn btn-fill" data-ap-retry="1">تلاش دوباره</button>
+        </div>`;
+    } else {
+      const rangeKey = rangeHasEnough(pricePoints, state.assetRange, today) ? state.assetRange : "all";
+      const filtered = filterRangePoints(pricePoints, rangeKey, today);
+      const stats = calcRangeStats(filtered) || calcRangeStats(pricePoints);
+      const dir = stats.changePct > 0.0001 ? "up" : stats.changePct < -0.0001 ? "down" : "accent";
+      const rangeHtml = RANGE_DEFS.map(r => {
+        const ok = rangeHasEnough(pricePoints, r.key, today);
+        return `<button type="button" class="ap-range${r.key === rangeKey ? " active" : ""}" data-range="${r.key}"${ok ? "" : " disabled"}>${r.label}</button>`;
+      }).join("");
+      const markers = [];
+      for (const t of a.txList) {
+        if (isValidYmd(t.date)) markers.push({ date: t.date, type: t.type });
+      }
+      let refLine = null;
+      let refVisible = false;
+      if (a.hasCost && a.remQty > 0 && a.breakEvenIrt > 0) {
+        refLine = { value: a.breakEvenIrt, label: "سربه‌سر: " + fmtIrtFull(a.breakEvenIrt) + " ت" };
+        refVisible = chartRefInRange(stats.low, stats.high, a.breakEvenIrt);
+      }
+      const svg = assetLineChart({
+        id: "price",
+        height: 200,
+        series: [{ points: filtered, kind: dir, area: true, smooth: true }],
+        refLine: refLine,
+        markers: markers,
+        privacy: state.privacy
+      });
+      const legendParts = [];
+      if (markers.length) {
+        legendParts.push(`<span><span class="lg-dot buy"></span>خرید</span>`);
+        legendParts.push(`<span><span class="lg-dot sell"></span>فروش</span>`);
+      }
+      if (refLine && refVisible) legendParts.push(`<span><span class="lg-line"></span>نقطه سربه‌سر</span>`);
+      const pctCls = stats.changePct > 0.0001 ? " up" : stats.changePct < -0.0001 ? " down" : "";
+      const pctSign = stats.changePct > 0 ? "+" : "";
+      const statStrip = `<div class="ap-stat-strip">
+        <div class="ap-stat"><span class="ap-stat-l">بازدهی بازه</span><span class="ap-stat-v${pctCls}${mask}"><span class="num">${pctSign}${faFixed(stats.changePct, 2)}٪</span></span></div>
+        <div class="ap-stat"><span class="ap-stat-l">بیشترین</span><span class="ap-stat-v${mask}">${chartFmtCompact(stats.high)}</span><span class="ap-stat-s">تومان</span></div>
+        <div class="ap-stat"><span class="ap-stat-l">کمترین</span><span class="ap-stat-v${mask}">${chartFmtCompact(stats.low)}</span><span class="ap-stat-s">تومان</span></div>
+        <div class="ap-stat"><span class="ap-stat-l">میانگین</span><span class="ap-stat-v${mask}">${chartFmtCompact(stats.avg)}</span><span class="ap-stat-s">تومان</span></div>
+      </div>`;
+      let srcLabel = hist.source === "coingecko"
+        ? (hist.proxy ? "پکس گلد (جانشین انس) · CoinGecko" : "CoinGecko")
+        : (hist.source === "irt" ? "تومان" : "نرخ‌آرا");
+      if (hist.currency === "USD" && !hist.proxy) srcLabel += " · تبدیل با دلار روز";
+      if (hist.limited && hist.source === "coingecko") srcLabel += " · تاریخچه رایگان ۱ سال";
+      const notes = [];
+      notes.push(srcLabel);
+      notes.push(`داده‌ها از ${fmtShamsiDate(pricePoints[0][0])} تا ${fmtShamsiDate(pricePoints[pricePoints.length - 1][0])}`);
+      if (hist.fromCache) notes.push(`<span class="ap-cache-tag">داده ذخیره‌شده</span>`);
+      if (hist.stale) notes.push(`<span class="ap-cache-tag">تاریخچه قدیمی</span>`);
+      priceCard += `${rangeHtml}
+        <div class="ap-chart-wrap">${svg || `<div class="ap-chart-empty"><span>نمودار قابل رسم نیست.</span></div>`}</div>
+        ${legendParts.length ? `<div class="ap-legend">${legendParts.join("")}</div>` : ""}
+        ${statStrip}
+        <div class="ap-chart-note">${notes.join(" · ")}</div>`;
+    }
+    priceCard += `</section>`;
+
+    // ----- Holding value over time -----
+    let valueCard = `<section class="card ap-card">
+      <div class="card-head">
+        <h2 class="card-title">ارزش دارایی در زمان</h2>
+        <span class="card-meta">ارزش در برابر بهای تمام‌شده · تومان</span>
+      </div>`;
+    let vs = null;
+    if (hist && hist.status === "ok" && hasPriceSeries) {
+      vs = buildValueSeries(pricePoints, a.txList, {
+        today: today,
+        baseQty: a.remQty,
+        baseCost: a.remCostIrt,
+        hasCost: a.hasCost
+      });
+    }
+    if (!hist || hist.status === "loading") {
+      valueCard += `<div class="chart-skeleton" aria-hidden="true" style="height:170px"></div>`;
+    } else if (!hist || hist.status === "error" || hist.status === "none" || hist.flat || !hasPriceSeries || !vs || vs.points.length < 2) {
+      const msg = (hist && hist.status === "none")
+        ? "برای دارایی سفارشی تاریخچه قیمت بازار نیست؛ تاریخچه خرید و فروش را در پایین صفحه ببینید."
+        : (hist && hist.flat)
+          ? "ارزش تومان نقد در زمان ثابت است."
+          : "برای رسم نمودار ارزش در زمان، تاریخچه قیمت این دارایی در دسترس نیست.";
+      valueCard += `<div class="ap-chart-empty" style="min-height:150px">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-trending-up"></use></svg>
+          <span>${msg}</span>
+        </div>`;
+    } else {
+      const sum = vs.summary;
+      const valSeries = vs.points.map(p => [p[0], p[1]]);
+      const costSeries = [];
+      for (const p of vs.points) if (p[2] !== null && p[2] !== undefined) costSeries.push([p[0], p[2]]);
+      const svg = assetLineChart({
+        id: "value",
+        height: 190,
+        series: [
+          { points: valSeries, kind: "accent", area: true, smooth: false },
+          { points: costSeries, kind: "quiet", area: false, dash: true, smooth: false }
+        ],
+        privacy: state.privacy
+      });
+      const retUp = a.totalReturnIrt !== null && a.totalReturnIrt >= 0;
+      let retVal = "—";
+      let retCls = "";
+      if (a.hasCost && a.totalReturnIrt !== null && a.totalReturnPct !== null) {
+        retVal = `<span class="num">${retUp ? "+" : "-"}${faFixed(Math.abs(a.totalReturnPct), 2)}٪</span>`;
+        retCls = retUp ? " up" : " down";
+      }
+      const dd = sum.maxDrawdownPct || 0;
+      const ddCls = dd < -0.01 ? " down" : "";
+      const daysTxt = a.daysHeld !== null ? faNum(a.daysHeld, 0) + " روز" : (sum.spanDays > 0 ? faNum(sum.spanDays, 0) + " روز" : "—");
+      const legend = `<div class="ap-legend">
+        <span><span class="lg-line accent"></span>ارزش دارایی</span>
+        ${costSeries.length ? `<span><span class="lg-line quiet"></span>سرمایه (بهای تمام‌شده)</span>` : ""}
+      </div>`;
+      const retAmountNote = (a.hasCost && a.totalReturnIrt !== null)
+        ? `<div class="ap-chart-note">سود / زیان کل: ${signedPnl(a.totalReturnIrt, null)}${a.earliestBuyDate ? ` · از ${fmtShamsiDate(a.earliestBuyDate)}` : ""}</div>`
+        : `<div class="ap-chart-note">قیمت خرید ثبت نشده؛ فقط ارزش دارایی نمایش داده می‌شود.</div>`;
+      valueCard += `<div class="ap-chart-wrap">${svg}</div>
+        ${legend}
+        <div class="ap-stat-strip">
+          <div class="ap-stat"><span class="ap-stat-l">بازدهی از اولین خرید</span><span class="ap-stat-v${retCls}${mask}">${retVal}</span></div>
+          <div class="ap-stat"><span class="ap-stat-l">بیشترین ارزش</span><span class="ap-stat-v${mask}">${chartFmtCompact(sum.peak)}</span><span class="ap-stat-s">${sum.peakDate ? fmtShamsiDate(sum.peakDate) : ""}</span></div>
+          <div class="ap-stat"><span class="ap-stat-l">بیشترین افت از سقف</span><span class="ap-stat-v${ddCls}${mask}"><span class="num">${dd < -0.01 ? "-" : ""}${faFixed(Math.abs(dd), 1)}٪</span></span>${sum.drawdownDate && dd < -0.01 ? `<span class="ap-stat-s">${fmtShamsiDate(sum.drawdownDate)}</span>` : ""}</div>
+          <div class="ap-stat"><span class="ap-stat-l">مدت نگهداری</span><span class="ap-stat-v">${daysTxt}</span></div>
+        </div>
+        ${retAmountNote}`;
+    }
+    valueCard += `</section>`;
+
+    // ----- Break-even card -----
+    let beCard = "";
     if (a.hasCost && a.remQty > 0 && a.breakEvenIrt > 0) {
       const diffPct = ((a.currentUnitIrt - a.breakEvenIrt) / a.breakEvenIrt) * 100;
       const up = diffPct >= 0;
@@ -3653,38 +4885,56 @@
       const fillStyle = up
         ? `left:50%;width:${(pos - 50).toFixed(1)}%`
         : `left:${pos.toFixed(1)}%;width:${(50 - pos).toFixed(1)}%`;
-      body += `
-        <div class="be-box">
-          <div class="be-top">
-            <span class="be-title">فاصله قیمت لحظه‌ای تا سربه‌سر</span>
-            <span class="chg wordy ${fillCls}"><span>${up ? "بالاتر" : "پایین‌تر"}</span><span class="num">${up ? "+" : "-"}${faFixed(Math.abs(diffPct), 1)}٪</span></span>
-          </div>
-          <div class="be-track" aria-hidden="true">
-            <span class="be-mid"></span>
-            <span class="be-fill ${fillCls}" style="${fillStyle}"></span>
-            <span class="be-dot ${fillCls}" style="left:${pos.toFixed(1)}%"></span>
-          </div>
-          <div class="be-labels">
-            <span>سربه‌سر: <span class="num${mask}">${fmtIrtFull(a.breakEvenIrt)}</span> ت</span>
-            <span>لحظه‌ای: <span class="num${mask}">${fmtIrtFull(a.currentUnitIrt)}</span> ت</span>
-          </div>
-        </div>`;
+      const diffPerUnit = a.breakEvenIrt - a.currentUnitIrt;
+      let hint1;
+      if (diffPerUnit > 0) {
+        hint1 = `برای رسیدن به سربه‌سر <strong><span class="num${mask}">${fmtIrtFull(diffPerUnit)}</span> تومان</strong> دیگر در هر ${unit} لازم است (<span class="num">${faFixed(Math.abs(diffPct), 1)}٪</span> رشد).`;
+      } else if (diffPerUnit < 0) {
+        hint1 = `قیمت لحظه‌ای <strong><span class="num${mask}">${fmtIrtFull(Math.abs(diffPerUnit))}</span> تومان</strong> بالاتر از نقطه سربه‌سر است.`;
+      } else {
+        hint1 = `قیمت لحظه‌ای دقیقاً روی نقطه سربه‌سر است.`;
+      }
+      const pnl = a.unrealizedPnlIrt || 0;
+      const pnlUp = pnl >= 0;
+      const hint2 = `با قیمت فعلی، موجودی شما <strong class="${pnlUp ? "text-up" : "text-down"}${mask}"><span class="num">${pnlUp ? "+" : "-"}${fmtIrtFull(Math.abs(pnl))}</span> تومان</strong> ${pnlUp ? "سود" : "زیان"} باز دارد.`;
+      beCard = `<section class="card ap-card">
+        <div class="card-head">
+          <h2 class="card-title">فاصله تا نقطه سربه‌سر</h2>
+          <span class="chg wordy ${fillCls}"><span>${up ? "بالاتر" : "پایین‌تر"}</span><span class="num">${up ? "+" : "-"}${faFixed(Math.abs(diffPct), 2)}٪</span></span>
+        </div>
+        <div class="be-two">
+          <div class="be-mini"><span class="be-mini-l">میانگین خرید</span><span class="be-mini-v"><span class="num${mask}">${fmtIrtFull(a.avgBuyIrt)}</span> ت</span></div>
+          <div class="be-mini"><span class="be-mini-l">قیمت سربه‌سر (با کارمزد)</span><span class="be-mini-v"><span class="num${mask}">${fmtIrtFull(a.breakEvenIrt)}</span> ت</span></div>
+        </div>
+        <div class="be-track" aria-hidden="true">
+          <span class="be-mid"></span>
+          <span class="be-fill ${fillCls}" style="${fillStyle}"></span>
+          <span class="be-dot ${fillCls}" style="left:${pos.toFixed(1)}%"></span>
+        </div>
+        <div class="be-labels">
+          <span>سربه‌سر: <span class="num${mask}">${fmtIrtFull(a.breakEvenIrt)}</span> ت</span>
+          <span>لحظه‌ای: <span class="num${mask}">${fmtIrtFull(a.currentUnitIrt)}</span> ت</span>
+        </div>
+        <p class="be-hint">${hint1}</p>
+        <p class="be-hint" style="margin-top:4px">${hint2}</p>
+      </section>`;
+    } else if (a.hasCost && a.remQty <= 0) {
+      beCard = `<section class="card ap-card">
+        <div class="card-head"><h2 class="card-title">نقطه سربه‌سر</h2></div>
+        <p class="be-hint" style="margin-top:0">این دارایی به‌طور کامل فروخته شده است؛ نقطه سربه‌سر برای موجودی باقی‌مانده معنا ندارد.${a.hasSells ? " سود محقق‌شده: " + signedPnl(a.realizedPnlIrt, null) : ""}</p>
+      </section>`;
+    } else if (!a.hasCost) {
+      beCard = `<section class="card ap-card">
+        <div class="card-head"><h2 class="card-title">نقطه سربه‌سر</h2></div>
+        <p class="be-hint" style="margin-top:0">برای محاسبه نقطه سربه‌سر، میانگین قیمت خرید را ثبت کنید.</p>
+      </section>`;
     }
 
+    // ----- Full metrics -----
     const metric = (label, val, sub, cls) => `<div class="metric${cls ? " " + cls : ""}"><div class="metric-label">${label}</div><div class="metric-val">${val}</div>${sub ? `<div class="metric-sub">${sub}</div>` : ""}</div>`;
-    const signedPnl = (val, pct) => {
-      if (val === null || val === undefined || !Number.isFinite(val)) return "—";
-      const up = val >= 0;
-      const sign = up ? "+" : "-";
-      let html = `<span class="${up ? "text-up" : "text-down"}${mask}"><span class="num">${sign}${fmtIrtFull(Math.abs(val))}</span> ت`;
-      if (pct !== null && pct !== undefined && Number.isFinite(pct)) {
-        html += ` <span class="num">(${sign}${faFixed(Math.abs(pct), 1)}٪)</span>`;
-      }
-      return html + `</span>`;
-    };
-
     let metrics = "";
-    metrics += metric("مقدار فعلی", `<span class="num">${fmtQty(a.remQty)}</span> ${unit}`, a.remQty > 0 ? `ارزش: <span class="num${mask}">${fmtUsd(valUsd)}</span>` : "به‌طور کامل فروخته شده");
+    metrics += metric("ارزش فعلی", `<span class="num${mask}">${fmtIrtFull(valIrt)}</span> ت`, `<span class="num${mask}">${fmtUsd(valUsd)}</span>`);
+    metrics += metric("مقدار دارایی", `<span class="num">${fmtQty(a.remQty)}</span> ${unit}`, a.remQty > 0 ? "موجودی فعلی" : "به‌طور کامل فروخته شده");
     if (a.hasCost) {
       metrics += metric("قیمت سربه‌سر", (a.remQty > 0 && a.breakEvenIrt > 0) ? `<span class="num${mask}">${fmtIrtFull(a.breakEvenIrt)}</span> ت` : "—", "قیمت لازم برای برگشت سرمایه");
       metrics += metric("میانگین خرید", `<span class="num${mask}">${fmtIrtFull(a.avgBuyIrt)}</span> ت`, "وزنی بر پایه همه خریدها");
@@ -3708,65 +4958,70 @@
     if (a.totalFeesIrt > 0) {
       metrics += metric("مجموع کارمزد", `<span class="num${mask}">${fmtIrtFull(a.totalFeesIrt)}</span> ت`, "");
     }
-    body += `<div class="metrics">${metrics}</div>`;
+    metrics += metric("سهم از پورتفوی", `<span class="num">${faFixed(share, 1)}٪</span>`, "از ارزش کل دارایی‌ها");
+    const metricsCard = `<section class="card ap-card">
+      <div class="card-head">
+        <h2 class="card-title">جزئیات کامل</h2>
+        <span class="card-meta">${a.txCount > 0 ? toFa(a.txCount) + " معامله ثبت‌شده" : (a.hasCost ? "مقدار دستی" : "بدون قیمت خرید")}</span>
+      </div>
+      <div class="metrics">${metrics}</div>
+    </section>`;
 
-    if (!a.hasCost) {
-      body += `
-        <div class="callout">
-          <p>برای این دارایی هنوز قیمت یا تاریخ خرید ثبت نشده است. با ثبت خرید، قیمت سربه‌سر، بازدهی و تحلیل کامل محاسبه می‌شود.</p>
-          <button type="button" class="btn btn-primary btn-block" id="btnDetailSeedBuy">
-            <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
-            <span>ثبت تاریخ و قیمت خرید</span>
-          </button>
-        </div>`;
+    // ----- Transactions timeline -----
+    const chron = Array.isArray(a.txList) ? a.txList : [];
+    let runQ = 0;
+    const runList = [];
+    for (const t of chron) {
+      if (t.type === "sell") runQ = Math.max(0, runQ - Math.min(t.qty, runQ));
+      else runQ += t.qty;
+      runList.push({ t: t, after: runQ });
     }
-
-    const list = a.txList.slice().sort((x, y) => {
-      if (x.date !== y.date) return x.date < y.date ? 1 : -1;
-      if (x.type !== y.type) return x.type === "sell" ? -1 : 1;
-      return (y._i || 0) - (x._i || 0);
-    });
-    let histHtml = `<div class="tx-section">
-      <div class="tx-head">
-        <h4 class="tx-title"><svg class="glyph" aria-hidden="true"><use href="#glyph-clock"></use></svg>تاریخچه معاملات</h4>
-        <span class="card-meta">${toFa(list.length)} معامله</span>
-      </div>`;
-    if (list.length === 0) {
-      histHtml += `<p class="tx-empty">هنوز معامله‌ای ثبت نشده است. با دکمه «ثبت معامله» اولین خرید یا فروش را اضافه کنید.</p>`;
+    runList.reverse();
+    let tlHtml = "";
+    if (runList.length === 0) {
+      tlHtml = `<p class="tx-empty">هنوز معامله‌ای ثبت نشده است. با ثبت اولین خرید، تاریخچه و تحلیل کامل این دارایی ساخته می‌شود.</p>
+        <button type="button" class="btn btn-fill btn-block" data-ap-buy="1">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+          <span>ثبت اولین خرید</span>
+        </button>`;
     } else {
-      histHtml += `<div class="tx-list">` + list.map(t => {
+      tlHtml = `<div class="ap-tl">` + runList.map(item => {
+        const t = item.t;
         const isBuy = t.type === "buy";
-        const syn = t.id === "__legacy__";
-        const total = t.qty * t.priceIrt;
-        const parts = [t.date ? `<span class="num">${fmtShamsiDate(t.date)}</span>` : "بدون تاریخ"];
-        parts.push(`جمع <span class="num${mask}">${fmtIrtFull(total)}</span> ت`);
-        if (t.feeIrt > 0) parts.push(`کارمزد <span class="num${mask}">${fmtIrtFull(t.feeIrt)}</span> ت`);
-        if (t.note) parts.push(escapeHtml(t.note));
-        return `
-          <button type="button" class="tx-row" data-tx-id="${escapeHtml(t.id)}"${syn ? " data-synthetic=\"1\"" : ""}>
-            <span class="tx-badge ${isBuy ? "buy" : "sell"}">${isBuy ? "خرید" : "فروش"}</span>
-            <span class="tx-main">
-              <span class="tx-line"><span class="num">${fmtQty(t.qty)}</span> ${unit} × <span class="num${mask}">${fmtIrtFull(t.priceIrt)}</span> ت</span>
-              <span class="tx-sub">${parts.join(" · ")}</span>
+        const ago = daysAgoText(t.date);
+        const priceTxt = t.priceIrt > 0 ? `<span class="num${mask}">${fmtIrtFull(t.priceIrt)}</span> ت` : "قیمت نامشخص";
+        const subParts = [];
+        subParts.push(`جمع <span class="num${mask}">${fmtIrtFull(t.qty * t.priceIrt)}</span> ت`);
+        if (t.feeIrt > 0) subParts.push(`کارمزد <span class="num${mask}">${fmtIrtFull(t.feeIrt)}</span> ت`);
+        if (t.note) subParts.push(escapeHtml(t.note));
+        return `<button type="button" class="tl-item" data-tx-id="${escapeHtml(t.id)}"${t.id === "__legacy__" ? " data-synthetic=\"1\"" : ""}>
+          <span class="tl-node ${isBuy ? "buy" : "sell"}"></span>
+          <span class="tl-card">
+            <span class="tl-head">
+              <span class="tx-badge ${isBuy ? "buy" : "sell"}">${isBuy ? "خرید" : "فروش"}</span>
+              <span class="tl-date">${t.date ? fmtShamsiDate(t.date) : "بدون تاریخ"}</span>
+              ${ago ? `<span class="tl-ago">${ago}</span>` : ""}
             </span>
-            <svg class="glyph tx-edit" aria-hidden="true"><use href="#glyph-edit"></use></svg>
-          </button>`;
+            <span class="tl-main"><span class="num">${fmtQty(t.qty)}</span> ${unit} × ${priceTxt}</span>
+            <span class="tl-sub">${subParts.join(" · ")}</span>
+            <span class="tl-run">موجودی پس از این معامله: <span class="num">${fmtQty(item.after)}</span> ${unit}</span>
+          </span>
+        </button>`;
       }).join("") + `</div>`;
     }
-    histHtml += `</div>`;
-    body += histHtml;
+    const timelineCard = `<section class="card ap-card">
+      <div class="card-head">
+        <h2 class="card-title">تاریخچه معاملات</h2>
+        <span class="card-meta">${toFa(runList.length)} معامله</span>
+      </div>
+      ${tlHtml}
+    </section>`;
 
-    $("detailBody").innerHTML = body;
+    $("apBody").innerHTML = hero + callout + priceCard + valueCard + beCard + metricsCard + timelineCard;
+    if (preserveScroll) page.scrollTop = scrollTop;
+    else page.scrollTop = 0;
 
-    const seedBtn = $("btnDetailSeedBuy");
-    if (seedBtn) seedBtn.addEventListener("click", () => openSeedBuy(h.id));
-    $("detailBody").querySelectorAll("[data-tx-id]").forEach(row => {
-      row.addEventListener("click", () => {
-        const txId = row.getAttribute("data-tx-id");
-        if (txId === "__legacy__") openTxSheet(h.id, { fromLegacy: true });
-        else openTxSheet(h.id, { txId: txId });
-      });
-    });
+    if (!hist) loadAssetHistory(h);
   }
 
   // ---------- Transaction add / edit sheet ----------
@@ -4079,7 +5334,7 @@
     localStorage.setItem("pref:privacy", state.privacy ? "1" : "0");
     applyPrivacyUi();
     renderHeroAndPortfolio();
-    if (state.detailId && $("detailBackdrop").classList.contains("open")) renderDetailSheet();
+    if (state.assetPageId) renderAssetPage(true);
   });
 
   $("btnRefresh").addEventListener("click", () => refreshRates(true));
@@ -4098,18 +5353,62 @@
   $("btnOpenHistoryFromAsset").addEventListener("click", () => {
     const id = state.editingId;
     closeAssetSheet();
-    if (id) openDetailSheet(id);
+    if (id) openAssetPage(id);
   });
 
-  // Detail & analytics sheet
-  $("detailClose").addEventListener("click", closeDetailSheet);
-  $("detailBackdrop").addEventListener("click", e => { if (e.target === $("detailBackdrop")) closeDetailSheet(); });
-  $("btnDetailAddTx").addEventListener("click", () => { if (state.detailId) openTxSheet(state.detailId, { type: "buy" }); });
-  $("btnDetailEditAsset").addEventListener("click", () => {
-    const id = state.detailId;
-    if (!id) return;
-    closeDetailSheet();
-    openAssetSheet(id);
+  // Asset page
+  $("apBack").addEventListener("click", () => closeAssetPage());
+  $("apEdit").addEventListener("click", () => {
+    if (state.assetPageId) openAssetSheet(state.assetPageId);
+  });
+  $("apBuyBtn").addEventListener("click", () => {
+    if (state.assetPageId) openTxSheet(state.assetPageId, { type: "buy" });
+  });
+  $("apSellBtn").addEventListener("click", () => {
+    if (state.assetPageId) openTxSheet(state.assetPageId, { type: "sell" });
+  });
+  $("apBody").addEventListener("click", e => {
+    const target = e.target;
+    if (!target || !target.closest) return;
+    const rangeBtn = target.closest("[data-range]");
+    if (rangeBtn) {
+      const key = rangeBtn.getAttribute("data-range");
+      if (key && key !== state.assetRange) {
+        state.assetRange = key;
+        renderAssetPage(true);
+      }
+      return;
+    }
+    const retryBtn = target.closest("[data-ap-retry]");
+    if (retryBtn) {
+      const h = state.holdings.find(x => x.id === state.assetPageId);
+      if (h) loadAssetHistory(h, { force: true });
+      return;
+    }
+    const seedBtn = target.closest("[data-seed-buy]");
+    if (seedBtn) {
+      if (state.assetPageId) openSeedBuy(state.assetPageId);
+      return;
+    }
+    const buyBtn = target.closest("[data-ap-buy]");
+    if (buyBtn) {
+      if (state.assetPageId) openTxSheet(state.assetPageId, { type: "buy" });
+      return;
+    }
+    const txRow = target.closest("[data-tx-id]");
+    if (txRow) {
+      const txId = txRow.getAttribute("data-tx-id");
+      const hId = state.assetPageId;
+      if (!hId) return;
+      if (txId === "__legacy__") openTxSheet(hId, { fromLegacy: true });
+      else openTxSheet(hId, { txId: txId });
+    }
+  });
+  window.addEventListener("popstate", () => {
+    if (state.apPushed) {
+      state.apPushed = false;
+      closeAssetPageNow();
+    }
   });
 
   // Transaction add / edit sheet
@@ -4161,7 +5460,7 @@
         return;
       }
       closeActionMenu();
-      if (action === "detail") openDetailSheet(id);
+      if (action === "detail") openAssetPage(id);
       else if (action === "buy") openTxSheet(id, { type: "buy" });
       else if (action === "sell") openTxSheet(id, { type: "sell" });
       else if (action === "edit") openAssetSheet(id);
@@ -4178,7 +5477,7 @@
   $("actionDeleteYes").addEventListener("click", () => {
     const id = state.actionMenuId;
     if (!id) return;
-    if (state.detailId === id) closeDetailSheet();
+    if (state.assetPageId === id) closeAssetPage();
     localStorage.removeItem("asset:" + id);
     closeActionMenu();
     loadLocalData();
@@ -4241,6 +5540,7 @@
     }
     keys.forEach(k => localStorage.removeItem(k));
     loadLocalData();
+    if (state.assetPageId) closeAssetPage();
     $("confirmBackdrop").classList.remove("open");
     renderAll();
     showToast("همه دارایی‌ها پاک شدند");
