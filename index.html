@@ -373,7 +373,10 @@
     min-width: 0;
     overflow: hidden;
     box-shadow: var(--card-shadow);
+    cursor: pointer;
+    transition: transform 140ms cubic-bezier(.22, 1, .36, 1), background-color 160ms ease-out;
   }
+  .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .tile-top {
     display: flex;
     align-items: center;
@@ -463,9 +466,9 @@
   .tile-row-label {
     flex: 1;
     min-width: 0;
-    height: 38px;
-    min-height: 38px;
-    font-size: 13.5px;
+    height: 40px;
+    min-height: 40px;
+    font-size: 16px;
     font-weight: 600;
     background: var(--card);
     box-shadow: none;
@@ -515,6 +518,23 @@
     color: var(--quiet);
   }
 
+  /* ---------- Home tile quick action sheet (long-press) ---------- */
+  .tile-menu-sheet { max-width: 440px; }
+  .tile-menu-name { height: 48px; border-radius: var(--r-inner); background: var(--fill); padding: 0 14px; font-size: 16px; width: 100%; }
+  .tile-menu-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .tile-menu-label { font-size: 12.5px; font-weight: 500; color: var(--quiet); }
+  .tile-menu-move { display: flex; gap: 6px; flex: none; }
+  .tile-menu-move .btn { min-height: 44px; padding: 0 16px; font-size: 13px; }
+  .tile-menu-move .btn:disabled { opacity: .35; }
+  .tile-menu-actions { margin-top: 6px; }
+  .tile-menu-actions .action-item:disabled { opacity: .4; }
+
   /* ---------- In-app picker (asset type, currency, tile picker) ---------- */
   .picker-trigger {
     display: flex;
@@ -544,8 +564,15 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .picker-backdrop { z-index: 72; }
-  .apick-sheet { max-width: 440px; }
+  /* Picker stacking lives on the .backdrop rules (see overlay stacking scale near .backdrop). */
+  .apick-sheet {
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    max-height: calc(90dvh - var(--kb-inset, 0px));
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
   .apick-search {
     display: flex;
     align-items: center;
@@ -555,6 +582,7 @@
     padding: 0 12px;
     height: 46px;
     margin-bottom: 8px;
+    flex: none;
   }
   .apick-search .glyph { width: 18px; height: 18px; color: var(--quiet); flex: none; }
   .apick-search .search-input {
@@ -564,17 +592,27 @@
     flex: 1;
     min-width: 0;
     height: 100%;
-    font-size: 15px;
+    font-size: 16px;
     color: var(--text);
   }
+  .apick-search input[type="search"]::-webkit-search-cancel-button,
+  .apick-search input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; }
   .apick-list {
+    flex: 1 1 auto;
+    min-height: 0;
     max-height: 55dvh;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
+    touch-action: pan-y;
     margin: 0 -6px;
-    padding: 0 6px;
+    padding: 0 6px 4px;
   }
   .apick-group {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--card);
     font-size: 11px;
     font-weight: 600;
     color: var(--quiet);
@@ -687,6 +725,9 @@
     height: 100%;
     display: block;
     object-fit: cover;
+    pointer-events: none;
+    -webkit-user-drag: none;
+    user-select: none;
   }
   .asset-ico .ico-txt { font-size: 13px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; }
   .tile .asset-ico { width: 20px; height: 20px; }
@@ -1170,7 +1211,10 @@
     display: flex;
     align-items: flex-end;
     justify-content: center;
+    padding-bottom: var(--kb-inset, 0px);
     background: rgba(8, 9, 12, 0.42);
+    touch-action: none;
+    overscroll-behavior: contain;
     opacity: 0;
     visibility: hidden;
     transition: opacity 260ms ease-out, visibility 0s linear 260ms;
@@ -1183,9 +1227,10 @@
   .sheet {
     width: 100%;
     max-width: 480px;
-    max-height: 90dvh;
+    max-height: calc(90dvh - var(--kb-inset, 0px));
     overflow-y: auto;
     overscroll-behavior: contain;
+    touch-action: pan-y;
     background: var(--card);
     color: var(--text);
     border-radius: 28px 28px 0 0;
@@ -1195,6 +1240,11 @@
     transition: transform 380ms cubic-bezier(.22, 1, .36, 1);
   }
   .backdrop.open .sheet { transform: translateY(0); }
+  /* Overlay stacking scale (top → bottom). Compound selectors keep cascade order from overriding them:
+     base sheets 50 · date picker 70 · picker 72 · tile quick menu 74 · toast 90 */
+  .backdrop.date-picker-backdrop { z-index: 70; }
+  .backdrop.picker-backdrop { z-index: 72; }
+  .backdrop.tile-menu-backdrop { z-index: 74; }
   @media (min-width: 640px) {
     .backdrop { align-items: center; padding: 24px; }
     .sheet { border-radius: 28px; }
@@ -1253,7 +1303,7 @@
     border-radius: var(--r-pill);
     font-size: 13px;
     font-weight: 600;
-    z-index: 60;
+    z-index: 90;
     white-space: nowrap;
     max-width: calc(100% - 32px);
     overflow: hidden;
@@ -1404,7 +1454,27 @@
     transform: scale(.982);
     background: var(--fill);
   }
-  .row { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .tile.pressing {
+    transform: scale(.97);
+    background: var(--fill);
+  }
+  /* Long-press surfaces: never start an iOS text selection / callout. Inputs stay selectable below. */
+  .row, .tile, .tickers, .list, .tile-row, .tile-row-hint, .tile-row-actions, .tile-unit-seg,
+  .apick-list, .apick-item, .apick-group, .action-list, .action-item, .tl-item, .tl-card,
+  .tile-menu-row, .tile-menu-label, .tiles-head {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .row, .tile, .tile-row, .apick-item, .action-item, .tl-item, .jp-day {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tile, .row, .apick-item, .tile-row, .action-item, .tl-item { touch-action: pan-y; }
+  input, textarea, select, [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
 
   .date-hint {
     display: flex;
@@ -1468,7 +1538,7 @@
   }
   .buy-sum-row strong { font-size: 14px; font-weight: 700; }
 
-  .date-picker-backdrop { z-index: 70; }
+  /* .backdrop.date-picker-backdrop z-index is set with the overlay stacking scale near .backdrop */
   .jp-sheet { max-width: 420px; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
   .jp-cap { font-size: 12px; color: var(--quiet); margin-bottom: 6px; }
   .jp-head { display: flex; align-items: center; gap: 4px; margin-bottom: 10px; }
@@ -1574,7 +1644,7 @@
   .confirm-inline p { margin: 0 0 12px; }
 
   /* ---------- Full-screen asset page ---------- */
-  body.asset-page-open { overflow: hidden; }
+  body.asset-page-open, body.modal-open { overflow: hidden; }
   .asset-page {
     position: fixed;
     inset: 0;
@@ -2170,7 +2240,7 @@
   <section class="view" id="view-markets">
     <div class="search-box" data-rise style="--i:0">
       <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
-      <input type="text" class="search-input" id="marketSearch" placeholder="جست‌وجوی ارز، طلا، سکه یا رمزارز…">
+      <input type="text" class="search-input" id="marketSearch" placeholder="جست‌وجوی ارز، طلا، سکه یا رمزارز…" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="جست‌وجو در نرخ زنده">
     </div>
     <div class="chips-scroll" id="marketFilters">
       <button type="button" class="chip active" data-cat="all" data-rise style="--i:1">همه</button>
@@ -2547,7 +2617,7 @@
     </div>
     <div class="apick-search" id="apickSearchWrap">
       <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
-      <input type="text" class="search-input" id="apickSearch" placeholder="جست‌وجوی ارز، طلا، سکه یا رمزارز…" autocomplete="off">
+      <input type="search" class="search-input" id="apickSearch" placeholder="جست‌وجوی ارز، طلا، سکه یا رمزارز…" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="جست‌وجوی دارایی">
     </div>
     <div class="apick-list" id="apickList"></div>
   </div>
@@ -2611,6 +2681,54 @@
         <button type="button" class="btn btn-fill" style="flex:1" id="actionDeleteCancel">انصراف</button>
         <button type="button" class="btn btn-danger" style="flex:1" id="actionDeleteYes">بله، حذف شود</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOME TILE QUICK ACTION SHEET (long-press) -->
+<div class="backdrop tile-menu-backdrop" id="tileMenuBackdrop" role="dialog" aria-modal="true" aria-labelledby="tileMenuTitle">
+  <div class="sheet tile-menu-sheet">
+    <div class="detail-head">
+      <span id="tileMenuIcon"></span>
+      <div class="detail-head-main">
+        <h3 class="sheet-title" id="tileMenuTitle">—</h3>
+        <div class="detail-sub" id="tileMenuVal"></div>
+      </div>
+      <button type="button" class="sheet-close" id="tileMenuClose" aria-label="بستن">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="field">
+      <label for="tileMenuName">نام کاشی</label>
+      <input type="text" class="tile-menu-name" id="tileMenuName" maxlength="40" placeholder="نام دلخواه" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <div class="tile-menu-row">
+      <span class="tile-menu-label">واحد نمایش</span>
+      <div class="tile-unit-seg" role="group" aria-label="واحد نمایش">
+        <button type="button" id="tileMenuModeIrt" data-tile-menu-mode="irt">تومان</button>
+        <button type="button" id="tileMenuModeUsd" data-tile-menu-mode="usd">دلار</button>
+      </div>
+    </div>
+    <div class="tile-menu-row">
+      <span class="tile-menu-label">جابه‌جایی</span>
+      <div class="tile-menu-move">
+        <button type="button" class="btn btn-fill" id="tileMenuUp" aria-label="انتقال کاشی به بالا">بالا</button>
+        <button type="button" class="btn btn-fill" id="tileMenuDown" aria-label="انتقال کاشی به پایین">پایین</button>
+      </div>
+    </div>
+    <div class="action-list tile-menu-actions" id="tileMenuList">
+      <button type="button" class="action-item" id="tileMenuRename">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-edit"></use></svg>
+        <span>ذخیره نام کاشی</span>
+      </button>
+      <button type="button" class="action-item" id="tileMenuEdit">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-edit"></use></svg>
+        <span>ویرایش کامل کاشی‌ها</span>
+      </button>
+      <button type="button" class="action-item danger" id="tileMenuRemove">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>
+        <span>حذف از خانه</span>
+      </button>
     </div>
   </div>
 </div>
@@ -4133,7 +4251,7 @@
   function assetIconHtml(id, category) {
     const mid = id || "";
     if (ICON_IDS.has(mid)) {
-      return `<span class="asset-ico" aria-hidden="true"><img src="icons/assets/${mid}.svg" alt="" loading="lazy" decoding="async"></span>`;
+      return `<span class="asset-ico" aria-hidden="true"><img src="icons/assets/${mid}.svg" alt="" loading="lazy" decoding="async" draggable="false"></span>`;
     }
     const mark = (mid || "C").toUpperCase().slice(0, 2);
     return `<span class="asset-ico" aria-hidden="true"><span class="ico-txt">${escapeHtml(mark)}</span></span>`;
@@ -4227,7 +4345,7 @@
           sparkHtml = sparkSvg(r.spark, 100, 22, idx, r.change_pct);
         }
       }
-      return `<div class="tile" data-asset="${escapeHtml(q.id)}">
+      return `<div class="tile" role="button" tabindex="0" draggable="false" data-asset="${escapeHtml(q.id)}" data-tile-idx="${idx}" aria-haspopup="dialog" aria-label="${escapeHtml(tileDisplayLabel(q))} — نرخ زنده، نگه داشتن برای منو">
         <div class="tile-top"><span class="tile-name">${assetIconHtml(q.id, cat)}<span>${escapeHtml(tileDisplayLabel(q))}</span></span>${pctHtml}</div>
         ${priceHtml}
         <div class="tile-spark">${sparkHtml}</div>
@@ -4253,7 +4371,7 @@
       return `<div class="tile-row" data-tile-row="${idx}">
         <div class="tile-row-top">
           ${assetIconHtml(t.id, cat)}
-          <input type="text" class="input tile-row-label" data-tile-label="${idx}" value="${escapeHtml(tileDisplayLabel(t))}" maxlength="40" aria-label="نام کاشی" autocomplete="off">
+          <input type="text" class="input tile-row-label" data-tile-label="${idx}" value="${escapeHtml(tileDisplayLabel(t))}" maxlength="40" aria-label="نام کاشی" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
           <div class="tile-row-actions">
             <button type="button" class="icon-btn tile-rot-up" data-tile-up="${idx}" aria-label="انتقال به بالا"${idx === 0 ? " disabled" : ""}>
               <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
@@ -4280,19 +4398,245 @@
   function openTilesEditor() {
     renderTilesEditor();
     $("tilesBackdrop").classList.add("open");
+    syncOverlayLock();
   }
   function closeTilesEditor() {
     $("tilesBackdrop").classList.remove("open");
+    syncOverlayLock();
   }
   function addTile(assetId) {
-    if (!assetId) return;
+    if (!assetId) return false;
     const tiles = loadTiles();
-    if (tiles.some(t => t.id === assetId)) return;
+    if (tiles.some(t => t.id === assetId)) return false;
     const meta = tileMeta(assetId);
     tiles.push({ id: assetId, label: null, mode: defaultTileMode(assetId, meta) });
     saveTiles(tiles);
     renderHeroTiles();
     renderTilesEditor();
+    return true;
+  }
+
+  // ---------- Home tile long-press quick action sheet ----------
+  const tileMenuState = { idx: -1 };
+
+  function openTileMenu(idx) {
+    const tiles = loadTiles();
+    if (!(idx >= 0 && idx < tiles.length)) return;
+    tileMenuState.idx = idx;
+    renderTileMenu();
+    $("tileMenuBackdrop").classList.add("open");
+    syncOverlayLock();
+  }
+
+  function closeTileMenu() {
+    $("tileMenuBackdrop").classList.remove("open");
+    tileMenuState.idx = -1;
+    syncOverlayLock();
+  }
+
+  function renderTileMenu() {
+    const tiles = loadTiles();
+    const idx = tileMenuState.idx;
+    if (!(idx >= 0 && idx < tiles.length)) { closeTileMenu(); return; }
+    const t = tiles[idx];
+    const meta = tileMeta(t.id);
+    const r = state.ratesMap && state.ratesMap[t.id];
+    const cat = r ? r.category : (meta ? meta.category : "");
+    const mask = state.privacy ? " privacy-mask" : "";
+    $("tileMenuIcon").innerHTML = assetIconHtml(t.id, cat);
+    $("tileMenuTitle").textContent = tileDisplayLabel(t);
+    let valHtml = `<span class="num">—</span>`;
+    if (r) {
+      const mode = t.mode === "usd" && Number(r.price_usd) > 0 ? "usd" : "irt";
+      valHtml = mode === "usd"
+        ? `<span class="num${mask}">${fmtUsd(r.price_usd)}</span>`
+        : `<span class="num${mask}">${fmtIrtFull(r.price_irt)}</span> تومان`;
+    }
+    $("tileMenuVal").innerHTML = valHtml;
+    const nameEl = $("tileMenuName");
+    if (nameEl) nameEl.value = tileDisplayLabel(t);
+    const mode = t.mode === "usd" ? "usd" : "irt";
+    $("tileMenuModeIrt").classList.toggle("active", mode === "irt");
+    $("tileMenuModeUsd").classList.toggle("active", mode === "usd");
+    $("tileMenuModeIrt").disabled = !tileCanMode(t.id, "irt");
+    $("tileMenuModeUsd").disabled = !tileCanMode(t.id, "usd");
+    $("tileMenuUp").disabled = idx <= 0;
+    $("tileMenuDown").disabled = idx >= tiles.length - 1;
+  }
+
+  function applyTileMenuRename() {
+    const tiles = loadTiles();
+    const idx = tileMenuState.idx;
+    if (!(idx >= 0 && idx < tiles.length)) return;
+    const el = $("tileMenuName");
+    const val = String(el && el.value !== undefined ? el.value : "").trim().slice(0, 40);
+    tiles[idx].label = val || null;
+    saveTiles(tiles);
+    renderHeroTiles();
+    renderTilesEditor();
+    renderTileMenu();
+    showToast("نام کاشی ذخیره شد");
+  }
+
+  function setTileMenuMode(mode) {
+    const tiles = loadTiles();
+    const idx = tileMenuState.idx;
+    if (!(idx >= 0 && idx < tiles.length)) return;
+    const want = mode === "usd" ? "usd" : "irt";
+    if (!tileCanMode(tiles[idx].id, want)) return;
+    tiles[idx].mode = want;
+    saveTiles(tiles);
+    renderHeroTiles();
+    renderTilesEditor();
+    renderTileMenu();
+  }
+
+  function moveTileMenu(delta) {
+    const tiles = loadTiles();
+    const idx = tileMenuState.idx;
+    const j = idx + delta;
+    if (!(idx >= 0 && idx < tiles.length && j >= 0 && j < tiles.length)) return;
+    const tmp = tiles[idx]; tiles[idx] = tiles[j]; tiles[j] = tmp;
+    tileMenuState.idx = j;
+    saveTiles(tiles);
+    renderHeroTiles();
+    renderTilesEditor();
+    renderTileMenu();
+    showToast(delta < 0 ? "کاشی به بالا منتقل شد" : "کاشی به پایین منتقل شد");
+  }
+
+  function removeTileFromMenu() {
+    const tiles = loadTiles();
+    const idx = tileMenuState.idx;
+    if (!(idx >= 0 && idx < tiles.length)) return;
+    tiles.splice(idx, 1);
+    saveTiles(tiles);
+    closeTileMenu();
+    renderHeroTiles();
+    renderTilesEditor();
+    showToast("کاشی حذف شد");
+  }
+
+  // ---------- Home tile gestures: long-press → quick menu, tap → asset ----------
+  const tilePressState = { timer: null, idx: -1, x: 0, y: 0, active: false, moved: false, longPressFired: false, suppressClickUntil: 0, el: null };
+
+  function tileTargetFromEvent(e) {
+    const target = e && e.target;
+    if (!target || !target.closest) return null;
+    return target.closest(".tile");
+  }
+  function tileIdxFromTarget(el) {
+    if (!el || !el.getAttribute) return -1;
+    const idx = parseInt(el.getAttribute("data-tile-idx"), 10);
+    return Number.isFinite(idx) ? idx : -1;
+  }
+  function cancelTilePress() {
+    if (tilePressState.timer) { clearTimeout(tilePressState.timer); tilePressState.timer = null; }
+    if (tilePressState.el && tilePressState.el.classList) tilePressState.el.classList.remove("pressing");
+    tilePressState.active = false;
+    tilePressState.idx = -1;
+    tilePressState.el = null;
+  }
+  function endTilePress() {
+    if (tilePressState.longPressFired) {
+      tilePressState.longPressFired = false;
+      tilePressState.suppressClickUntil = Date.now() + 600;
+    }
+    cancelTilePress();
+  }
+  function startTilePress(el, x, y) {
+    if (tilePressState.active) return;
+    const idx = tileIdxFromTarget(el);
+    if (idx < 0) return;
+    tilePressState.active = true;
+    tilePressState.moved = false;
+    tilePressState.longPressFired = false;
+    tilePressState.idx = idx;
+    tilePressState.el = el;
+    tilePressState.x = x;
+    tilePressState.y = y;
+    if (el.classList) el.classList.add("pressing");
+    tilePressState.timer = setTimeout(() => {
+      tilePressState.timer = null;
+      if (!tilePressState.active) return;
+      const openIdx = tilePressState.idx;
+      const openEl = tilePressState.el;
+      tilePressState.active = false;
+      tilePressState.idx = -1;
+      tilePressState.el = null;
+      tilePressState.longPressFired = true;
+      if (openEl && openEl.classList) openEl.classList.remove("pressing");
+      tilePressState.suppressClickUntil = Date.now() + 700;
+      try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {}
+      openTileMenu(openIdx);
+    }, 450);
+  }
+  function moveTilePress(x, y) {
+    if (!tilePressState.active) return;
+    if (Math.abs(x - tilePressState.x) > 10 || Math.abs(y - tilePressState.y) > 10) {
+      tilePressState.moved = true;
+      cancelTilePress();
+    }
+  }
+  function handleTileTap(idx) {
+    const tiles = loadTiles();
+    if (!(idx >= 0 && idx < tiles.length)) return;
+    const id = tiles[idx].id;
+    let best = null;
+    for (const h of state.holdings || []) {
+      if (h.assetId !== id) continue;
+      const v = computeHoldingValue(h).valIrt;
+      if (!best || v > best.v) best = { h: h, v: v };
+    }
+    if (best) openAssetPage(best.h.id);
+    else openAssetSheet(null, id);
+  }
+  function wireTileGestures() {
+    const host = $("heroTickers");
+    if (!host || !host.addEventListener) return;
+    host.addEventListener("pointerdown", e => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      const el = tileTargetFromEvent(e);
+      if (el) startTilePress(el, e.clientX || 0, e.clientY || 0);
+    });
+    host.addEventListener("pointermove", e => {
+      if (tilePressState.active) moveTilePress(e.clientX || 0, e.clientY || 0);
+    });
+    host.addEventListener("pointerup", endTilePress);
+    host.addEventListener("pointercancel", endTilePress);
+    host.addEventListener("pointerleave", cancelTilePress);
+    host.addEventListener("click", e => {
+      if (Date.now() < tilePressState.suppressClickUntil) {
+        if (e.preventDefault) e.preventDefault();
+        if (e.stopPropagation) e.stopPropagation();
+        return;
+      }
+      if (tilePressState.moved) { tilePressState.moved = false; return; }
+      const el = tileTargetFromEvent(e);
+      if (!el) return;
+      const idx = tileIdxFromTarget(el);
+      if (idx >= 0) handleTileTap(idx);
+    });
+    host.addEventListener("contextmenu", e => {
+      if (e.preventDefault) e.preventDefault();
+      const el = tileTargetFromEvent(e);
+      if (!el) return;
+      const idx = tileIdxFromTarget(el);
+      cancelTilePress();
+      if (idx >= 0) {
+        tilePressState.longPressFired = true;
+        tilePressState.suppressClickUntil = Date.now() + 700;
+        openTileMenu(idx);
+      }
+    });
+    host.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const el = tileTargetFromEvent(e);
+      if (!el) return;
+      if (e.preventDefault) e.preventDefault();
+      const idx = tileIdxFromTarget(el);
+      if (idx >= 0) openTileMenu(idx);
+    });
   }
 
   // ---------- Renderers ----------
@@ -4556,7 +4900,94 @@
     fCustomCur: { title: "واحد قیمت", kind: "cur" },
     tile: { title: "افزودن کاشی", kind: "tile", allowCustom: false }
   };
-  const apickState = { key: null, query: "" };
+  const apickState = { key: null, query: "", reopenTiles: false };
+
+  // Extra search cues per asset (Persian/English synonyms people actually type).
+  const APICK_KEYWORDS = {
+    "gold-18k": "طلا ۱۸ عیار گرم gold",
+    "gold-24k": "طلا ۲۴ عیار گرم gold",
+    "gold-mesghal": "مثقال طلا mesghal",
+    "coin-emami": "سکه امامی coin",
+    "coin-bahar-azadi": "سکه بهار آزادی coin",
+    "coin-half": "نیم سکه",
+    "coin-quarter": "ربع سکه",
+    "coin-gram": "سکه گرمی گرمی",
+    "silver-999": "نقره silver",
+    "xau": "انس جهانی اونس طلا gold ounce",
+    "xag": "انس جهانی اونس نقره silver ounce",
+    "usd": "دلار آمریکا دلار dollar usd",
+    "usdt": "تتر تيتر تتر dollar usd tether",
+    "eur": "یورو euro eur",
+    "gbp": "پوند انگلیس pound gbp",
+    "aed": "درهم امارات dirham aed",
+    "cad": "دلار کانادا cad",
+    "aud": "دلار استرالیا aud",
+    "chf": "فرانک سوئیس chf",
+    "try": "لیر ترکیه try",
+    "cny": "یوان چین cny",
+    "kwd": "دینار کویت kwd",
+    "sar": "ریال عربستان sar",
+    "qar": "ریال قطر qar",
+    "omr": "ریال عمان omr",
+    "jpy": "ین ژاپن jpy",
+    "btc": "بیت کوین بیتکوین بیتکوین bitcoin btc",
+    "eth": "اتریوم اتر ethereum eth",
+    "sol": "سولانا solana sol",
+    "bnb": "بایننس کوین binance bnb",
+    "xrp": "ریپل ripple xrp",
+    "ton": "تون کوین toncoin ton",
+    "paxg": "پکس گلد طلا paxg gold",
+    "trx": "ترون tron trx",
+    "doge": "دوج کوین dogecoin doge",
+    "ada": "کاردانو cardano ada",
+    "dot": "پولکادات polkadot dot",
+    "ltc": "لایت کوین litecoin ltc",
+    "bch": "بیت کوین کش bitcoin cash bch",
+    "irt": "تومان نقد بانکی ریال cash toman"
+  };
+
+  // Normalize Persian/Arabic text for forgiving picker search:
+  // digits → Latin, Arabic letters → Persian, ZWNJ/diacritics/tatweel removed, spaces collapsed.
+  function normalizeSearchText(s) {
+    let out = String(s === null || s === undefined ? "" : s);
+    out = out.replace(/[\u06F0-\u06F9]/g, ch => String(ch.charCodeAt(0) - 0x06F0));
+    out = out.replace(/[\u0660-\u0669]/g, ch => String(ch.charCodeAt(0) - 0x0660));
+    out = out
+      .replace(/[\u200B-\u200F\uFEFF]/g, "")
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+      .replace(/[\u064A\u0649\u0626]/g, "\u06CC")
+      .replace(/\u0643/g, "\u06A9")
+      .replace(/[\u0629\u06C0]/g, "\u0647")
+      .replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627")
+      .replace(/\u0624/g, "\u0648")
+      .replace(/\u0621/g, "")
+      .toLowerCase()
+      .replace(/[\u2010-\u2015_]/g, " ")
+      .replace(/[.,\u060C\u061B:;!?\u061F()\[\]{}"'`«»]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    return out;
+  }
+
+  function pickerSearchHaystack(it, groupLabel) {
+    const raw = [
+      it && it.name, it && it.symbol, it && it.id,
+      groupLabel || "",
+      CAT_LABELS[(it && it.category) || ""] || "",
+      APICK_KEYWORDS[(it && it.id) || ""] || ""
+    ].join(" ");
+    const norm = normalizeSearchText(raw);
+    return { norm: norm, compact: norm.replace(/\s+/g, "") };
+  }
+
+  function pickerMatchesQuery(it, groupLabel, qNorm, qCompact, tokens) {
+    if (!qNorm) return true;
+    const hay = pickerSearchHaystack(it, groupLabel);
+    if (hay.norm.indexOf(qNorm) > -1) return true;
+    if (qCompact && hay.compact.indexOf(qCompact) > -1) return true;
+    if (tokens.length > 1 && tokens.every(t => hay.norm.indexOf(t) > -1 || hay.compact.indexOf(t) > -1)) return true;
+    return false;
+  }
 
   function pickerAssetList() {
     if (state.items && state.items.length) {
@@ -4603,32 +5034,55 @@
     if (!cfg) return;
     apickState.key = key;
     apickState.query = "";
+    // From the tiles editor: tuck the editor away so no sheet is under the picker; it reopens when the picker closes.
+    apickState.reopenTiles = key === "tile" && $("tilesBackdrop").classList.contains("open");
+    if (apickState.reopenTiles) $("tilesBackdrop").classList.remove("open");
     $("apickTitle").textContent = cfg.title;
     $("apickSearch").value = "";
     $("apickSearchWrap").classList.toggle("hidden", cfg.kind === "cur");
     renderAppPicker();
+    if ($("apickList")) $("apickList").scrollTop = 0;
     $("apickBackdrop").classList.add("open");
-    if (cfg.kind !== "cur") setTimeout(() => { try { $("apickSearch").focus(); } catch (e) {} }, 120);
+    syncOverlayLock();
+    // iOS: don't auto-focus the search field (opening the keyboard immediately pushes the sheet / jumps the page);
+    // elsewhere focus after the slide-in finishes, without scrolling.
+    const isIOS = typeof navigator !== "undefined" && /iP(hone|ad|od)/.test(String(navigator.userAgent || ""));
+    if (cfg.kind !== "cur" && !isIOS) {
+      setTimeout(() => {
+        if (apickState.key !== key) return;
+        try { const inp = $("apickSearch"); if (inp && inp.focus) inp.focus({ preventScroll: true }); } catch (e) {}
+      }, 320);
+    }
   }
 
   function closeAppPicker(refocus) {
     const key = apickState.key;
+    const reopenTiles = apickState.reopenTiles;
+    apickState.reopenTiles = false;
     $("apickBackdrop").classList.remove("open");
     apickState.key = null;
+    apickState.query = "";
+    if (reopenTiles) {
+      renderTilesEditor();
+      $("tilesBackdrop").classList.add("open");
+    }
+    syncOverlayLock();
     if (refocus !== false && key && APICK_CFG[key]) {
       const btnId = key === "fAsset" ? "fAssetBtn" : key === "convAsset" ? "convAssetBtn" : key === "fCustomCur" ? "fCustomCurBtn" : "btnAddTile";
       const btn = $(btnId);
-      if (btn) btn.focus({ preventScroll: true });
+      if (btn && btn.focus) { try { btn.focus({ preventScroll: true }); } catch (e) {} }
     }
   }
 
-  function renderAppPicker() {
+  function renderAppPicker(opts) {
     const cfg = APICK_CFG[apickState.key];
     const list = $("apickList");
     if (!cfg || !list) return;
-    const q = (apickState.query || "").trim().toLowerCase();
-    const match = (it) => !q || String(it.name).toLowerCase().indexOf(q) > -1 ||
-      String(it.symbol || "").toLowerCase().indexOf(q) > -1 || String(it.id).toLowerCase().indexOf(q) > -1;
+    const prevScroll = typeof list.scrollTop === "number" ? list.scrollTop : 0;
+    const qNorm = normalizeSearchText(apickState.query || "");
+    const qCompact = qNorm.replace(/\s+/g, "");
+    const tokens = qNorm ? qNorm.split(" ").filter(Boolean) : [];
+    const match = (it, groupLabel) => pickerMatchesQuery(it, groupLabel, qNorm, qCompact, tokens);
     if (cfg.kind === "cur") {
       const cur = $("fCustomCur").value === "USD" ? "USD" : "IRT";
       list.innerHTML = [
@@ -4643,10 +5097,11 @@
     const all = pickerAssetList();
     const selectedId = cfg.kind === "asset" ? ($(apickState.key).value || "") : "";
     const existingTileIds = cfg.kind === "tile" ? loadTiles().map(t => t.id) : [];
+    const totalAvailable = cfg.kind === "tile" ? all.filter(it => existingTileIds.indexOf(it.id) === -1).length : all.length;
     let html = "";
     let shown = 0;
     for (const g of APICK_GROUPS) {
-      const rows = all.filter(it => it.category === g.cat && match(it) && existingTileIds.indexOf(it.id) === -1);
+      const rows = all.filter(it => it.category === g.cat && existingTileIds.indexOf(it.id) === -1 && match(it, g.label));
       if (!rows.length) continue;
       html += `<div class="apick-group">${g.label}</div>`;
       html += rows.map(it => `<button type="button" class="apick-item${selectedId === it.id ? " selected" : ""}" data-apick-id="${escapeHtml(it.id)}">
@@ -4656,19 +5111,30 @@
         </button>`).join("");
       shown += rows.length;
     }
-    if (cfg.allowCustom && !q) {
-      html += `<div class="apick-group">سایر</div>
+    if (cfg.allowCustom) {
+      const customItem = { id: "custom", name: "دارایی سفارشی (قیمت دلخواه)", symbol: "CST", category: "custom" };
+      if (!qNorm || match(customItem, "سایر")) {
+        html += `<div class="apick-group">سایر</div>
         <button type="button" class="apick-item${selectedId === "custom" ? " selected" : ""}" data-apick-id="custom">
           ${assetIconHtml("custom", "custom")}
           <span class="apick-name">دارایی سفارشی (قیمت دلخواه)</span>
           <span class="apick-sym">CST</span>
         </button>`;
-      shown += 1;
+        shown += 1;
+      }
     }
     if (!shown) {
-      html = `<div class="apick-empty">${cfg.kind === "tile" && existingTileIds.length ? "همه دارایی‌ها به کاشی‌ها اضافه شده‌اند." : "موردی پیدا نشد."}</div>`;
+      const emptyMsg = (cfg.kind === "tile" && !qNorm && totalAvailable === 0)
+        ? "همه دارایی‌ها به کاشی‌ها اضافه شده‌اند."
+        : "موردی پیدا نشد.";
+      html = `<div class="apick-empty">${emptyMsg}</div>`;
     }
     list.innerHTML = html;
+    if (opts && opts.resetScroll) {
+      try { list.scrollTop = 0; } catch (e) {}
+    } else if (prevScroll) {
+      try { list.scrollTop = prevScroll; } catch (e) {}
+    }
   }
 
   function chooseAppPick(id) {
@@ -4697,8 +5163,9 @@
       return;
     }
     if (key === "tile") {
+      const added = addTile(id);
       closeAppPicker();
-      addTile(id);
+      showToast(added ? "کاشی اضافه شد" : "این کاشی از قبل وجود دارد");
       return;
     }
   }
@@ -4897,6 +5364,35 @@
   };
   const jpState = { key: null, jy: 1405, jm: 1, day: 1 };
 
+  // ---------- Overlay stack: one source of truth for nesting, close order & scroll lock ----------
+  // Ordered topmost → bottommost; matches the CSS stacking scale (.tile-menu 74 > .picker 72 > .date-picker 70 > base 50).
+  const OVERLAY_IDS = ["tileMenuBackdrop", "apickBackdrop", "jpBackdrop", "tilesBackdrop", "actionMenuBackdrop", "assetBackdrop", "txBackdrop", "confirmBackdrop"];
+  function topmostOverlayId() {
+    for (const id of OVERLAY_IDS) {
+      const el = $(id);
+      if (el && el.classList && el.classList.contains("open")) return id;
+    }
+    return null;
+  }
+  function syncOverlayLock() {
+    if (typeof document === "undefined" || !document.body || !document.body.classList) return;
+    try { document.body.classList.toggle("modal-open", !!topmostOverlayId()); } catch (e) {}
+  }
+  function closeTopOverlay() {
+    const top = topmostOverlayId();
+    if (!top) return false;
+    if (top === "tileMenuBackdrop") closeTileMenu();
+    else if (top === "apickBackdrop") closeAppPicker();
+    else if (top === "jpBackdrop") closeJalaliPicker();
+    else if (top === "tilesBackdrop") closeTilesEditor();
+    else if (top === "actionMenuBackdrop") closeActionMenu();
+    else if (top === "assetBackdrop") closeAssetSheet();
+    else if (top === "txBackdrop") closeTxSheet();
+    else if (top === "confirmBackdrop") $("confirmBackdrop").classList.remove("open");
+    syncOverlayLock();
+    return true;
+  }
+
   function updateBuyDatePreview() {
     syncDateField("fBuyDate");
   }
@@ -4929,6 +5425,7 @@
     $("jpClearBtn").classList.toggle("hidden", !cfg.optional);
     renderJalaliPicker();
     $("jpBackdrop").classList.add("open");
+    syncOverlayLock();
     setTimeout(() => focusJalaliDayNumber(jpState.day), 80);
   }
 
@@ -4936,9 +5433,10 @@
     const key = jpState.key;
     $("jpBackdrop").classList.remove("open");
     jpState.key = null;
+    syncOverlayLock();
     if (refocus !== false && key && DATE_FIELD_CFG[key]) {
       const btn = $(DATE_FIELD_CFG[key].btnId);
-      if (btn) btn.focus({ preventScroll: true });
+      if (btn) { try { btn.focus({ preventScroll: true }); } catch (e) {} }
     }
   }
 
@@ -5046,12 +5544,14 @@
     updateBuyDatePreview();
     updateSheetPreview();
     $("assetBackdrop").classList.add("open");
-    setTimeout(() => { if (!$("fQty").readOnly) $("fQty").focus(); }, 120);
+    syncOverlayLock();
+    setTimeout(() => { if (!$("fQty").readOnly) { try { $("fQty").focus({ preventScroll: true }); } catch (e) {} } }, 320);
   }
 
   function closeAssetSheet() {
     $("assetBackdrop").classList.remove("open");
     state.editingId = null;
+    syncOverlayLock();
   }
 
   function saveAsset() {
@@ -5146,6 +5646,7 @@
     let timer = null;
     let startX = 0, startY = 0;
     let active = false, moved = false;
+    let longPressFired = false;
     let suppressClickUntil = 0;
 
     const cancelPress = () => {
@@ -5153,15 +5654,24 @@
       active = false;
       btn.classList.remove("pressing");
     };
+    const endPress = () => {
+      // Keep the follow-up click suppressed no matter how long the finger stayed down after the menu opened.
+      if (longPressFired) {
+        longPressFired = false;
+        suppressClickUntil = Date.now() + 600;
+      }
+      cancelPress();
+    };
     const startPress = (x, y) => {
       if (active) return;
-      active = true; moved = false;
+      active = true; moved = false; longPressFired = false;
       startX = x; startY = y;
       btn.classList.add("pressing");
       timer = setTimeout(() => {
         timer = null;
         if (!active) return;
         active = false;
+        longPressFired = true;
         btn.classList.remove("pressing");
         suppressClickUntil = Date.now() + 700;
         try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {}
@@ -5183,12 +5693,13 @@
     btn.addEventListener("pointermove", e => {
       if (active) movePress(e.clientX, e.clientY);
     });
-    btn.addEventListener("pointerup", cancelPress);
-    btn.addEventListener("pointercancel", cancelPress);
+    btn.addEventListener("pointerup", endPress);
+    btn.addEventListener("pointercancel", endPress);
     btn.addEventListener("pointerleave", cancelPress);
     btn.addEventListener("contextmenu", e => {
       e.preventDefault();
       cancelPress();
+      longPressFired = true;
       suppressClickUntil = Date.now() + 700;
       openActionMenu(id);
     });
@@ -5217,11 +5728,13 @@
     $("actionMenuList").classList.remove("hidden");
     $("actionMenuConfirm").classList.add("hidden");
     $("actionMenuBackdrop").classList.add("open");
+    syncOverlayLock();
   }
 
   function closeActionMenu() {
     $("actionMenuBackdrop").classList.remove("open");
     state.actionMenuId = null;
+    syncOverlayLock();
   }
 
   // ---------- Asset page: market history, cache & renderer ----------
@@ -6033,12 +6546,14 @@
     applyTxTypeUi();
     updateTxPreview();
     $("txBackdrop").classList.add("open");
+    syncOverlayLock();
   }
 
   function closeTxSheet() {
     $("txBackdrop").classList.remove("open");
     state.txHoldingId = null;
     state.txEditId = null;
+    syncOverlayLock();
   }
 
   function saveTx() {
@@ -6255,7 +6770,9 @@
   $("btnSaveSnap").addEventListener("click", saveSnapshot);
 
   $("sheetClose").addEventListener("click", closeAssetSheet);
-  $("assetBackdrop").addEventListener("click", e => { if (e.target === $("assetBackdrop")) closeAssetSheet(); });
+  $("assetBackdrop").addEventListener("click", e => {
+    if (e.target === $("assetBackdrop") && topmostOverlayId() === "assetBackdrop") closeAssetSheet();
+  });
   ["fQty", "fCustomPrice", "fBuyPrice"].forEach(id => {
     wireNumericInput(id);
     $(id).addEventListener("input", updateSheetPreview);
@@ -6265,10 +6782,17 @@
   $("fCustomCurBtn").addEventListener("click", () => openAppPicker("fCustomCur"));
   $("convAssetBtn").addEventListener("click", () => openAppPicker("convAsset"));
   $("apickClose").addEventListener("click", () => closeAppPicker());
-  $("apickBackdrop").addEventListener("click", e => { if (e.target === $("apickBackdrop")) closeAppPicker(); });
-  $("apickSearch").addEventListener("input", e => {
-    apickState.query = e.target.value || "";
-    renderAppPicker();
+  $("apickBackdrop").addEventListener("click", e => {
+    if (e.target === $("apickBackdrop") && topmostOverlayId() === "apickBackdrop") closeAppPicker();
+  });
+  const onApickSearch = e => {
+    apickState.query = (e.target && e.target.value) || "";
+    renderAppPicker({ resetScroll: true });
+  };
+  $("apickSearch").addEventListener("input", onApickSearch);
+  $("apickSearch").addEventListener("search", onApickSearch);
+  $("apickSearch").addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); }
   });
   $("apickList").addEventListener("click", e => {
     const btn = e.target && e.target.closest ? e.target.closest("[data-apick-id]") : null;
@@ -6279,8 +6803,27 @@
   // Editable home tiles
   $("btnEditTiles").addEventListener("click", openTilesEditor);
   $("tilesClose").addEventListener("click", closeTilesEditor);
-  $("tilesBackdrop").addEventListener("click", e => { if (e.target === $("tilesBackdrop")) closeTilesEditor(); });
+  $("tilesBackdrop").addEventListener("click", e => {
+    if (e.target === $("tilesBackdrop") && topmostOverlayId() === "tilesBackdrop") closeTilesEditor();
+  });
   $("btnAddTile").addEventListener("click", () => openAppPicker("tile"));
+
+  // Home tile long-press quick menu
+  $("tileMenuClose").addEventListener("click", closeTileMenu);
+  $("tileMenuBackdrop").addEventListener("click", e => {
+    if (e.target === $("tileMenuBackdrop") && topmostOverlayId() === "tileMenuBackdrop") closeTileMenu();
+  });
+  $("tileMenuRename").addEventListener("click", applyTileMenuRename);
+  $("tileMenuName").addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); applyTileMenuRename(); }
+  });
+  $("tileMenuModeIrt").addEventListener("click", () => setTileMenuMode("irt"));
+  $("tileMenuModeUsd").addEventListener("click", () => setTileMenuMode("usd"));
+  $("tileMenuUp").addEventListener("click", () => moveTileMenu(-1));
+  $("tileMenuDown").addEventListener("click", () => moveTileMenu(1));
+  $("tileMenuRemove").addEventListener("click", removeTileFromMenu);
+  $("tileMenuEdit").addEventListener("click", () => { closeTileMenu(); openTilesEditor(); });
+  wireTileGestures();
   $("tilesEditList").addEventListener("click", e => {
     const target = e.target;
     if (!target || !target.closest) return;
@@ -6400,7 +6943,9 @@
 
   // Transaction add / edit sheet
   $("txClose").addEventListener("click", closeTxSheet);
-  $("txBackdrop").addEventListener("click", e => { if (e.target === $("txBackdrop")) closeTxSheet(); });
+  $("txBackdrop").addEventListener("click", e => {
+    if (e.target === $("txBackdrop") && topmostOverlayId() === "txBackdrop") closeTxSheet();
+  });
   document.querySelectorAll("#txTypeSeg button").forEach(btn => {
     btn.addEventListener("click", () => {
       state.txType = btn.dataset.type === "sell" ? "sell" : "buy";
@@ -6443,7 +6988,9 @@
   $("jpTodayBtn").addEventListener("click", () => chooseJalaliDate(todayKey()));
   $("jpClearBtn").addEventListener("click", () => chooseJalaliDate(""));
   $("jpCloseBtn").addEventListener("click", () => closeJalaliPicker());
-  $("jpBackdrop").addEventListener("click", e => { if (e.target === $("jpBackdrop")) closeJalaliPicker(); });
+  $("jpBackdrop").addEventListener("click", e => {
+    if (e.target === $("jpBackdrop") && topmostOverlayId() === "jpBackdrop") closeJalaliPicker();
+  });
   $("jpGrid").addEventListener("click", e => {
     const btn = e.target && e.target.closest ? e.target.closest(".jp-day") : null;
     if (!btn) return;
@@ -6472,15 +7019,11 @@
   });
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape") return;
-    if ($("apickBackdrop").classList.contains("open")) {
+    if (closeTopOverlay()) {
       e.preventDefault();
-      closeAppPicker();
-    } else if ($("tilesBackdrop").classList.contains("open")) {
+    } else if (state.assetPageId) {
       e.preventDefault();
-      closeTilesEditor();
-    } else if ($("jpBackdrop").classList.contains("open")) {
-      e.preventDefault();
-      closeJalaliPicker();
+      closeAssetPage();
     }
   });
 
@@ -6507,7 +7050,7 @@
   });
   $("actionMenuClose").addEventListener("click", closeActionMenu);
   $("actionMenuBackdrop").addEventListener("click", e => {
-    if (e.target === $("actionMenuBackdrop") && Date.now() - state.actionMenuOpenedAt > 400) closeActionMenu();
+    if (e.target === $("actionMenuBackdrop") && topmostOverlayId() === "actionMenuBackdrop" && Date.now() - state.actionMenuOpenedAt > 400) closeActionMenu();
   });
   $("actionDeleteCancel").addEventListener("click", () => {
     $("actionMenuConfirm").classList.add("hidden");
@@ -6567,10 +7110,14 @@
     e.target.value = "";
   });
 
-  $("btnClearAll").addEventListener("click", () => $("confirmBackdrop").classList.add("open"));
-  $("confirmClose").addEventListener("click", () => $("confirmBackdrop").classList.remove("open"));
-  $("confirmCancel").addEventListener("click", () => $("confirmBackdrop").classList.remove("open"));
-  $("confirmBackdrop").addEventListener("click", e => { if (e.target === $("confirmBackdrop")) $("confirmBackdrop").classList.remove("open"); });
+  const openConfirmClear = () => { $("confirmBackdrop").classList.add("open"); syncOverlayLock(); };
+  const closeConfirmClear = () => { $("confirmBackdrop").classList.remove("open"); syncOverlayLock(); };
+  $("btnClearAll").addEventListener("click", openConfirmClear);
+  $("confirmClose").addEventListener("click", closeConfirmClear);
+  $("confirmCancel").addEventListener("click", closeConfirmClear);
+  $("confirmBackdrop").addEventListener("click", e => {
+    if (e.target === $("confirmBackdrop") && topmostOverlayId() === "confirmBackdrop") closeConfirmClear();
+  });
   $("confirmYes").addEventListener("click", () => {
     const keys = [];
     for (let i = 0; i < localStorage.length; i++) {
@@ -6580,10 +7127,35 @@
     keys.forEach(k => localStorage.removeItem(k));
     loadLocalData();
     if (state.assetPageId) closeAssetPage();
-    $("confirmBackdrop").classList.remove("open");
+    closeConfirmClear();
     renderAll();
     showToast("همه دارایی‌ها پاک شدند");
   });
+
+  // Prevent native context menus on long-press surfaces (inputs stay untouched so edit/copy still works).
+  ["holdingsList", "tilesEditList", "apickList", "actionMenuList", "tileMenuBackdrop"].forEach(id => {
+    const el = $(id);
+    if (!el || !el.addEventListener) return;
+    el.addEventListener("contextmenu", e => {
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
+      if (e.preventDefault) e.preventDefault();
+    });
+  });
+
+  // iOS virtual keyboard inset: lift bottom sheets above the keyboard so the search box stays visible.
+  if (typeof window !== "undefined" && window.visualViewport && window.visualViewport.addEventListener) {
+    const vv = window.visualViewport;
+    const syncKeyboardInset = () => {
+      const layoutH = window.innerHeight || 0;
+      const keyboard = Math.round(layoutH - vv.height - (vv.offsetTop || 0));
+      try {
+        document.documentElement.style.setProperty("--kb-inset", (keyboard > 60 ? keyboard : 0) + "px");
+      } catch (e) {}
+    };
+    vv.addEventListener("resize", syncKeyboardInset);
+    vv.addEventListener("scroll", syncKeyboardInset);
+  }
 
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") refreshRates(false);
