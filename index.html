@@ -3602,6 +3602,8 @@
     if (!h) return;
     state.detailId = id;
     renderDetailSheet();
+    const sheetEl = $("detailBackdrop").querySelector(".sheet");
+    if (sheetEl) sheetEl.scrollTop = 0;
     $("detailBackdrop").classList.add("open");
   }
 
@@ -3721,7 +3723,7 @@
 
     const list = a.txList.slice().sort((x, y) => {
       if (x.date !== y.date) return x.date < y.date ? 1 : -1;
-      if (x.type !== y.type) return x.type === "buy" ? -1 : 1;
+      if (x.type !== y.type) return x.type === "sell" ? -1 : 1;
       return (y._i || 0) - (x._i || 0);
     });
     let histHtml = `<div class="tx-section">
@@ -4117,6 +4119,7 @@
     btn.addEventListener("click", () => {
       state.txType = btn.dataset.type === "sell" ? "sell" : "buy";
       applyTxTypeUi();
+      if (!state.txEditId) $("txTitle").textContent = state.txType === "sell" ? "ثبت فروش" : "ثبت خرید";
       updateTxPreview();
     });
   });
