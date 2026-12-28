@@ -1231,18 +1231,101 @@
     color: var(--quiet);
   }
   .date-hint .glyph { width: 14px; height: 14px; }
-  input[type="date"].input {
-    display: block;
-    direction: ltr;
-    text-align: left;
-    font-size: 16px;
-    line-height: 46px;
-    min-height: 48px;
-    height: 48px;
-    padding: 0 14px;
-  }
-  input[type="date"].input::-webkit-date-and-time-value { text-align: left; }
   .input[readonly] { opacity: .62; }
+
+  /* ---------- Jalali date field & picker ---------- */
+  .field-help {
+    margin-top: 6px;
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: var(--quiet);
+  }
+  .date-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    height: 48px;
+    border-radius: var(--r-inner);
+    background: var(--fill);
+    padding: 0 14px;
+    font-size: 16px;
+    color: var(--text);
+    transition: box-shadow 160ms ease-out, background-color 160ms ease-out;
+  }
+  .date-trigger:active { background: var(--accent-soft); }
+  .date-trigger:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent); }
+  .date-trigger-val {
+    flex: 1;
+    min-width: 0;
+    direction: ltr;
+    text-align: right;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .date-trigger.is-empty .date-trigger-val { color: var(--faint); font-weight: 400; }
+  .date-trigger .glyph { width: 18px; height: 18px; color: var(--quiet); }
+
+  .buy-summary {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .buy-sum-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12.5px;
+  }
+  .buy-sum-row strong { font-size: 14px; font-weight: 700; }
+
+  .date-picker-backdrop { z-index: 70; }
+  .jp-sheet { max-width: 420px; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
+  .jp-cap { font-size: 12px; color: var(--quiet); margin-bottom: 6px; }
+  .jp-head { display: flex; align-items: center; gap: 4px; margin-bottom: 10px; }
+  .jp-title { flex: 1; text-align: center; font-size: 16px; font-weight: 700; }
+  .jp-nav {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: var(--r-pill);
+    background: var(--fill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+  }
+  .jp-nav:active { background: var(--accent-soft); }
+  .jp-nav:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent); }
+  .jp-nav .glyph { width: 18px; height: 18px; }
+  .jp-weekdays, .jp-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .jp-weekdays { margin-bottom: 4px; }
+  .jp-weekday { text-align: center; font-size: 11.5px; color: var(--quiet); padding: 4px 0; }
+  .jp-day, .jp-blank { height: 44px; }
+  .jp-day {
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+    transition: background-color 140ms ease-out, color 140ms ease-out, transform 120ms ease-out;
+  }
+  .jp-day:active { transform: scale(.94); background: var(--fill); }
+  .jp-day.today { color: var(--accent); font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .jp-day.selected { background: var(--key); color: var(--on-key); font-weight: 700; box-shadow: none; }
+  .jp-day.selected.today { box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .jp-day:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent); }
+  .jp-foot { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+  .jp-foot .btn { flex: none; min-height: 42px; font-size: 13px; padding: 0 14px; }
+  .jp-foot-spacer { flex: 1; }
 
   #txTypeSeg {
     display: grid;
@@ -1787,6 +1870,9 @@
   <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
   <symbol id="glyph-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="glyph-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="glyph-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="glyph-chevrons-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></symbol>
+  <symbol id="glyph-chevrons-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 17-5-5 5-5"/><path d="m11 17-5-5 5-5"/></symbol>
   <symbol id="glyph-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
   <symbol id="glyph-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
   <symbol id="glyph-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
@@ -2032,22 +2118,25 @@
       <strong id="ratePreviewVal">—</strong>
     </div>
 
-    <div class="field-row">
-      <div class="field">
-        <label for="fQty" id="fQtyLabel">مقدار</label>
-        <input type="text" inputmode="decimal" class="input ltr" id="fQty" placeholder="۰">
-      </div>
-      <div class="field">
-        <label for="fBuyPrice">میانگین خرید (اختیاری - تومان)</label>
-        <input type="text" inputmode="decimal" class="input ltr" id="fBuyPrice" placeholder="برای سود و زیان">
-      </div>
+    <div class="field">
+      <label for="fQty" id="fQtyLabel">مقدار</label>
+      <input type="text" inputmode="decimal" class="input ltr" id="fQty" placeholder="۰">
+    </div>
+
+    <div class="field">
+      <label for="fBuyPrice">قیمت خرید هر واحد (تومان)</label>
+      <input type="text" inputmode="decimal" class="input ltr" id="fBuyPrice" placeholder="مثلاً ۱۰۰۰۰۰۰">
+      <div class="field-help" id="fBuyPriceHelp">اختیاری — برای محاسبه میانگین خرید، نقطه سربه‌سر و سود/زیان به کار می‌رود. اگر خالی بماند فقط ارزش روز محاسبه می‌شود.</div>
     </div>
 
     <div class="field" id="buyDateField">
-      <label for="fBuyDate">تاریخ خرید (اختیاری)</label>
-      <input type="date" class="input ltr" id="fBuyDate">
-      <div class="date-hint" id="fBuyDatePreview">
+      <label for="fBuyDateBtn" id="fBuyDateLabel">تاریخ خرید (اختیاری)</label>
+      <input type="hidden" id="fBuyDate" value="">
+      <button type="button" class="date-trigger is-empty" id="fBuyDateBtn" aria-haspopup="dialog">
+        <span class="date-trigger-val" id="fBuyDateText">بدون تاریخ</span>
         <svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
+      </button>
+      <div class="date-hint" id="fBuyDatePreview">
         <span>—</span>
       </div>
     </div>
@@ -2068,6 +2157,17 @@
     <div class="sheet-preview" id="totalPreview">
       <span class="text-quiet">ارزش فعلی این ردیف</span>
       <strong id="totalPreviewVal"><span class="num">۰</span> تومان</strong>
+    </div>
+
+    <div class="sheet-preview buy-summary hidden" id="buySummary">
+      <div class="buy-sum-row">
+        <span class="text-quiet">مبلغ خرید</span>
+        <strong id="buyCostVal">—</strong>
+      </div>
+      <div class="buy-sum-row">
+        <span class="text-quiet">سود / زیان نسبت به ارزش فعلی</span>
+        <strong id="buyPnlVal">—</strong>
+      </div>
     </div>
 
     <div class="sheet-actions">
@@ -2148,10 +2248,13 @@
     </div>
 
     <div class="field">
-      <label for="txDate">تاریخ معامله</label>
-      <input type="date" class="input ltr" id="txDate">
-      <div class="date-hint" id="txDatePreview">
+      <label for="txDateBtn" id="txDateLabel">تاریخ معامله</label>
+      <input type="hidden" id="txDate" value="">
+      <button type="button" class="date-trigger is-empty" id="txDateBtn" aria-haspopup="dialog">
+        <span class="date-trigger-val" id="txDateText">انتخاب تاریخ</span>
         <svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
+      </button>
+      <div class="date-hint" id="txDatePreview">
         <span>—</span>
       </div>
     </div>
@@ -2198,6 +2301,44 @@
     <div class="sheet-actions hidden" id="txActionsConfirm">
       <button type="button" class="btn btn-fill" style="flex:1" id="txDeleteCancel">انصراف</button>
       <button type="button" class="btn btn-danger" style="flex:1" id="txDeleteYes">بله، حذف شود</button>
+    </div>
+  </div>
+</div>
+
+<!-- JALALI (SHAMSI) DATE PICKER -->
+<div class="backdrop date-picker-backdrop" id="jpBackdrop" role="dialog" aria-modal="true" aria-labelledby="jpCap">
+  <div class="sheet jp-sheet">
+    <div class="jp-cap" id="jpCap">انتخاب تاریخ</div>
+    <div class="jp-head">
+      <button type="button" class="jp-nav" id="jpPrevYear" aria-label="سال قبل">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chevrons-right"></use></svg>
+      </button>
+      <button type="button" class="jp-nav" id="jpPrevMonth" aria-label="ماه قبل">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+      </button>
+      <div class="jp-title" id="jpTitle" aria-live="polite">—</div>
+      <button type="button" class="jp-nav" id="jpNextMonth" aria-label="ماه بعد">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
+      </button>
+      <button type="button" class="jp-nav" id="jpNextYear" aria-label="سال بعد">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chevrons-left"></use></svg>
+      </button>
+    </div>
+    <div class="jp-weekdays" aria-hidden="true">
+      <span class="jp-weekday">ش</span>
+      <span class="jp-weekday">ی</span>
+      <span class="jp-weekday">د</span>
+      <span class="jp-weekday">س</span>
+      <span class="jp-weekday">چ</span>
+      <span class="jp-weekday">پ</span>
+      <span class="jp-weekday">ج</span>
+    </div>
+    <div class="jp-grid" id="jpGrid" role="grid" aria-label="روزهای ماه"></div>
+    <div class="jp-foot">
+      <button type="button" class="btn btn-fill hidden" id="jpClearBtn">بدون تاریخ</button>
+      <div class="jp-foot-spacer"></div>
+      <button type="button" class="btn btn-fill" id="jpCloseBtn">بستن</button>
+      <button type="button" class="btn btn-primary" id="jpTodayBtn">امروز</button>
     </div>
   </div>
 </div>
@@ -2817,6 +2958,77 @@
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr).trim());
     const j = gregorianToJalali(+m[1], +m[2], +m[3]);
     return toFa(String(j.jy).padStart(4, "0")) + "/" + toFa(String(j.jm).padStart(2, "0")) + "/" + toFa(String(j.jd).padStart(2, "0"));
+  }
+  const JALALI_MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
+  const JALALI_WEEKDAYS = ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"];
+  function jalaliToGregorian(jy, jm, jd) {
+    const jy1 = Number(jy) + 1595;
+    let days = -355668 + (365 * jy1) + (jDiv(jy1, 33) * 8) + jDiv(jMod(jy1, 33) + 3, 4) + Number(jd) + ((jm < 7) ? (jm - 1) * 31 : ((jm - 7) * 30) + 186);
+    let gy = 400 * jDiv(days, 146097);
+    days = jMod(days, 146097);
+    if (days > 36524) {
+      days -= 1;
+      gy += 100 * jDiv(days, 36524);
+      days = jMod(days, 36524);
+      if (days >= 365) days += 1;
+    }
+    gy += 4 * jDiv(days, 1461);
+    days = jMod(days, 1461);
+    if (days > 365) {
+      gy += jDiv(days - 1, 365);
+      days = jMod(days - 1, 365);
+    }
+    let gd = days + 1;
+    const leap = (gy % 4 === 0 && gy % 100 !== 0) || (gy % 400 === 0);
+    const monthLens = [0, 31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    let gm = 0;
+    while (gm < 13 && gd > monthLens[gm]) {
+      gd -= monthLens[gm];
+      gm++;
+    }
+    return { gy: gy, gm: gm, gd: gd };
+  }
+  function ymdToJalali(dateStr) {
+    if (!isValidYmd(dateStr)) return null;
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr).trim());
+    return gregorianToJalali(+m[1], +m[2], +m[3]);
+  }
+  function jalaliToYmd(jy, jm, jd) {
+    const g = jalaliToGregorian(jy, jm, jd);
+    return String(g.gy).padStart(4, "0") + "-" + String(g.gm).padStart(2, "0") + "-" + String(g.gd).padStart(2, "0");
+  }
+  function jalaliMonthLength(jy, jm) {
+    if (jm <= 6) return 31;
+    if (jm <= 11) return 30;
+    const g = jalaliToGregorian(jy, 12, 30);
+    const j = gregorianToJalali(g.gy, g.gm, g.gd);
+    return (j.jy === jy && j.jm === 12 && j.jd === 30) ? 30 : 29;
+  }
+  function jalaliWeekdayIndex(dateStr) {
+    const t = parseYmd(dateStr);
+    if (t === null) return 0;
+    return (new Date(t).getUTCDay() + 1) % 7; // 0 = شنبه ... 6 = جمعه
+  }
+  function fmtShamsiLong(dateStr) {
+    if (!isValidYmd(dateStr)) return "";
+    const j = ymdToJalali(dateStr);
+    const t = parseYmd(dateStr);
+    const wd = JALALI_WEEKDAYS[new Date(t).getUTCDay()];
+    return wd + " " + toFa(String(j.jd)) + " " + JALALI_MONTHS[j.jm - 1] + " " + toFa(String(j.jy));
+  }
+  // Purchase-cost preview math for the add-asset sheet (pure for tests)
+  function calcBuyPreview(qty, buyPrice, unitIrt) {
+    const q = Number(qty), p = Number(buyPrice);
+    if (!(Number.isFinite(q) && q > 0 && Number.isFinite(p) && p > 0)) return null;
+    const cost = q * p;
+    const out = { costIrt: cost, currentIrt: null, pnlIrt: null, pnlPct: null };
+    const u = Number(unitIrt);
+    if (Number.isFinite(u) && u > 0) {
+      out.currentIrt = q * u;
+      out.pnlIrt = out.currentIrt - cost;
+      out.pnlPct = cost > 0 ? (out.pnlIrt / cost) * 100 : 0;
+    }
+    return out;
   }
 
   // ---------- History series, range & chart helpers (pure) ----------
@@ -4025,7 +4237,7 @@
     }
     if (snaps.length === 1) {
       const s = snaps[0];
-      area.innerHTML = `<p class="text-quiet snap-empty">اولین ثبت: <span class="num">${toFa(s.date)}</span> · <span class="num">${fmtIrtFull(s.totalIrt)}</span> تومان</p>`;
+      area.innerHTML = `<p class="text-quiet snap-empty">اولین ثبت: <span class="num">${fmtShamsiDate(s.date) || toFa(s.date)}</span> · <span class="num">${fmtIrtFull(s.totalIrt)}</span> تومان</p>`;
       return;
     }
     const isIrt = state.currency === "IRT";
@@ -4050,8 +4262,8 @@
         <path class="snap-line" pathLength="1" d="${line}"></path>
       </svg>
       <div class="snap-dates">
-        <span class="num">${toFa(firstSnap.date)}</span>
-        <span class="num">${toFa(lastSnap.date)}</span>
+        <span class="num">${fmtShamsiDate(firstSnap.date) || toFa(firstSnap.date)}</span>
+        <span class="num">${fmtShamsiDate(lastSnap.date) || toFa(lastSnap.date)}</span>
       </div>`;
   }
 
@@ -4108,10 +4320,127 @@
     $("fQtyLabel").textContent = `مقدار (${unitLabel})`;
     $("ratePreviewVal").innerHTML = unitIrt > 0 ? `<span class="num">${fmtIrtFull(unitIrt)}</span> تومان` : "—";
     $("totalPreviewVal").innerHTML = `<span class="num">${fmtIrtFull(qty * unitIrt)}</span> تومان <span class="num">(${fmtUsd(qty * unitUsd)})</span>`;
+
+    const buyPreview = calcBuyPreview(qty, parseNum($("fBuyPrice").value), unitIrt);
+    $("buySummary").classList.toggle("hidden", !buyPreview);
+    if (buyPreview) {
+      $("buyCostVal").innerHTML = `<span class="num">${fmtIrtFull(buyPreview.costIrt)}</span> تومان`;
+      if (buyPreview.pnlIrt !== null) {
+        const up = buyPreview.pnlIrt >= 0;
+        const sign = up ? "+" : "-";
+        $("buyPnlVal").innerHTML = `<span class="${up ? "text-up" : "text-down"}"><span class="num">${sign}${fmtIrtFull(Math.abs(buyPreview.pnlIrt))}</span> ت <span class="num">(${sign}${faFixed(Math.abs(buyPreview.pnlPct), 2)}٪)</span></span>`;
+      } else {
+        $("buyPnlVal").textContent = "—";
+      }
+    }
   }
 
+  const DATE_FIELD_CFG = {
+    fBuyDate: { btnId: "fBuyDateBtn", textId: "fBuyDateText", previewId: "fBuyDatePreview", optional: true },
+    txDate: { btnId: "txDateBtn", textId: "txDateText", previewId: "txDatePreview", optional: false }
+  };
+  const jpState = { key: null, jy: 1405, jm: 1, day: 1 };
+
   function updateBuyDatePreview() {
-    updateTxDatePreview("fBuyDatePreview", "fBuyDate");
+    syncDateField("fBuyDate");
+  }
+
+  function syncDateField(inputId) {
+    const cfg = DATE_FIELD_CFG[inputId];
+    const input = $(inputId);
+    if (!cfg || !input) return;
+    const v = input.value;
+    const valid = isValidYmd(v);
+    if (!valid && v !== "") input.value = "";
+    const textEl = $(cfg.textId);
+    if (textEl) textEl.textContent = valid ? fmtShamsiDate(v) : (cfg.optional ? "بدون تاریخ" : "انتخاب تاریخ");
+    const btn = $(cfg.btnId);
+    if (btn) btn.classList.toggle("is-empty", !valid);
+    updateTxDatePreview(cfg.previewId, inputId);
+  }
+
+  function openJalaliPicker(key) {
+    const cfg = DATE_FIELD_CFG[key];
+    if (!cfg) return;
+    jpState.key = key;
+    const cur = $(key).value;
+    const todayJ = ymdToJalali(todayKey());
+    const base = ymdToJalali(isValidYmd(cur) ? cur : todayKey()) || todayJ;
+    jpState.jy = base.jy;
+    jpState.jm = base.jm;
+    jpState.day = base.jd;
+    $("jpCap").textContent = key === "fBuyDate" ? "تاریخ خرید" : "تاریخ معامله";
+    $("jpClearBtn").classList.toggle("hidden", !cfg.optional);
+    renderJalaliPicker();
+    $("jpBackdrop").classList.add("open");
+    setTimeout(() => focusJalaliDayNumber(jpState.day), 80);
+  }
+
+  function closeJalaliPicker(refocus) {
+    const key = jpState.key;
+    $("jpBackdrop").classList.remove("open");
+    jpState.key = null;
+    if (refocus !== false && key && DATE_FIELD_CFG[key]) {
+      const btn = $(DATE_FIELD_CFG[key].btnId);
+      if (btn) btn.focus({ preventScroll: true });
+    }
+  }
+
+  function chooseJalaliDate(ymd) {
+    const key = jpState.key;
+    if (!key) return;
+    $(key).value = isValidYmd(ymd) ? ymd : "";
+    syncDateField(key);
+    closeJalaliPicker();
+  }
+
+  function renderJalaliPicker() {
+    const jy = jpState.jy, jm = jpState.jm;
+    const curVal = jpState.key ? $(jpState.key).value : "";
+    const today = todayKey();
+    const len = jalaliMonthLength(jy, jm);
+    const lead = jalaliWeekdayIndex(jalaliToYmd(jy, jm, 1));
+    let html = "";
+    for (let i = 0; i < lead; i++) html += `<span class="jp-blank" aria-hidden="true"></span>`;
+    for (let d = 1; d <= len; d++) {
+      const ymd = jalaliToYmd(jy, jm, d);
+      const isSel = ymd === curVal;
+      const isToday = ymd === today;
+      const cls = "jp-day" + (isSel ? " selected" : "") + (isToday ? " today" : "");
+      html += `<button type="button" class="${cls}" data-ymd="${ymd}" aria-label="${fmtShamsiLong(ymd)}${isToday ? "، امروز" : ""}" aria-pressed="${isSel ? "true" : "false"}">${toFa(String(d))}</button>`;
+    }
+    $("jpGrid").innerHTML = html;
+    $("jpTitle").textContent = JALALI_MONTHS[jm - 1] + " " + toFa(String(jy));
+    $("jpPrevYear").setAttribute("aria-label", "سال قبل، " + toFa(String(jy - 1)));
+    $("jpNextYear").setAttribute("aria-label", "سال بعد، " + toFa(String(jy + 1)));
+    $("jpPrevMonth").setAttribute("aria-label", "ماه قبل، " + JALALI_MONTHS[(jm + 10) % 12]);
+    $("jpNextMonth").setAttribute("aria-label", "ماه بعد، " + JALALI_MONTHS[jm % 12]);
+  }
+
+  function focusJalaliDayNumber(day) {
+    const grid = $("jpGrid");
+    const days = grid.querySelectorAll(".jp-day");
+    if (!days.length) return;
+    const idx = Math.min(Math.max(1, day || 1), days.length) - 1;
+    days[idx].focus({ preventScroll: true });
+  }
+
+  function jpShiftMonth(delta) {
+    let m = jpState.jm + delta, y = jpState.jy;
+    while (m < 1) { m += 12; y--; }
+    while (m > 12) { m -= 12; y++; }
+    if (y < 1300 || y > 1500) return;
+    jpState.jy = y; jpState.jm = m;
+    renderJalaliPicker();
+    focusJalaliDayNumber(jpState.day);
+  }
+
+  function jpShiftYear(delta) {
+    const y = jpState.jy + delta;
+    if (y < 1300 || y > 1500) return;
+    jpState.jy = y;
+    renderJalaliPicker();
+    focusJalaliDayNumber(jpState.day);
   }
 
   function openAssetSheet(editId = null, presetAssetId = null) {
@@ -5066,7 +5395,15 @@
     const txt = el.querySelector("span");
     if (!txt) return;
     const v = input.value;
-    txt.textContent = isValidYmd(v) ? ("شمسی: " + fmtShamsiDate(v)) : "—";
+    if (!isValidYmd(v)) {
+      txt.textContent = inputId === "fBuyDate" ? "بدون تاریخ خرید" : "—";
+      return;
+    }
+    const today = todayKey();
+    let label = fmtShamsiLong(v);
+    if (v === today) label += " · امروز";
+    else if (v === addDaysYmd(today, -1)) label += " · دیروز";
+    txt.textContent = label;
   }
 
   function applyTxTypeUi() {
@@ -5132,6 +5469,7 @@
     $("txAssetLine").innerHTML = `${assetIconHtml(h.assetId, c.category)}<span>${escapeHtml(c.name || h.name || "دارایی")}</span><span class="text-quiet">· موجودی: <span class="num">${fmtQty(availableQtyFor(h, state.txEditId))}</span> ${escapeHtml(unitLabel)}</span>`;
     $("txQtyLabel").textContent = `مقدار (${unitLabel})`;
     $("txDate").value = tx ? (tx.date || todayKey()) : todayKey();
+    syncDateField("txDate");
     $("txQty").value = tx ? toFaStr(tx.qty) : (opts.seedQty > 0 ? toFaStr(opts.seedQty) : "");
     $("txPrice").value = tx ? (tx.priceIrt > 0 ? toFaStr(tx.priceIrt) : "") : "";
     $("txFee").value = (tx && tx.feeIrt > 0) ? toFaStr(tx.feeIrt) : "";
@@ -5366,11 +5704,9 @@
   $("sheetClose").addEventListener("click", closeAssetSheet);
   $("assetBackdrop").addEventListener("click", e => { if (e.target === $("assetBackdrop")) closeAssetSheet(); });
   $("fAsset").addEventListener("change", updateSheetPreview);
-  ["fQty", "fCustomPrice", "fCustomCur"].forEach(id => $(id).addEventListener("input", updateSheetPreview));
+  ["fQty", "fCustomPrice", "fCustomCur", "fBuyPrice"].forEach(id => $(id).addEventListener("input", updateSheetPreview));
   $("btnSaveAsset").addEventListener("click", saveAsset);
   $("btnDeleteAsset").addEventListener("click", deleteCurrentAsset);
-  $("fBuyDate").addEventListener("input", updateBuyDatePreview);
-  $("fBuyDate").addEventListener("change", updateBuyDatePreview);
   $("btnOpenHistoryFromAsset").addEventListener("click", () => {
     const id = state.editingId;
     closeAssetSheet();
@@ -5444,8 +5780,6 @@
     });
   });
   ["txQty", "txPrice", "txFee"].forEach(id => $(id).addEventListener("input", updateTxPreview));
-  $("txDate").addEventListener("input", updateTxPreview);
-  $("txDate").addEventListener("change", updateTxPreview);
   $("btnTxLivePrice").addEventListener("click", () => {
     const h = state.holdings.find(x => x.id === state.txHoldingId);
     if (!h) return;
@@ -5465,6 +5799,50 @@
     $("txActionsNormal").classList.remove("hidden");
   });
   $("txDeleteYes").addEventListener("click", deleteTx);
+
+  // Jalali (Shamsi) date picker
+  $("fBuyDateBtn").addEventListener("click", () => openJalaliPicker("fBuyDate"));
+  $("txDateBtn").addEventListener("click", () => openJalaliPicker("txDate"));
+  $("jpPrevMonth").addEventListener("click", () => jpShiftMonth(-1));
+  $("jpNextMonth").addEventListener("click", () => jpShiftMonth(1));
+  $("jpPrevYear").addEventListener("click", () => jpShiftYear(-1));
+  $("jpNextYear").addEventListener("click", () => jpShiftYear(1));
+  $("jpTodayBtn").addEventListener("click", () => chooseJalaliDate(todayKey()));
+  $("jpClearBtn").addEventListener("click", () => chooseJalaliDate(""));
+  $("jpCloseBtn").addEventListener("click", () => closeJalaliPicker());
+  $("jpBackdrop").addEventListener("click", e => { if (e.target === $("jpBackdrop")) closeJalaliPicker(); });
+  $("jpGrid").addEventListener("click", e => {
+    const btn = e.target && e.target.closest ? e.target.closest(".jp-day") : null;
+    if (!btn) return;
+    chooseJalaliDate(btn.getAttribute("data-ymd"));
+  });
+  $("jpGrid").addEventListener("keydown", e => {
+    const btn = e.target && e.target.closest ? e.target.closest(".jp-day") : null;
+    if (!btn) return;
+    if (e.key === "PageUp") { e.preventDefault(); jpShiftMonth(-1); return; }
+    if (e.key === "PageDown") { e.preventDefault(); jpShiftMonth(1); return; }
+    let delta = 0;
+    if (e.key === "ArrowLeft") delta = 1;
+    else if (e.key === "ArrowRight") delta = -1;
+    else if (e.key === "ArrowUp") delta = -7;
+    else if (e.key === "ArrowDown") delta = 7;
+    else return;
+    e.preventDefault();
+    const ymd = btn.getAttribute("data-ymd");
+    const next = addDaysYmd(ymd, delta);
+    if (!isValidYmd(next)) return;
+    const j = ymdToJalali(next);
+    jpState.jy = j.jy; jpState.jm = j.jm; jpState.day = j.jd;
+    renderJalaliPicker();
+    const el = $("jpGrid").querySelector('.jp-day[data-ymd="' + next + '"]');
+    if (el) el.focus({ preventScroll: true });
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && $("jpBackdrop").classList.contains("open")) {
+      e.preventDefault();
+      closeJalaliPicker();
+    }
+  });
 
   // Long-press quick action menu
   document.querySelectorAll("#actionMenuList .action-item").forEach(btn => {
