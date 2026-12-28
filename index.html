@@ -4945,35 +4945,38 @@
 
     // ----- Full metrics -----
     const metric = (label, val, sub, cls) => `<div class="metric${cls ? " " + cls : ""}"><div class="metric-label">${label}</div><div class="metric-val">${val}</div>${sub ? `<div class="metric-sub">${sub}</div>` : ""}</div>`;
-    let metrics = "";
-    metrics += metric("ارزش فعلی", `<span class="num${mask}">${fmtIrtFull(valIrt)}</span> ت`, `<span class="num${mask}">${fmtUsd(valUsd)}</span>`);
-    metrics += metric("مقدار دارایی", `<span class="num">${fmtQty(a.remQty)}</span> ${unit}`, a.remQty > 0 ? "موجودی فعلی" : "به‌طور کامل فروخته شده");
-    metrics += metric("قیمت لحظه‌ای هر واحد", c.unitIrt > 0 ? `<span class="num${mask}">${fmtIrtFull(c.unitIrt)}</span> ت` : "—", (h.assetId !== "custom" && c.unitUsd > 0) ? `<span class="num${mask}">${fmtUsd(c.unitUsd)}</span>` : (h.assetId === "custom" ? "قیمت دستی" : ""));
+    const metricItems = [];
+    metricItems.push(metric("ارزش فعلی", `<span class="num${mask}">${fmtIrtFull(valIrt)}</span> ت`, `<span class="num${mask}">${fmtUsd(valUsd)}</span>`));
+    metricItems.push(metric("مقدار دارایی", `<span class="num">${fmtQty(a.remQty)}</span> ${unit}`, a.remQty > 0 ? "موجودی فعلی" : "به‌طور کامل فروخته شده"));
+    metricItems.push(metric("قیمت لحظه‌ای هر واحد", c.unitIrt > 0 ? `<span class="num${mask}">${fmtIrtFull(c.unitIrt)}</span> ت` : "—", (h.assetId !== "custom" && c.unitUsd > 0) ? `<span class="num${mask}">${fmtUsd(c.unitUsd)}</span>` : (h.assetId === "custom" ? "قیمت دستی" : "")));
     if (a.hasCost) {
-      metrics += metric("قیمت سربه‌سر", (a.remQty > 0 && a.breakEvenIrt > 0) ? `<span class="num${mask}">${fmtIrtFull(a.breakEvenIrt)}</span> ت` : "—", "قیمت لازم برای برگشت سرمایه");
-      metrics += metric("میانگین خرید", `<span class="num${mask}">${fmtIrtFull(a.avgBuyIrt)}</span> ت`, "وزنی بر پایه همه خریدها");
-      metrics += metric("بازدهی کل", signedPnl(a.totalReturnIrt, a.totalReturnPct), "شامل سود/زیان باز و محقق‌شده", "wide");
-      metrics += metric("سود / زیان باز", signedPnl(a.unrealizedPnlIrt, a.unrealizedPnlPct), "روی موجودی باقی‌مانده");
-      metrics += metric("سرمایه باقی‌مانده", `<span class="num${mask}">${fmtIrtFull(a.remCostIrt)}</span> ت`, "بهای تمام‌شده موجودی فعلی");
+      metricItems.push(metric("قیمت سربه‌سر", (a.remQty > 0 && a.breakEvenIrt > 0) ? `<span class="num${mask}">${fmtIrtFull(a.breakEvenIrt)}</span> ت` : "—", "قیمت لازم برای برگشت سرمایه"));
+      metricItems.push(metric("میانگین خرید", `<span class="num${mask}">${fmtIrtFull(a.avgBuyIrt)}</span> ت`, "وزنی بر پایه همه خریدها"));
+      metricItems.push(metric("بازدهی کل", signedPnl(a.totalReturnIrt, a.totalReturnPct), "شامل سود/زیان باز و محقق‌شده"));
+      metricItems.push(metric("سود / زیان باز", signedPnl(a.unrealizedPnlIrt, a.unrealizedPnlPct), "روی موجودی باقی‌مانده"));
+      metricItems.push(metric("سرمایه باقی‌مانده", `<span class="num${mask}">${fmtIrtFull(a.remCostIrt)}</span> ت`, "بهای تمام‌شده موجودی فعلی"));
       if (a.totalSoldQty > 0) {
         const realizedPct = a.totalBoughtCostIrt > 0 ? (a.realizedPnlIrt / a.totalBoughtCostIrt) * 100 : null;
-        metrics += metric("سود / زیان محقق‌شده", signedPnl(a.realizedPnlIrt, realizedPct), "از فروش‌های ثبت‌شده");
+        metricItems.push(metric("سود / زیان محقق‌شده", signedPnl(a.realizedPnlIrt, realizedPct), "از فروش‌های ثبت‌شده"));
       }
-      metrics += metric("کل خرید", `<span class="num${mask}">${fmtIrtFull(a.totalBoughtCostIrt)}</span> ت`, `<span class="num">${fmtQty(a.totalBoughtQty)}</span> ${unit} · با کارمزد`);
+      metricItems.push(metric("کل خرید", `<span class="num${mask}">${fmtIrtFull(a.totalBoughtCostIrt)}</span> ت`, `<span class="num">${fmtQty(a.totalBoughtQty)}</span> ${unit} · با کارمزد`));
       if (a.totalSoldQty > 0) {
-        metrics += metric("کل فروش", `<span class="num${mask}">${fmtIrtFull(a.totalSoldProceedsIrt)}</span> ت`, `<span class="num">${fmtQty(a.totalSoldQty)}</span> ${unit}`);
+        metricItems.push(metric("کل فروش", `<span class="num${mask}">${fmtIrtFull(a.totalSoldProceedsIrt)}</span> ت`, `<span class="num">${fmtQty(a.totalSoldQty)}</span> ${unit}`));
       }
     }
     if (a.earliestBuyDate) {
-      metrics += metric("اولین خرید", `<span class="num">${fmtShamsiDate(a.earliestBuyDate)}</span>`, a.daysHeld !== null ? `مدت نگهداری: <span class="num">${faNum(a.daysHeld, 0)}</span> روز` : "");
+      metricItems.push(metric("اولین خرید", `<span class="num">${fmtShamsiDate(a.earliestBuyDate)}</span>`, a.daysHeld !== null ? `مدت نگهداری: <span class="num">${faNum(a.daysHeld, 0)}</span> روز` : ""));
     } else {
-      metrics += metric("اولین خرید", "—", "تاریخ خرید ثبت نشده");
+      metricItems.push(metric("اولین خرید", "—", "تاریخ خرید ثبت نشده"));
     }
     if (a.totalFeesIrt > 0) {
-      metrics += metric("مجموع کارمزد", `<span class="num${mask}">${fmtIrtFull(a.totalFeesIrt)}</span> ت`, "");
+      metricItems.push(metric("مجموع کارمزد", `<span class="num${mask}">${fmtIrtFull(a.totalFeesIrt)}</span> ت`, ""));
     }
     const shareClamped = Math.max(0, Math.min(100, share));
-    metrics += `<div class="metric wide"><div class="metric-label">سهم از پورتفوی</div><div class="metric-val"><span class="num">${faFixed(share, 1)}٪</span></div><div class="ap-share-bar" aria-hidden="true"><span style="width:${shareClamped.toFixed(1)}%"></span></div></div>`;
+    // The share tile is last: if the grid would leave it alone on a row, let it span both columns
+    const shareWide = metricItems.length % 2 === 0;
+    metricItems.push(`<div class="metric${shareWide ? " wide" : ""}"><div class="metric-label">سهم از پورتفوی</div><div class="metric-val"><span class="num">${faFixed(share, 1)}٪</span></div><div class="ap-share-bar" aria-hidden="true"><span style="width:${shareClamped.toFixed(1)}%"></span></div></div>`);
+    const metrics = metricItems.join("");
     const metricsCard = `<section class="card ap-card">
       <div class="card-head">
         <h2 class="card-title">جزئیات کامل</h2>
