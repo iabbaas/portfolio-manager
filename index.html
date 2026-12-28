@@ -1085,6 +1085,309 @@
   .text-down { color: var(--red); }
   .text-quiet { color: var(--quiet); }
 
+  /* ---------- Detail, analytics & transactions ---------- */
+  .detail-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .detail-head .asset-ico { width: 42px; height: 42px; }
+  .detail-head .asset-ico .ico-txt { font-size: 15px; }
+  .detail-head-main { flex: 1; min-width: 0; }
+  .detail-head .sheet-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .detail-sub {
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--quiet);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
+  .detail-sub .chg { font-size: 10.5px; padding: 1px 7px; }
+  .detail-hero {
+    background: var(--fill);
+    border-radius: var(--r-inner);
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .detail-hero-label { font-size: 12px; color: var(--quiet); }
+  .detail-hero-val {
+    margin-top: 4px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .detail-hero-unit { font-size: 13px; font-weight: 500; color: var(--quiet); }
+  .detail-hero-sub { margin-top: 4px; font-size: 12px; color: var(--quiet); }
+
+  .be-box {
+    background: var(--fill);
+    border-radius: var(--r-inner);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .be-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .be-title { font-size: 12px; color: var(--quiet); }
+  .be-track {
+    position: relative;
+    height: 8px;
+    border-radius: var(--r-pill);
+    background: var(--card);
+    overflow: visible;
+  }
+  .be-mid {
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    width: 2px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--faint);
+    transform: translateX(-50%);
+  }
+  .be-fill {
+    position: absolute;
+    top: 0;
+    height: 8px;
+    border-radius: var(--r-pill);
+  }
+  .be-fill.up { background: var(--green); opacity: .35; }
+  .be-fill.down { background: var(--red); opacity: .35; }
+  .be-dot {
+    position: absolute;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--card);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  }
+  .be-dot.up { background: var(--green); }
+  .be-dot.down { background: var(--red); }
+  .be-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: var(--quiet);
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .metric {
+    background: var(--fill);
+    border-radius: var(--r-inner);
+    padding: 10px 12px;
+    min-width: 0;
+  }
+  .metric.wide { grid-column: 1 / -1; }
+  .metric-label { font-size: 11.5px; color: var(--quiet); }
+  .metric-val {
+    margin-top: 3px;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .metric-sub { margin-top: 2px; font-size: 11px; color: var(--quiet); }
+
+  .callout {
+    background: var(--accent-soft);
+    border-radius: var(--r-inner);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .callout p { margin: 0 0 10px; font-size: 12.5px; color: var(--text); line-height: 1.7; }
+  .callout .btn { min-height: 44px; font-size: 13px; }
+  .callout-compact p { margin-bottom: 8px; color: var(--quiet); }
+
+  .tx-section { margin-top: 4px; }
+  .tx-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .tx-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tx-title .glyph { width: 16px; height: 16px; color: var(--quiet); }
+  .tx-list { display: flex; flex-direction: column; }
+  .tx-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: calc(100% + 16px);
+    margin-inline: -8px;
+    padding: 10px 8px;
+    border-radius: 12px;
+    text-align: right;
+    transition: transform 130ms cubic-bezier(.22, 1, .36, 1), background-color 160ms ease-out;
+  }
+  .tx-row:active { background: var(--fill); }
+  .tx-badge {
+    flex: none;
+    min-width: 44px;
+    text-align: center;
+    padding: 3px 8px;
+    border-radius: var(--r-pill);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .tx-badge.buy { background: var(--green-bg); color: var(--green); }
+  .tx-badge.sell { background: var(--red-bg); color: var(--red); }
+  .tx-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .tx-line {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tx-sub {
+    font-size: 11.5px;
+    color: var(--quiet);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tx-edit { width: 16px; height: 16px; color: var(--faint); flex: none; }
+  .tx-empty {
+    margin: 0;
+    padding: 10px 0 4px;
+    font-size: 12.5px;
+    color: var(--quiet);
+    line-height: 1.7;
+  }
+
+  .holdings-hint {
+    margin: -4px 0 8px;
+    font-size: 11px;
+    color: var(--faint);
+  }
+
+  .row.pressing {
+    transform: scale(.982);
+    background: var(--fill);
+  }
+  .row { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+  .date-hint {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--quiet);
+  }
+  .date-hint .glyph { width: 14px; height: 14px; }
+  input[type="date"].input {
+    display: block;
+    direction: ltr;
+    text-align: left;
+    font-size: 16px;
+    line-height: 46px;
+    min-height: 48px;
+    height: 48px;
+    padding: 0 14px;
+  }
+  input[type="date"].input::-webkit-date-and-time-value { text-align: left; }
+  .input[readonly] { opacity: .62; }
+
+  #txTypeSeg {
+    display: grid;
+    width: 100%;
+    margin-bottom: 14px;
+    background: var(--fill);
+  }
+  #txTypeSeg button { width: auto; flex: 1; }
+  #txTypeSeg .seg-thumb { background: var(--key); }
+  #txTypeSeg[data-type="sell"] .seg-thumb { transform: translateX(-100%); }
+  .tx-asset-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .tx-asset-line .asset-ico { width: 28px; height: 28px; }
+  .tx-asset-line .asset-ico .ico-txt { font-size: 11px; }
+  .tx-asset-line .text-quiet { font-weight: 400; font-size: 11.5px; }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: -4px 0 12px;
+  }
+  .chip.chip-sm {
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 12px;
+    box-shadow: none;
+    background: var(--fill);
+  }
+  .chip.chip-sm .glyph { width: 14px; height: 14px; }
+
+  .action-list { display: flex; flex-direction: column; gap: 6px; }
+  .action-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 14px;
+    border-radius: 14px;
+    background: var(--fill);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: right;
+  }
+  .action-item .glyph { width: 18px; height: 18px; color: var(--quiet); }
+  .action-item:active { opacity: .72; }
+  .action-item.danger { background: var(--red-bg); color: var(--red); }
+  .action-item.danger .glyph { color: var(--red); }
+  .confirm-inline {
+    background: var(--red-bg);
+    border-radius: var(--r-inner);
+    padding: 14px;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+  .confirm-inline p { margin: 0 0 12px; }
+
   /* ---------- Wide layout ---------- */
   @media (min-width: 900px) {
     .app { padding: 28px 28px calc(var(--nav-h) + env(safe-area-inset-bottom) + 48px); }
@@ -1131,6 +1434,10 @@
   <symbol id="glyph-trending-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></symbol>
   <symbol id="glyph-trending-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17 13.5 8.5 8.5 13.5 2 7"/><path d="M16 17h6v-6"/></symbol>
   <symbol id="glyph-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol>
+  <symbol id="glyph-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="glyph-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></symbol>
+  <symbol id="glyph-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+  <symbol id="glyph-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
 </svg>
 
 <div class="app">
@@ -1205,6 +1512,7 @@
             <h2 class="card-title">دارایی‌های من</h2>
             <span class="card-meta" id="holdingsCount">۰ مورد</span>
           </div>
+          <div class="holdings-hint hidden" id="holdingsHint">لمس: تحلیل · نگه داشتن: منو</div>
           <div id="holdingsList"></div>
         </section>
       </div>
@@ -1375,6 +1683,23 @@
       </div>
     </div>
 
+    <div class="field" id="buyDateField">
+      <label for="fBuyDate">تاریخ خرید (اختیاری)</label>
+      <input type="date" class="input ltr" id="fBuyDate">
+      <div class="date-hint" id="fBuyDatePreview">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
+        <span>—</span>
+      </div>
+    </div>
+
+    <div class="callout callout-compact hidden" id="assetTxNote">
+      <p>این دارایی <strong id="assetTxCount">۰</strong> معامله ثبت‌شده دارد و مقدار و میانگین خرید از تاریخچه محاسبه می‌شود. برای ویرایش معاملات، تاریخچه کامل را باز کنید.</p>
+      <button type="button" class="btn btn-fill btn-block" id="btnOpenHistoryFromAsset">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-clock"></use></svg>
+        <span>مشاهده و ویرایش تاریخچه</span>
+      </button>
+    </div>
+
     <div class="field">
       <label for="fNote">یادداشت (اختیاری)</label>
       <input type="text" class="input" id="fNote" placeholder="مثلاً کیف پول لجر یا بانک ملی">
@@ -1409,6 +1734,151 @@
     <div class="sheet-actions">
       <button type="button" class="btn btn-fill" style="flex:1" id="confirmCancel">انصراف</button>
       <button type="button" class="btn btn-danger" style="flex:1" id="confirmYes">بله، پاک شود</button>
+    </div>
+  </div>
+</div>
+
+<!-- ASSET DETAIL & ANALYTICS SHEET -->
+<div class="backdrop" id="detailBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="detail-head">
+      <span id="detailIcon"></span>
+      <div class="detail-head-main">
+        <h3 class="sheet-title" id="detailTitle">—</h3>
+        <div class="detail-sub" id="detailPriceLine"></div>
+      </div>
+      <button type="button" class="sheet-close" id="detailClose" aria-label="بستن">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div id="detailBody"></div>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-primary" id="btnDetailAddTx">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+        <span>ثبت معامله</span>
+      </button>
+      <button type="button" class="btn btn-fill" id="btnDetailEditAsset">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-edit"></use></svg>
+        <span>ویرایش دارایی</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TRANSACTION ADD / EDIT SHEET -->
+<div class="backdrop" id="txBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="txTitle">
+    <div class="sheet-head">
+      <h3 class="sheet-title" id="txTitle">ثبت معامله</h3>
+      <button type="button" class="sheet-close" id="txClose" aria-label="بستن">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+
+    <div class="tx-asset-line" id="txAssetLine"></div>
+
+    <div class="seg" id="txTypeSeg" data-type="buy" role="group" aria-label="نوع معامله">
+      <span class="seg-thumb" aria-hidden="true"></span>
+      <button type="button" data-type="buy" class="active" aria-pressed="true">خرید</button>
+      <button type="button" data-type="sell" aria-pressed="false">فروش</button>
+    </div>
+
+    <div class="field">
+      <label for="txDate">تاریخ معامله</label>
+      <input type="date" class="input ltr" id="txDate">
+      <div class="date-hint" id="txDatePreview">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
+        <span>—</span>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="txQty" id="txQtyLabel">مقدار</label>
+        <input type="text" inputmode="decimal" class="input ltr" id="txQty" placeholder="۰">
+      </div>
+      <div class="field">
+        <label for="txPrice">قیمت هر واحد (تومان)</label>
+        <input type="text" inputmode="decimal" class="input ltr" id="txPrice" placeholder="۰">
+      </div>
+    </div>
+
+    <div class="chip-row">
+      <button type="button" class="chip chip-sm" id="btnTxLivePrice">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-up-right"></use></svg>
+        <span>قیمت لحظه‌ای</span>
+      </button>
+    </div>
+
+    <div class="field">
+      <label for="txFee">کارمزد (اختیاری - تومان)</label>
+      <input type="text" inputmode="decimal" class="input ltr" id="txFee" placeholder="۰">
+    </div>
+
+    <div class="field">
+      <label for="txNote">یادداشت (اختیاری)</label>
+      <input type="text" class="input" id="txNote" placeholder="مثلاً خرید از صرافی یا کیف پول">
+    </div>
+
+    <div class="sheet-preview" id="txTotalPreview">
+      <span class="text-quiet" id="txTotalLabel">مبلغ کل</span>
+      <strong id="txTotalVal">—</strong>
+    </div>
+
+    <div class="sheet-actions" id="txActionsNormal">
+      <button type="button" class="btn btn-danger btn-icon hidden" id="btnDeleteTx" aria-label="حذف معامله">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>
+      </button>
+      <button type="button" class="btn btn-primary" id="btnSaveTx">ذخیره</button>
+    </div>
+    <div class="sheet-actions hidden" id="txActionsConfirm">
+      <button type="button" class="btn btn-fill" style="flex:1" id="txDeleteCancel">انصراف</button>
+      <button type="button" class="btn btn-danger" style="flex:1" id="txDeleteYes">بله، حذف شود</button>
+    </div>
+  </div>
+</div>
+
+<!-- LONG-PRESS QUICK ACTION MENU -->
+<div class="backdrop" id="actionMenuBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="actionMenuTitle">
+    <div class="detail-head">
+      <span id="actionIcon"></span>
+      <div class="detail-head-main">
+        <h3 class="sheet-title" id="actionMenuTitle">—</h3>
+        <div class="detail-sub" id="actionMenuVal"></div>
+      </div>
+      <button type="button" class="sheet-close" id="actionMenuClose" aria-label="بستن">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="action-list" id="actionMenuList">
+      <button type="button" class="action-item" data-action="detail">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
+        <span>تحلیل و تاریخچه کامل</span>
+      </button>
+      <button type="button" class="action-item" data-action="buy">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+        <span>ثبت خرید جدید</span>
+      </button>
+      <button type="button" class="action-item" data-action="sell">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-minus"></use></svg>
+        <span>ثبت فروش</span>
+      </button>
+      <button type="button" class="action-item" data-action="edit">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-edit"></use></svg>
+        <span>ویرایش اطلاعات دارایی</span>
+      </button>
+      <button type="button" class="action-item danger" data-action="delete">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>
+        <span>حذف دارایی</span>
+      </button>
+    </div>
+    <div class="confirm-inline hidden" id="actionMenuConfirm">
+      <p>دارایی «<strong id="actionMenuConfirmName"></strong>» و تاریخچه‌اش حذف شود؟</p>
+      <div class="sheet-actions" style="margin-top:0">
+        <button type="button" class="btn btn-fill" style="flex:1" id="actionDeleteCancel">انصراف</button>
+        <button type="button" class="btn btn-danger" style="flex:1" id="actionDeleteYes">بله، حذف شود</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1938,6 +2408,185 @@
     return toFa(String(v)).replace(".", "٫");
   }
 
+  // ---------- Jalali (Shamsi) date helpers ----------
+  function jDiv(a, b) { return Math.trunc(a / b); }
+  function jMod(a, b) { return a - Math.trunc(a / b) * b; }
+  function gregorianToJalali(gy, gm, gd) {
+    const gDaysInMonth = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+    let jy = gy <= 1600 ? 0 : 979;
+    gy -= gy <= 1600 ? 621 : 1600;
+    const gy2 = gm > 2 ? gy + 1 : gy;
+    let days = 365 * gy + jDiv(gy2 + 3, 4) - jDiv(gy2 + 99, 100) + jDiv(gy2 + 399, 400) - 80 + gd + gDaysInMonth[gm - 1];
+    jy += 33 * jDiv(days, 12053);
+    days = jMod(days, 12053);
+    jy += 4 * jDiv(days, 1461);
+    days = jMod(days, 1461);
+    if (days > 365) {
+      jy += jDiv(days - 1, 365);
+      days = jMod(days - 1, 365);
+    }
+    const jm = days < 186 ? 1 + jDiv(days, 31) : 7 + jDiv(days - 186, 30);
+    const jd = 1 + (days < 186 ? jMod(days, 31) : jMod(days - 186, 30));
+    return { jy, jm, jd };
+  }
+  function isValidYmd(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "").trim());
+    if (!m) return false;
+    const y = +m[1], mo = +m[2], d = +m[3];
+    if (y < 1900 || y > 2200 || mo < 1 || mo > 12 || d < 1 || d > 31) return false;
+    const dt = new Date(Date.UTC(y, mo - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d;
+  }
+  function parseYmd(s) {
+    if (!isValidYmd(s)) return null;
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s).trim());
+    return Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  }
+  function dateDiffDays(fromStr, toStr) {
+    const a = parseYmd(fromStr);
+    const b = parseYmd(toStr);
+    if (a === null || b === null) return null;
+    return Math.round((b - a) / 86400000);
+  }
+  function fmtShamsiDate(dateStr) {
+    if (!isValidYmd(dateStr)) return "";
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr).trim());
+    const j = gregorianToJalali(+m[1], +m[2], +m[3]);
+    return toFa(String(j.jy).padStart(4, "0")) + "/" + toFa(String(j.jm).padStart(2, "0")) + "/" + toFa(String(j.jd).padStart(2, "0"));
+  }
+
+  // ---------- Asset analytics (weighted-average cost basis) ----------
+  function calcAssetAnalytics(h, currentUnitIrt, usdIrt) {
+    const unitNow = Number.isFinite(Number(currentUnitIrt)) ? Number(currentUnitIrt) : 0;
+    const fx = Number.isFinite(Number(usdIrt)) ? Number(usdIrt) : 0;
+    const src = h && typeof h === "object" ? h : {};
+    const rawTxs = Array.isArray(src.txs) ? src.txs : [];
+    const actualCount = rawTxs.length;
+    const work = [];
+    for (let i = 0; i < rawTxs.length; i++) {
+      const t = rawTxs[i];
+      if (!t || typeof t !== "object") continue;
+      const qty = Math.abs(Number(t.qty)) || 0;
+      if (qty <= 0) continue;
+      work.push({
+        id: t.id ? String(t.id) : "__tx_" + i,
+        type: t.type === "sell" ? "sell" : "buy",
+        date: isValidYmd(t.date) ? String(t.date).trim() : "",
+        qty: qty,
+        priceIrt: Math.max(0, Number(t.priceIrt) || 0),
+        feeIrt: Math.max(0, Number(t.feeIrt) || 0),
+        note: typeof t.note === "string" ? t.note : "",
+        _i: i
+      });
+    }
+    const isLegacy = actualCount === 0;
+    if (isLegacy) {
+      const lq = Math.max(0, Number(src.qty) || 0);
+      const lp = Math.max(0, Number(src.avgBuyIrt) || 0);
+      if (lq > 0 && lp > 0) {
+        work.push({
+          id: "__legacy__",
+          type: "buy",
+          date: isValidYmd(src.buyDate) ? String(src.buyDate).trim() : "",
+          qty: lq,
+          priceIrt: lp,
+          feeIrt: 0,
+          note: "",
+          _i: 0
+        });
+      }
+    }
+    work.sort((a, b) => {
+      if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+      if (a.type !== b.type) return a.type === "buy" ? -1 : 1;
+      return a._i - b._i;
+    });
+
+    let remQty = 0, remCost = 0;
+    let totalBoughtQty = 0, totalBoughtCost = 0, boughtGross = 0;
+    let totalSoldQty = 0, totalSoldProceeds = 0;
+    let realizedPnl = 0, totalFees = 0;
+    let earliestBuyDate = null;
+
+    for (const t of work) {
+      totalFees += t.feeIrt;
+      if (t.type === "buy") {
+        const cost = t.qty * t.priceIrt + t.feeIrt;
+        remQty += t.qty;
+        remCost += cost;
+        totalBoughtQty += t.qty;
+        totalBoughtCost += cost;
+        boughtGross += t.qty * t.priceIrt;
+        if (t.date && (!earliestBuyDate || t.date < earliestBuyDate)) earliestBuyDate = t.date;
+      } else {
+        const sellQty = Math.min(t.qty, remQty);
+        const avgCost = remQty > 0 ? remCost / remQty : 0;
+        const costOut = avgCost * sellQty;
+        const netProceeds = t.qty * t.priceIrt - t.feeIrt;
+        realizedPnl += netProceeds - costOut;
+        remQty -= sellQty;
+        remCost -= costOut;
+        if (remQty <= 1e-9) { remQty = 0; remCost = 0; }
+        totalSoldQty += t.qty;
+        totalSoldProceeds += t.qty * t.priceIrt;
+      }
+    }
+
+    const hasCost = totalBoughtQty > 0 && totalBoughtCost > 0;
+    const avgBuyIrt = totalBoughtQty > 0 ? boughtGross / totalBoughtQty : 0;
+    const breakEvenIrt = (remQty > 0 && remCost > 0) ? remCost / remQty : 0;
+    const currentValIrt = remQty * unitNow;
+    const currentValUsd = fx > 0 ? currentValIrt / fx : 0;
+    let unrealizedPnlIrt = null;
+    let unrealizedPnlPct = null;
+    if (hasCost) {
+      if (remQty > 0) {
+        unrealizedPnlIrt = currentValIrt - remCost;
+        unrealizedPnlPct = remCost > 0 ? (unrealizedPnlIrt / remCost) * 100 : 0;
+      } else {
+        unrealizedPnlIrt = 0;
+        unrealizedPnlPct = 0;
+      }
+    }
+    const totalReturnIrt = hasCost ? (unrealizedPnlIrt || 0) + realizedPnl : null;
+    const totalReturnPct = (hasCost && totalBoughtCost > 0) ? (totalReturnIrt / totalBoughtCost) * 100 : null;
+    let daysHeld = null;
+    if (earliestBuyDate) {
+      const d = dateDiffDays(earliestBuyDate, todayKey());
+      if (d !== null) daysHeld = Math.max(0, d);
+    }
+    let sellCount = 0;
+    for (const t of work) if (t.type === "sell") sellCount++;
+
+    return {
+      remQty: remQty,
+      remCostIrt: remCost,
+      totalBoughtQty: totalBoughtQty,
+      totalBoughtCostIrt: totalBoughtCost,
+      totalSoldQty: totalSoldQty,
+      totalSoldProceedsIrt: totalSoldProceeds,
+      totalFeesIrt: totalFees,
+      avgBuyIrt: avgBuyIrt,
+      breakEvenIrt: breakEvenIrt,
+      currentUnitIrt: unitNow,
+      currentValIrt: currentValIrt,
+      currentValUsd: currentValUsd,
+      unrealizedPnlIrt: unrealizedPnlIrt,
+      unrealizedPnlPct: unrealizedPnlPct,
+      realizedPnlIrt: realizedPnl,
+      totalReturnIrt: totalReturnIrt,
+      totalReturnPct: totalReturnPct,
+      earliestBuyDate: earliestBuyDate,
+      daysHeld: daysHeld,
+      hasCost: hasCost,
+      txCount: actualCount,
+      isLegacy: isLegacy,
+      hasSells: sellCount > 0,
+      sellCount: sellCount,
+      txList: work
+    };
+  }
+
   let state = {
     ratesData: null,
     ratesFetchedAt: 0,
@@ -1951,6 +2600,12 @@
     marketCat: "all",
     marketQuery: "",
     editingId: null,
+    detailId: null,
+    actionMenuId: null,
+    actionMenuOpenedAt: 0,
+    txHoldingId: null,
+    txEditId: null,
+    txType: "buy",
     refreshing: false,
     shown: { cur: null, main: 0, alt: 0 },
     enterTimer: null
@@ -1986,6 +2641,74 @@
     return `${y}-${m}-${day}`;
   }
 
+  function genId(prefix) {
+    return (prefix || "id") + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  function syncHoldingFromTxs(h) {
+    if (!Array.isArray(h.txs)) h.txs = [];
+    const a = calcAssetAnalytics(h, 0, 0);
+    h.qty = Math.round(a.remQty * 1e8) / 1e8;
+    h.avgBuyIrt = (a.remQty > 0 && a.remCostIrt > 0) ? Math.round(a.remCostIrt / a.remQty) : null;
+    if (a.earliestBuyDate) h.buyDate = a.earliestBuyDate; else delete h.buyDate;
+    h.updatedAt = new Date().toISOString();
+    return h;
+  }
+
+  function normalizeHolding(h) {
+    if (!h || typeof h !== "object") return h;
+    if (Array.isArray(h.txs)) {
+      const clean = [];
+      for (const t of h.txs) {
+        if (!t || typeof t !== "object") continue;
+        const q = Math.abs(Number(t.qty)) || 0;
+        if (q <= 0) continue;
+        clean.push({
+          id: t.id ? String(t.id) : genId("tx"),
+          type: t.type === "sell" ? "sell" : "buy",
+          date: isValidYmd(t.date) ? String(t.date).trim() : "",
+          qty: q,
+          priceIrt: Math.max(0, Number(t.priceIrt) || 0),
+          feeIrt: Math.max(0, Number(t.feeIrt) || 0),
+          note: typeof t.note === "string" ? t.note : ""
+        });
+      }
+      h.txs = clean;
+      if (clean.length > 0) {
+        const a = calcAssetAnalytics(h, 0, 0);
+        h.qty = Math.round(a.remQty * 1e8) / 1e8;
+        h.avgBuyIrt = (a.remQty > 0 && a.remCostIrt > 0) ? Math.round(a.remCostIrt / a.remQty) : null;
+        if (a.earliestBuyDate) h.buyDate = a.earliestBuyDate; else delete h.buyDate;
+      } else {
+        delete h.txs;
+      }
+    }
+    return h;
+  }
+
+  function ensureLegacyTx(h) {
+    if (!Array.isArray(h.txs)) h.txs = [];
+    if (h.txs.length === 0) {
+      const qty = Number(h.qty) || 0;
+      const price = Math.max(0, Number(h.avgBuyIrt) || 0);
+      if (qty > 0) {
+        h.txs.push({
+          id: genId("tx"),
+          type: "buy",
+          date: (typeof h.buyDate === "string" && isValidYmd(h.buyDate)) ? h.buyDate : "",
+          qty: qty,
+          priceIrt: price,
+          feeIrt: 0,
+          note: ""
+        });
+        syncHoldingFromTxs(h);
+        localStorage.setItem("asset:" + h.id, JSON.stringify(h));
+        return true;
+      }
+    }
+    return false;
+  }
+
   function loadLocalData() {
     const holdings = [];
     const snapshots = [];
@@ -1995,7 +2718,7 @@
       if (k.startsWith("asset:")) {
         try {
           const obj = JSON.parse(localStorage.getItem(k));
-          if (obj && obj.id) holdings.push(obj);
+          if (obj && obj.id) holdings.push(normalizeHolding(obj));
         } catch (e) {}
       } else if (k.startsWith("snap:")) {
         try {
@@ -2065,9 +2788,11 @@
     let totalUsd = 0;
     let prevTotalIrt = 0;
     let costBasisIrt = 0;
-    let costValueIrt = 0;
+    let totalReturnIrt = 0;
+    let hasAnyCost = false;
     const catTotals = {};
     const enriched = [];
+    const usdIrt = (state.ratesData && state.ratesData.usd_irt) || 0;
 
     for (const h of state.holdings) {
       const c = computeHoldingValue(h);
@@ -2078,25 +2803,25 @@
       prevTotalIrt += Number.isFinite(prev) ? prev : c.valIrt;
       catTotals[c.category] = (catTotals[c.category] || 0) + c.valIrt;
 
+      const a = calcAssetAnalytics(h, c.unitIrt, usdIrt);
       let pnlIrt = null;
       let pnlPct = null;
-      const avgBuy = Number(h.avgBuyIrt);
-      if (Number.isFinite(avgBuy) && avgBuy > 0 && h.qty > 0) {
-        const basis = avgBuy * h.qty;
-        pnlIrt = c.valIrt - basis;
-        pnlPct = (pnlIrt / basis) * 100;
-        costBasisIrt += basis;
-        costValueIrt += c.valIrt;
+      if (a.hasCost && a.totalReturnIrt !== null) {
+        pnlIrt = a.totalReturnIrt;
+        pnlPct = a.totalReturnPct;
+        costBasisIrt += a.totalBoughtCostIrt;
+        totalReturnIrt += a.totalReturnIrt;
+        hasAnyCost = true;
       }
 
-      enriched.push({ h, ...c, pnlIrt, pnlPct });
+      enriched.push({ h, ...c, analytics: a, pnlIrt, pnlPct });
     }
 
     enriched.sort((a, b) => b.valIrt - a.valIrt);
     const chgPct24h = prevTotalIrt > 0 ? ((totalIrt - prevTotalIrt) / prevTotalIrt) * 100 : 0;
     const chgAbsIrt = totalIrt - prevTotalIrt;
-    const totalPnlIrt = costBasisIrt > 0 ? costValueIrt - costBasisIrt : null;
-    const totalPnlPct = costBasisIrt > 0 ? (totalPnlIrt / costBasisIrt) * 100 : null;
+    const totalPnlIrt = hasAnyCost ? totalReturnIrt : null;
+    const totalPnlPct = (hasAnyCost && costBasisIrt > 0) ? (totalReturnIrt / costBasisIrt) * 100 : null;
 
     return { totalIrt, totalUsd, chgPct24h, chgAbsIrt, catTotals, enriched, totalPnlIrt, totalPnlPct };
   }
@@ -2294,8 +3019,11 @@
       listEl.querySelectorAll("[data-quick-add]").forEach(btn => {
         btn.addEventListener("click", () => openAssetSheet(null, btn.dataset.quickAdd));
       });
+      $("holdingsHint").classList.add("hidden");
     } else {
+      $("holdingsHint").classList.remove("hidden");
       listEl.innerHTML = `<div class="list">` + totals.enriched.map((item, idx) => {
+        const a = item.analytics;
         const share = totals.totalIrt > 0 ? (item.valIrt / totals.totalIrt) * 100 : 0;
         const primaryHtml = isIrt
           ? `<span class="num">${fmtIrtFull(item.valIrt)}</span> ت`
@@ -2304,23 +3032,26 @@
           ? `<span class="num">${fmtUsd(item.valUsd)}</span>`
           : `${irtCompactHtml(item.valIrt)} ت`;
         let pnlHtml;
-        if (item.pnlPct !== null) {
+        if (item.pnlPct !== null && Number.isFinite(item.pnlPct)) {
           const up = item.pnlPct >= 0;
           const word = up ? "سود" : "زیان";
-          const pctTxt = up ? `+${faFixed(item.pnlPct, 1)}٪` : `${faFixed(Math.abs(item.pnlPct), 1)}٪`;
+          const pctTxt = (up ? "+" : "") + faFixed(up ? item.pnlPct : Math.abs(item.pnlPct), 1) + "٪";
           pnlHtml = `<span class="chg wordy ${up ? "up" : "down"}"><span>${word}</span><span class="num">${pctTxt}</span></span>`;
         } else {
           const c = fmtChg(item.chg);
           pnlHtml = `<span class="chg ${c.cls}">${c.text}</span>`;
         }
         const mask = state.privacy ? " privacy-mask" : "";
+        const qtyTxt = a.remQty > 0
+          ? `<span class="num">${fmtQty(a.remQty)}</span> ${escapeHtml(item.unitLabel)} · سهم <span class="num">${faFixed(share, 1)}٪</span>`
+          : `فروش کامل · سهم <span class="num">${faFixed(share, 1)}٪</span>`;
 
         return `
-          <button type="button" class="row" data-edit-id="${item.h.id}" data-asset="${escapeHtml(item.h.assetId || "")}" data-rise style="--i:${Math.min(idx, 10)}">
+          <button type="button" class="row" data-hold-id="${escapeHtml(item.h.id)}" data-asset="${escapeHtml(item.h.assetId || "")}" data-rise style="--i:${Math.min(idx, 10)}">
             ${assetIconHtml(item.h.assetId, item.category)}
             <span class="row-main">
               <span class="row-name">${escapeHtml(item.name)}</span>
-              <span class="row-sub"><span class="num">${fmtQty(item.h.qty)}</span> ${escapeHtml(item.unitLabel)} · سهم <span class="num">${faFixed(share, 1)}٪</span></span>
+              <span class="row-sub">${qtyTxt}</span>
             </span>
             <span class="row-end">
               <span class="row-val${mask}">${primaryHtml}</span>
@@ -2328,9 +3059,7 @@
             </span>
           </button>`;
       }).join("") + `</div>`;
-      listEl.querySelectorAll("[data-edit-id]").forEach(btn => {
-        btn.addEventListener("click", () => openAssetSheet(btn.dataset.editId));
-      });
+      listEl.querySelectorAll("[data-hold-id]").forEach(btn => wireHoldingRow(btn, btn.dataset.holdId));
     }
 
     renderAllocation(totals);
@@ -2584,7 +3313,7 @@
 
   function renderExportLink() {
     const payload = {
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       holdings: state.holdings,
       snapshots: state.snapshots
@@ -2603,6 +3332,7 @@
     renderBubbleCalc();
     renderSnapshots();
     renderExportLink();
+    if (state.detailId && $("detailBackdrop").classList.contains("open")) renderDetailSheet();
   }
 
   // ---------- Sheet handlers ----------
@@ -2636,11 +3366,17 @@
     $("totalPreviewVal").innerHTML = `<span class="num">${fmtIrtFull(qty * unitIrt)}</span> تومان <span class="num">(${fmtUsd(qty * unitUsd)})</span>`;
   }
 
+  function updateBuyDatePreview() {
+    updateTxDatePreview("fBuyDatePreview", "fBuyDate");
+  }
+
   function openAssetSheet(editId = null, presetAssetId = null) {
     state.editingId = editId;
     if (editId) {
       const h = state.holdings.find(x => x.id === editId);
       if (!h) return;
+      const txList = Array.isArray(h.txs) ? h.txs : [];
+      const locked = txList.length > 1 || txList.some(t => t.type === "sell");
       $("sheetTitle").textContent = "ویرایش دارایی";
       $("fAsset").value = h.assetId || "gold-18k";
       $("fQty").value = toFaStr(h.qty !== null && h.qty !== undefined ? h.qty : "");
@@ -2650,6 +3386,18 @@
       $("fCustomPrice").value = h.customPrice ? toFaStr(h.customPrice) : "";
       $("fCustomCur").value = h.customCurrency || "IRT";
       $("btnDeleteAsset").classList.remove("hidden");
+      $("assetTxNote").classList.toggle("hidden", !locked);
+      $("buyDateField").classList.toggle("hidden", locked);
+      $("fQty").readOnly = locked;
+      $("fBuyPrice").readOnly = locked;
+      if (locked) {
+        $("assetTxCount").textContent = toFa(txList.length);
+        $("fBuyDate").value = "";
+      } else if (txList.length === 1 && txList[0].type === "buy") {
+        $("fBuyDate").value = txList[0].date || "";
+      } else {
+        $("fBuyDate").value = h.buyDate || "";
+      }
     } else {
       $("sheetTitle").textContent = "افزودن دارایی";
       $("fAsset").value = (presetAssetId && (presetAssetId === "custom" || state.ratesMap[presetAssetId])) ? presetAssetId : "gold-18k";
@@ -2660,10 +3408,16 @@
       $("fCustomPrice").value = "";
       $("fCustomCur").value = "IRT";
       $("btnDeleteAsset").classList.add("hidden");
+      $("assetTxNote").classList.add("hidden");
+      $("buyDateField").classList.remove("hidden");
+      $("fQty").readOnly = false;
+      $("fBuyPrice").readOnly = false;
+      $("fBuyDate").value = todayKey();
     }
+    updateBuyDatePreview();
     updateSheetPreview();
     $("assetBackdrop").classList.add("open");
-    setTimeout(() => $("fQty").focus(), 120);
+    setTimeout(() => { if (!$("fQty").readOnly) $("fQty").focus(); }, 120);
   }
 
   function closeAssetSheet() {
@@ -2673,13 +3427,23 @@
 
   function saveAsset() {
     const assetId = $("fAsset").value;
-    const qty = parseNum($("fQty").value);
-    if (!Number.isFinite(qty) || qty <= 0) {
-      showToast("مقدار معتبر وارد کنید");
-      return;
+    const existing = state.editingId ? state.holdings.find(x => x.id === state.editingId) : null;
+    const existingTxs = existing && Array.isArray(existing.txs) ? existing.txs : [];
+    const locked = !!existing && (existingTxs.length > 1 || existingTxs.some(t => t.type === "sell"));
+
+    let qty, avgBuyIrt;
+    if (locked) {
+      qty = Number(existing.qty) || 0;
+      avgBuyIrt = existing.avgBuyIrt !== undefined ? existing.avgBuyIrt : null;
+    } else {
+      qty = parseNum($("fQty").value);
+      if (!Number.isFinite(qty) || qty <= 0) {
+        showToast("مقدار معتبر وارد کنید");
+        return;
+      }
+      const avgBuyRaw = parseNum($("fBuyPrice").value);
+      avgBuyIrt = (Number.isFinite(avgBuyRaw) && avgBuyRaw > 0) ? avgBuyRaw : null;
     }
-    const avgBuyRaw = parseNum($("fBuyPrice").value);
-    const avgBuyIrt = (Number.isFinite(avgBuyRaw) && avgBuyRaw > 0) ? avgBuyRaw : null;
     const note = $("fNote").value.trim();
 
     let customName = "", customPrice = 0, customCurrency = "IRT";
@@ -2696,6 +3460,8 @@
     const wasEdit = !!state.editingId;
     const id = state.editingId || ("a_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
     const r = state.ratesMap[assetId];
+    const buyDateRaw = $("fBuyDate").value;
+    const buyDate = isValidYmd(buyDateRaw) ? buyDateRaw : "";
     const obj = {
       id,
       assetId,
@@ -2710,6 +3476,25 @@
       customCurrency,
       updatedAt: new Date().toISOString()
     };
+
+    if (locked) {
+      obj.txs = existingTxs;
+      if (existing.buyDate) obj.buyDate = existing.buyDate;
+    } else if (avgBuyIrt) {
+      let fee = 0, txNote = "", txId = genId("tx");
+      if (existingTxs.length === 1 && existingTxs[0].type === "buy") {
+        fee = Number(existingTxs[0].feeIrt) || 0;
+        txNote = existingTxs[0].note || "";
+        if (existingTxs[0].id) txId = existingTxs[0].id;
+      }
+      // Editing a legacy holding without an explicit buy date keeps it legacy.
+      if (buyDate || !wasEdit) {
+        const txDate = buyDate || todayKey();
+        obj.buyDate = txDate;
+        obj.txs = [{ id: txId, type: "buy", date: txDate, qty, priceIrt: avgBuyIrt, feeIrt: fee, note: txNote }];
+        syncHoldingFromTxs(obj);
+      }
+    }
 
     localStorage.setItem("asset:" + id, JSON.stringify(obj));
     loadLocalData();
@@ -2726,6 +3511,442 @@
     closeAssetSheet();
     renderAll();
     showToast("دارایی حذف شد");
+  }
+
+  // ---------- Long-press row interaction ----------
+  function wireHoldingRow(btn, id) {
+    let timer = null;
+    let startX = 0, startY = 0;
+    let active = false, moved = false;
+    let suppressClickUntil = 0;
+
+    const cancelPress = () => {
+      if (timer) { clearTimeout(timer); timer = null; }
+      active = false;
+      btn.classList.remove("pressing");
+    };
+    const startPress = (x, y) => {
+      if (active) return;
+      active = true; moved = false;
+      startX = x; startY = y;
+      btn.classList.add("pressing");
+      timer = setTimeout(() => {
+        timer = null;
+        if (!active) return;
+        active = false;
+        btn.classList.remove("pressing");
+        suppressClickUntil = Date.now() + 700;
+        try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {}
+        openActionMenu(id);
+      }, 450);
+    };
+    const movePress = (x, y) => {
+      if (!active) return;
+      if (Math.abs(x - startX) > 10 || Math.abs(y - startY) > 10) {
+        moved = true;
+        cancelPress();
+      }
+    };
+
+    btn.addEventListener("pointerdown", e => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      startPress(e.clientX, e.clientY);
+    });
+    btn.addEventListener("pointermove", e => {
+      if (active) movePress(e.clientX, e.clientY);
+    });
+    btn.addEventListener("pointerup", cancelPress);
+    btn.addEventListener("pointercancel", cancelPress);
+    btn.addEventListener("pointerleave", cancelPress);
+    btn.addEventListener("contextmenu", e => {
+      e.preventDefault();
+      cancelPress();
+      suppressClickUntil = Date.now() + 700;
+      openActionMenu(id);
+    });
+    btn.addEventListener("click", e => {
+      if (Date.now() < suppressClickUntil) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      if (moved) { moved = false; return; }
+      openDetailSheet(id);
+    });
+  }
+
+  // ---------- Quick action menu (long-press) ----------
+  function openActionMenu(id) {
+    const h = state.holdings.find(x => x.id === id);
+    if (!h) return;
+    state.actionMenuId = id;
+    state.actionMenuOpenedAt = Date.now();
+    const c = computeHoldingValue(h);
+    $("actionIcon").innerHTML = assetIconHtml(h.assetId, c.category);
+    $("actionMenuTitle").textContent = c.name || h.name || "دارایی";
+    const mask = state.privacy ? " privacy-mask" : "";
+    $("actionMenuVal").innerHTML = `<span class="num${mask}">${fmtIrtFull(c.valIrt)}</span> تومان`;
+    $("actionMenuList").classList.remove("hidden");
+    $("actionMenuConfirm").classList.add("hidden");
+    $("actionMenuBackdrop").classList.add("open");
+  }
+
+  function closeActionMenu() {
+    $("actionMenuBackdrop").classList.remove("open");
+    state.actionMenuId = null;
+  }
+
+  // ---------- Asset detail & analytics sheet ----------
+  function openDetailSheet(id) {
+    const h = state.holdings.find(x => x.id === id);
+    if (!h) return;
+    state.detailId = id;
+    renderDetailSheet();
+    $("detailBackdrop").classList.add("open");
+  }
+
+  function closeDetailSheet() {
+    $("detailBackdrop").classList.remove("open");
+    state.detailId = null;
+  }
+
+  function renderDetailSheet() {
+    const h = state.holdings.find(x => x.id === state.detailId);
+    if (!h) { closeDetailSheet(); return; }
+    const c = computeHoldingValue(h);
+    const usdIrt = (state.ratesData && state.ratesData.usd_irt) || 0;
+    const a = calcAssetAnalytics(h, c.unitIrt, usdIrt);
+    const totals = calcPortfolioTotals();
+    const valIrt = a.currentValIrt;
+    const valUsd = a.currentValUsd;
+    const share = totals.totalIrt > 0 ? (valIrt / totals.totalIrt) * 100 : 0;
+    const unit = escapeHtml(c.unitLabel || "واحد");
+    const mask = state.privacy ? " privacy-mask" : "";
+    const name = c.name || h.name || "دارایی";
+
+    $("detailIcon").innerHTML = assetIconHtml(h.assetId, c.category);
+    $("detailTitle").textContent = name;
+
+    let priceLine = `هر ${unit} · <span class="num${mask}">${c.unitIrt > 0 ? fmtIrtFull(c.unitIrt) + " ت" : "—"}</span>`;
+    if (h.assetId !== "custom" && c.unitUsd > 0) priceLine += ` · <span class="num${mask}">${fmtUsd(c.unitUsd)}</span>`;
+    if (h.assetId !== "custom" && c.chg !== null && c.chg !== undefined && Number.isFinite(c.chg)) {
+      const cc = fmtChg(c.chg);
+      priceLine += ` <span class="chg ${cc.cls}">${cc.text}</span>`;
+    }
+    $("detailPriceLine").innerHTML = priceLine;
+
+    let body = "";
+    body += `
+      <div class="detail-hero">
+        <div class="detail-hero-label">ارزش فعلی · <span class="num">${fmtQty(a.remQty)}</span> ${unit}</div>
+        <div class="detail-hero-val"><span class="num${mask}">${fmtIrtFull(valIrt)}</span> <span class="detail-hero-unit">تومان</span></div>
+        <div class="detail-hero-sub"><span class="num${mask}">${fmtUsd(valUsd)}</span> · سهم از پورتفوی <span class="num">${faFixed(share, 1)}٪</span></div>
+      </div>`;
+
+    if (a.hasCost && a.remQty > 0 && a.breakEvenIrt > 0) {
+      const diffPct = ((a.currentUnitIrt - a.breakEvenIrt) / a.breakEvenIrt) * 100;
+      const up = diffPct >= 0;
+      const pos = Math.max(3, Math.min(97, (a.currentUnitIrt / a.breakEvenIrt) * 50));
+      const fillCls = up ? "up" : "down";
+      const fillStyle = up
+        ? `left:50%;width:${(pos - 50).toFixed(1)}%`
+        : `left:${pos.toFixed(1)}%;width:${(50 - pos).toFixed(1)}%`;
+      body += `
+        <div class="be-box">
+          <div class="be-top">
+            <span class="be-title">فاصله قیمت لحظه‌ای تا سربه‌سر</span>
+            <span class="chg wordy ${fillCls}"><span>${up ? "بالاتر" : "پایین‌تر"}</span><span class="num">${up ? "+" : "-"}${faFixed(Math.abs(diffPct), 1)}٪</span></span>
+          </div>
+          <div class="be-track" aria-hidden="true">
+            <span class="be-mid"></span>
+            <span class="be-fill ${fillCls}" style="${fillStyle}"></span>
+            <span class="be-dot ${fillCls}" style="left:${pos.toFixed(1)}%"></span>
+          </div>
+          <div class="be-labels">
+            <span>سربه‌سر: <span class="num${mask}">${fmtIrtFull(a.breakEvenIrt)}</span> ت</span>
+            <span>لحظه‌ای: <span class="num${mask}">${fmtIrtFull(a.currentUnitIrt)}</span> ت</span>
+          </div>
+        </div>`;
+    }
+
+    const metric = (label, val, sub, cls) => `<div class="metric${cls ? " " + cls : ""}"><div class="metric-label">${label}</div><div class="metric-val">${val}</div>${sub ? `<div class="metric-sub">${sub}</div>` : ""}</div>`;
+    const signedPnl = (val, pct) => {
+      if (val === null || val === undefined || !Number.isFinite(val)) return "—";
+      const up = val >= 0;
+      const sign = up ? "+" : "-";
+      let html = `<span class="${up ? "text-up" : "text-down"}${mask}"><span class="num">${sign}${fmtIrtFull(Math.abs(val))}</span> ت`;
+      if (pct !== null && pct !== undefined && Number.isFinite(pct)) {
+        html += ` <span class="num">(${sign}${faFixed(Math.abs(pct), 1)}٪)</span>`;
+      }
+      return html + `</span>`;
+    };
+
+    let metrics = "";
+    metrics += metric("مقدار فعلی", `<span class="num">${fmtQty(a.remQty)}</span> ${unit}`, a.remQty > 0 ? `ارزش: <span class="num${mask}">${fmtUsd(valUsd)}</span>` : "به‌طور کامل فروخته شده");
+    if (a.hasCost) {
+      metrics += metric("قیمت سربه‌سر", (a.remQty > 0 && a.breakEvenIrt > 0) ? `<span class="num${mask}">${fmtIrtFull(a.breakEvenIrt)}</span> ت` : "—", "قیمت لازم برای برگشت سرمایه");
+      metrics += metric("میانگین خرید", `<span class="num${mask}">${fmtIrtFull(a.avgBuyIrt)}</span> ت`, "وزنی بر پایه همه خریدها");
+      metrics += metric("بازدهی کل", signedPnl(a.totalReturnIrt, a.totalReturnPct), "شامل سود/زیان باز و محقق‌شده", "wide");
+      metrics += metric("سود / زیان باز", signedPnl(a.unrealizedPnlIrt, a.unrealizedPnlPct), "روی موجودی باقی‌مانده");
+      metrics += metric("سرمایه باقی‌مانده", `<span class="num${mask}">${fmtIrtFull(a.remCostIrt)}</span> ت`, "بهای تمام‌شده موجودی فعلی");
+      if (a.totalSoldQty > 0) {
+        const realizedPct = a.totalBoughtCostIrt > 0 ? (a.realizedPnlIrt / a.totalBoughtCostIrt) * 100 : null;
+        metrics += metric("سود / زیان محقق‌شده", signedPnl(a.realizedPnlIrt, realizedPct), "از فروش‌های ثبت‌شده");
+      }
+      metrics += metric("کل خرید", `<span class="num${mask}">${fmtIrtFull(a.totalBoughtCostIrt)}</span> ت`, `<span class="num">${fmtQty(a.totalBoughtQty)}</span> ${unit} · با کارمزد`);
+      if (a.totalSoldQty > 0) {
+        metrics += metric("کل فروش", `<span class="num${mask}">${fmtIrtFull(a.totalSoldProceedsIrt)}</span> ت`, `<span class="num">${fmtQty(a.totalSoldQty)}</span> ${unit}`);
+      }
+    }
+    if (a.earliestBuyDate) {
+      metrics += metric("اولین خرید", `<span class="num">${fmtShamsiDate(a.earliestBuyDate)}</span>`, a.daysHeld !== null ? `مدت نگهداری: <span class="num">${faNum(a.daysHeld, 0)}</span> روز` : "");
+    } else {
+      metrics += metric("اولین خرید", "—", "تاریخ خرید ثبت نشده");
+    }
+    if (a.totalFeesIrt > 0) {
+      metrics += metric("مجموع کارمزد", `<span class="num${mask}">${fmtIrtFull(a.totalFeesIrt)}</span> ت`, "");
+    }
+    body += `<div class="metrics">${metrics}</div>`;
+
+    if (!a.hasCost) {
+      body += `
+        <div class="callout">
+          <p>برای این دارایی هنوز قیمت یا تاریخ خرید ثبت نشده است. با ثبت خرید، قیمت سربه‌سر، بازدهی و تحلیل کامل محاسبه می‌شود.</p>
+          <button type="button" class="btn btn-primary btn-block" id="btnDetailSeedBuy">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+            <span>ثبت تاریخ و قیمت خرید</span>
+          </button>
+        </div>`;
+    }
+
+    const list = a.txList.slice().sort((x, y) => {
+      if (x.date !== y.date) return x.date < y.date ? 1 : -1;
+      if (x.type !== y.type) return x.type === "buy" ? -1 : 1;
+      return (y._i || 0) - (x._i || 0);
+    });
+    let histHtml = `<div class="tx-section">
+      <div class="tx-head">
+        <h4 class="tx-title"><svg class="glyph" aria-hidden="true"><use href="#glyph-clock"></use></svg>تاریخچه معاملات</h4>
+        <span class="card-meta">${toFa(list.length)} معامله</span>
+      </div>`;
+    if (list.length === 0) {
+      histHtml += `<p class="tx-empty">هنوز معامله‌ای ثبت نشده است. با دکمه «ثبت معامله» اولین خرید یا فروش را اضافه کنید.</p>`;
+    } else {
+      histHtml += `<div class="tx-list">` + list.map(t => {
+        const isBuy = t.type === "buy";
+        const syn = t.id === "__legacy__";
+        const total = t.qty * t.priceIrt;
+        const parts = [t.date ? `<span class="num">${fmtShamsiDate(t.date)}</span>` : "بدون تاریخ"];
+        parts.push(`جمع <span class="num${mask}">${fmtIrtFull(total)}</span> ت`);
+        if (t.feeIrt > 0) parts.push(`کارمزد <span class="num${mask}">${fmtIrtFull(t.feeIrt)}</span> ت`);
+        if (t.note) parts.push(escapeHtml(t.note));
+        return `
+          <button type="button" class="tx-row" data-tx-id="${escapeHtml(t.id)}"${syn ? " data-synthetic=\"1\"" : ""}>
+            <span class="tx-badge ${isBuy ? "buy" : "sell"}">${isBuy ? "خرید" : "فروش"}</span>
+            <span class="tx-main">
+              <span class="tx-line"><span class="num">${fmtQty(t.qty)}</span> ${unit} × <span class="num${mask}">${fmtIrtFull(t.priceIrt)}</span> ت</span>
+              <span class="tx-sub">${parts.join(" · ")}</span>
+            </span>
+            <svg class="glyph tx-edit" aria-hidden="true"><use href="#glyph-edit"></use></svg>
+          </button>`;
+      }).join("") + `</div>`;
+    }
+    histHtml += `</div>`;
+    body += histHtml;
+
+    $("detailBody").innerHTML = body;
+
+    const seedBtn = $("btnDetailSeedBuy");
+    if (seedBtn) seedBtn.addEventListener("click", () => openSeedBuy(h.id));
+    $("detailBody").querySelectorAll("[data-tx-id]").forEach(row => {
+      row.addEventListener("click", () => {
+        const txId = row.getAttribute("data-tx-id");
+        if (txId === "__legacy__") openTxSheet(h.id, { fromLegacy: true });
+        else openTxSheet(h.id, { txId: txId });
+      });
+    });
+  }
+
+  // ---------- Transaction add / edit sheet ----------
+  function availableQtyFor(h, excludeTxId) {
+    if (Array.isArray(h.txs) && h.txs.length > 0) {
+      let q = 0;
+      for (const t of h.txs) {
+        if (excludeTxId && t.id === excludeTxId) continue;
+        const tq = Math.abs(Number(t.qty)) || 0;
+        if (t.type === "sell") q -= tq; else q += tq;
+      }
+      return Math.max(0, q);
+    }
+    return Math.max(0, Number(h.qty) || 0);
+  }
+
+  function updateTxDatePreview(previewId, inputId) {
+    const el = $(previewId);
+    const input = $(inputId);
+    if (!el || !input) return;
+    const txt = el.querySelector("span");
+    if (!txt) return;
+    const v = input.value;
+    txt.textContent = isValidYmd(v) ? ("شمسی: " + fmtShamsiDate(v)) : "—";
+  }
+
+  function applyTxTypeUi() {
+    const seg = $("txTypeSeg");
+    seg.dataset.type = state.txType;
+    seg.querySelectorAll("button").forEach(b => {
+      const on = b.dataset.type === state.txType;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function updateTxPreview() {
+    updateTxDatePreview("txDatePreview", "txDate");
+    const qty = parseNum($("txQty").value);
+    const price = parseNum($("txPrice").value);
+    const feeRaw = parseNum($("txFee").value);
+    const fee = (Number.isFinite(feeRaw) && feeRaw > 0) ? feeRaw : 0;
+    const q = (Number.isFinite(qty) && qty > 0) ? qty : 0;
+    const p = (Number.isFinite(price) && price > 0) ? price : 0;
+    const gross = q * p;
+    const mask = state.privacy ? " privacy-mask" : "";
+    if (state.txType === "sell") {
+      $("txTotalLabel").textContent = "دریافتی خالص فروش";
+      $("txTotalVal").innerHTML = `<span class="num${mask}">${fmtIrtFull(Math.max(0, gross - fee))}</span> تومان`;
+    } else {
+      $("txTotalLabel").textContent = "مبلغ کل خرید";
+      $("txTotalVal").innerHTML = `<span class="num${mask}">${fmtIrtFull(gross + fee)}</span> تومان`;
+    }
+  }
+
+  function openSeedBuy(holdingId) {
+    const h = state.holdings.find(x => x.id === holdingId);
+    if (!h) return;
+    ensureLegacyTx(h);
+    if (Array.isArray(h.txs) && h.txs.length === 1) {
+      openTxSheet(holdingId, { txId: h.txs[0].id });
+    } else {
+      openTxSheet(holdingId, { type: "buy", seedQty: Number(h.qty) || 0 });
+    }
+  }
+
+  function openTxSheet(holdingId, opts) {
+    opts = opts || {};
+    const h = state.holdings.find(x => x.id === holdingId);
+    if (!h) return;
+    state.txHoldingId = holdingId;
+    let tx = null;
+    if (opts.fromLegacy) {
+      ensureLegacyTx(h);
+      tx = (Array.isArray(h.txs) && h.txs.length) ? h.txs[0] : null;
+    } else if (opts.txId) {
+      tx = Array.isArray(h.txs) ? h.txs.find(t => t.id === opts.txId) : null;
+    } else {
+      ensureLegacyTx(h);
+    }
+    state.txEditId = tx ? tx.id : null;
+    state.txType = tx ? tx.type : (opts.type === "sell" ? "sell" : "buy");
+
+    const c = computeHoldingValue(h);
+    const unitLabel = c.unitLabel || "واحد";
+    $("txTitle").textContent = tx ? "ویرایش معامله" : (state.txType === "sell" ? "ثبت فروش" : "ثبت خرید");
+    $("txAssetLine").innerHTML = `${assetIconHtml(h.assetId, c.category)}<span>${escapeHtml(c.name || h.name || "دارایی")}</span><span class="text-quiet">· موجودی: <span class="num">${fmtQty(availableQtyFor(h, state.txEditId))}</span> ${escapeHtml(unitLabel)}</span>`;
+    $("txQtyLabel").textContent = `مقدار (${unitLabel})`;
+    $("txDate").value = tx ? (tx.date || todayKey()) : todayKey();
+    $("txQty").value = tx ? toFaStr(tx.qty) : (opts.seedQty > 0 ? toFaStr(opts.seedQty) : "");
+    $("txPrice").value = tx ? (tx.priceIrt > 0 ? toFaStr(tx.priceIrt) : "") : "";
+    $("txFee").value = (tx && tx.feeIrt > 0) ? toFaStr(tx.feeIrt) : "";
+    $("txNote").value = tx ? (tx.note || "") : "";
+    $("btnDeleteTx").classList.toggle("hidden", !state.txEditId);
+    $("txActionsNormal").classList.remove("hidden");
+    $("txActionsConfirm").classList.add("hidden");
+    applyTxTypeUi();
+    updateTxPreview();
+    $("txBackdrop").classList.add("open");
+  }
+
+  function closeTxSheet() {
+    $("txBackdrop").classList.remove("open");
+    state.txHoldingId = null;
+    state.txEditId = null;
+  }
+
+  function saveTx() {
+    const h = state.holdings.find(x => x.id === state.txHoldingId);
+    if (!h) return;
+    const type = state.txType === "sell" ? "sell" : "buy";
+    const date = $("txDate").value;
+    if (!isValidYmd(date)) {
+      showToast("تاریخ معامله را انتخاب کنید");
+      return;
+    }
+    const qty = parseNum($("txQty").value);
+    if (!Number.isFinite(qty) || qty <= 0) {
+      showToast("مقدار معتبر وارد کنید");
+      return;
+    }
+    const price = parseNum($("txPrice").value);
+    if (!Number.isFinite(price) || price <= 0) {
+      showToast("قیمت هر واحد را وارد کنید");
+      return;
+    }
+    const feeRaw = parseNum($("txFee").value);
+    const fee = (Number.isFinite(feeRaw) && feeRaw > 0) ? feeRaw : 0;
+    const note = $("txNote").value.trim();
+    const editId = state.txEditId;
+
+    if (type === "sell") {
+      const avail = availableQtyFor(h, editId);
+      if (qty > avail + 1e-9) {
+        showToast("مقدار فروش بیشتر از موجودی است (" + fmtQty(avail) + " " + (h.unitLabel || "واحد") + ")");
+        return;
+      }
+    }
+
+    if (!Array.isArray(h.txs)) h.txs = [];
+    const tx = {
+      id: editId || genId("tx"),
+      type: type,
+      date: date,
+      qty: qty,
+      priceIrt: price,
+      feeIrt: fee,
+      note: note
+    };
+    if (editId) {
+      const i = h.txs.findIndex(t => t.id === editId);
+      if (i >= 0) h.txs[i] = tx; else h.txs.push(tx);
+    } else {
+      h.txs.push(tx);
+    }
+    syncHoldingFromTxs(h);
+    localStorage.setItem("asset:" + h.id, JSON.stringify(h));
+    loadLocalData();
+    closeTxSheet();
+    renderAll();
+    showToast(editId ? "معامله ویرایش شد" : (type === "sell" ? "فروش ثبت شد" : "خرید ثبت شد"));
+  }
+
+  function deleteTx() {
+    const h = state.holdings.find(x => x.id === state.txHoldingId);
+    if (!h || !state.txEditId) return;
+    const prevQty = Number(h.qty) || 0;
+    h.txs = (Array.isArray(h.txs) ? h.txs : []).filter(t => t.id !== state.txEditId);
+    if (h.txs.length > 0) {
+      syncHoldingFromTxs(h);
+    } else {
+      delete h.txs;
+      h.qty = prevQty;
+      h.avgBuyIrt = null;
+      delete h.buyDate;
+      h.updatedAt = new Date().toISOString();
+    }
+    localStorage.setItem("asset:" + h.id, JSON.stringify(h));
+    loadLocalData();
+    closeTxSheet();
+    renderAll();
+    showToast("معامله حذف شد");
   }
 
   function saveSnapshot() {
@@ -2856,6 +4077,7 @@
     localStorage.setItem("pref:privacy", state.privacy ? "1" : "0");
     applyPrivacyUi();
     renderHeroAndPortfolio();
+    if (state.detailId && $("detailBackdrop").classList.contains("open")) renderDetailSheet();
   });
 
   $("btnRefresh").addEventListener("click", () => refreshRates(true));
@@ -2869,6 +4091,97 @@
   ["fQty", "fCustomPrice", "fCustomCur"].forEach(id => $(id).addEventListener("input", updateSheetPreview));
   $("btnSaveAsset").addEventListener("click", saveAsset);
   $("btnDeleteAsset").addEventListener("click", deleteCurrentAsset);
+  $("fBuyDate").addEventListener("input", updateBuyDatePreview);
+  $("fBuyDate").addEventListener("change", updateBuyDatePreview);
+  $("btnOpenHistoryFromAsset").addEventListener("click", () => {
+    const id = state.editingId;
+    closeAssetSheet();
+    if (id) openDetailSheet(id);
+  });
+
+  // Detail & analytics sheet
+  $("detailClose").addEventListener("click", closeDetailSheet);
+  $("detailBackdrop").addEventListener("click", e => { if (e.target === $("detailBackdrop")) closeDetailSheet(); });
+  $("btnDetailAddTx").addEventListener("click", () => { if (state.detailId) openTxSheet(state.detailId, { type: "buy" }); });
+  $("btnDetailEditAsset").addEventListener("click", () => {
+    const id = state.detailId;
+    if (!id) return;
+    closeDetailSheet();
+    openAssetSheet(id);
+  });
+
+  // Transaction add / edit sheet
+  $("txClose").addEventListener("click", closeTxSheet);
+  $("txBackdrop").addEventListener("click", e => { if (e.target === $("txBackdrop")) closeTxSheet(); });
+  document.querySelectorAll("#txTypeSeg button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.txType = btn.dataset.type === "sell" ? "sell" : "buy";
+      applyTxTypeUi();
+      updateTxPreview();
+    });
+  });
+  ["txQty", "txPrice", "txFee"].forEach(id => $(id).addEventListener("input", updateTxPreview));
+  $("txDate").addEventListener("input", updateTxPreview);
+  $("txDate").addEventListener("change", updateTxPreview);
+  $("btnTxLivePrice").addEventListener("click", () => {
+    const h = state.holdings.find(x => x.id === state.txHoldingId);
+    if (!h) return;
+    const c = computeHoldingValue(h);
+    if (!c.unitIrt || c.unitIrt <= 0) { showToast("قیمت لحظه‌ای در دسترس نیست"); return; }
+    const p = c.unitIrt >= 1000 ? Math.round(c.unitIrt) : Math.round(c.unitIrt * 1e6) / 1e6;
+    $("txPrice").value = toFaStr(p);
+    updateTxPreview();
+  });
+  $("btnSaveTx").addEventListener("click", saveTx);
+  $("btnDeleteTx").addEventListener("click", () => {
+    $("txActionsNormal").classList.add("hidden");
+    $("txActionsConfirm").classList.remove("hidden");
+  });
+  $("txDeleteCancel").addEventListener("click", () => {
+    $("txActionsConfirm").classList.add("hidden");
+    $("txActionsNormal").classList.remove("hidden");
+  });
+  $("txDeleteYes").addEventListener("click", deleteTx);
+
+  // Long-press quick action menu
+  document.querySelectorAll("#actionMenuList .action-item").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (Date.now() - state.actionMenuOpenedAt < 350) return;
+      const id = state.actionMenuId;
+      if (!id) return;
+      const action = btn.dataset.action;
+      if (action === "delete") {
+        const h = state.holdings.find(x => x.id === id);
+        $("actionMenuConfirmName").textContent = h ? (computeHoldingValue(h).name || h.name || "دارایی") : "";
+        $("actionMenuList").classList.add("hidden");
+        $("actionMenuConfirm").classList.remove("hidden");
+        return;
+      }
+      closeActionMenu();
+      if (action === "detail") openDetailSheet(id);
+      else if (action === "buy") openTxSheet(id, { type: "buy" });
+      else if (action === "sell") openTxSheet(id, { type: "sell" });
+      else if (action === "edit") openAssetSheet(id);
+    });
+  });
+  $("actionMenuClose").addEventListener("click", closeActionMenu);
+  $("actionMenuBackdrop").addEventListener("click", e => {
+    if (e.target === $("actionMenuBackdrop") && Date.now() - state.actionMenuOpenedAt > 400) closeActionMenu();
+  });
+  $("actionDeleteCancel").addEventListener("click", () => {
+    $("actionMenuConfirm").classList.add("hidden");
+    $("actionMenuList").classList.remove("hidden");
+  });
+  $("actionDeleteYes").addEventListener("click", () => {
+    const id = state.actionMenuId;
+    if (!id) return;
+    if (state.detailId === id) closeDetailSheet();
+    localStorage.removeItem("asset:" + id);
+    closeActionMenu();
+    loadLocalData();
+    renderAll();
+    showToast("دارایی حذف شد");
+  });
 
   $("marketSearch").addEventListener("input", e => {
     state.marketQuery = e.target.value;
