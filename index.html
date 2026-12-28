@@ -115,8 +115,8 @@
     }
   }
 
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; }
-  body { touch-action: manipulation; -webkit-touch-callout: none; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  body { touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   *, *::before, *::after { box-sizing: border-box; }
 
   html {
@@ -1458,10 +1458,23 @@
     transform: scale(.97);
     background: var(--fill);
   }
-  /* Long-press surfaces: never start an iOS text selection / callout. Inputs stay selectable below. */
+  /* Text selection is off app-wide (iOS long-press on any tile/row/sheet must never start a selection or callout).
+     iOS WebKit does not reliably inherit -webkit-user-select to text nodes, so every element is covered explicitly;
+     only real editable fields get selection back below. */
+  html, body, body * {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  /* Long-press surfaces kept explicit as well (harmless, same value). Inputs stay selectable below. */
   .row, .tile, .tickers, .list, .tile-row, .tile-row-hint, .tile-row-actions, .tile-unit-seg,
   .apick-list, .apick-item, .apick-group, .action-list, .action-item, .tl-item, .tl-card,
   .tile-menu-row, .tile-menu-label, .tiles-head {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .row, .tile, .row *, .tile *, .sheet, .sheet *, .backdrop, .backdrop * {
     -webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
@@ -1471,6 +1484,12 @@
   }
   .tile, .row, .apick-item, .tile-row, .action-item, .tl-item { touch-action: pan-y; }
   input, textarea, select, [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+  /* Higher-specificity re-allow so inputs win over body * and the sheet/backdrop descendant rules. */
+  body input, body textarea, body select, body [contenteditable="true"] {
     -webkit-user-select: text;
     user-select: text;
     -webkit-touch-callout: default;
@@ -4397,6 +4416,7 @@
 
   function openTilesEditor() {
     renderTilesEditor();
+    clearSelectionAroundOverlay();
     $("tilesBackdrop").classList.add("open");
     syncOverlayLock();
   }
@@ -4424,6 +4444,7 @@
     if (!(idx >= 0 && idx < tiles.length)) return;
     tileMenuState.idx = idx;
     renderTileMenu();
+    clearSelectionAroundOverlay();
     $("tileMenuBackdrop").classList.add("open");
     syncOverlayLock();
   }
@@ -4548,6 +4569,7 @@
     if (tilePressState.active) return;
     const idx = tileIdxFromTarget(el);
     if (idx < 0) return;
+    clearTextSelection();
     tilePressState.active = true;
     tilePressState.moved = false;
     tilePressState.longPressFired = false;
@@ -4568,6 +4590,7 @@
       if (openEl && openEl.classList) openEl.classList.remove("pressing");
       tilePressState.suppressClickUntil = Date.now() + 700;
       try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {}
+      clearTextSelection();
       openTileMenu(openIdx);
     }, 450);
   }
@@ -4626,6 +4649,7 @@
       if (idx >= 0) {
         tilePressState.longPressFired = true;
         tilePressState.suppressClickUntil = Date.now() + 700;
+        clearTextSelection();
         openTileMenu(idx);
       }
     });
@@ -5042,6 +5066,7 @@
     $("apickSearchWrap").classList.toggle("hidden", cfg.kind === "cur");
     renderAppPicker();
     if ($("apickList")) $("apickList").scrollTop = 0;
+    clearSelectionAroundOverlay();
     $("apickBackdrop").classList.add("open");
     syncOverlayLock();
     // iOS: don't auto-focus the search field (opening the keyboard immediately pushes the sheet / jumps the page);
@@ -5393,6 +5418,51 @@
     return true;
   }
 
+  // ---------- Text selection guards ----------
+  // iOS Safari can start a text-selection gesture (~500ms) on the sheet that slides under a finger still holding
+  // a long-press, and then highlight every text node around it. CSS turns selection off app-wide; these helpers
+  // kill any selection that still slips through, while leaving real editable fields alone.
+  function isEditableElement(el) {
+    if (!el) return false;
+    const tag = String(el.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
+    if (el.isContentEditable === true) return true;
+    try {
+      if (el.getAttribute && el.getAttribute("contenteditable") === "true") return true;
+    } catch (e) {}
+    return false;
+  }
+  function clearTextSelection() {
+    try {
+      const sel = window.getSelection && window.getSelection();
+      if (sel && sel.removeAllRanges) sel.removeAllRanges();
+    } catch (e) {}
+    try {
+      if (document.selection && document.selection.empty) document.selection.empty();
+    } catch (e) {}
+  }
+  function clearStraySelection() {
+    try {
+      if (isEditableElement(document.activeElement)) return;
+      clearTextSelection();
+    } catch (e) {}
+  }
+  function clearSelectionAroundOverlay() {
+    clearTextSelection();
+    // iOS may begin its selection gesture a moment after the sheet appears under the finger.
+    [60, 250].forEach(ms => {
+      setTimeout(() => { clearStraySelection(); }, ms);
+    });
+  }
+  let selectionGuardTimer = null;
+  function scheduleSelectionGuard() {
+    if (selectionGuardTimer) return;
+    selectionGuardTimer = setTimeout(() => {
+      selectionGuardTimer = null;
+      clearStraySelection();
+    }, 0);
+  }
+
   function updateBuyDatePreview() {
     syncDateField("fBuyDate");
   }
@@ -5424,6 +5494,7 @@
     $("jpCap").textContent = key === "fBuyDate" ? "تاریخ خرید" : "تاریخ معامله";
     $("jpClearBtn").classList.toggle("hidden", !cfg.optional);
     renderJalaliPicker();
+    clearSelectionAroundOverlay();
     $("jpBackdrop").classList.add("open");
     syncOverlayLock();
     setTimeout(() => focusJalaliDayNumber(jpState.day), 80);
@@ -5543,6 +5614,7 @@
     }
     updateBuyDatePreview();
     updateSheetPreview();
+    clearSelectionAroundOverlay();
     $("assetBackdrop").classList.add("open");
     syncOverlayLock();
     setTimeout(() => { if (!$("fQty").readOnly) { try { $("fQty").focus({ preventScroll: true }); } catch (e) {} } }, 320);
@@ -5664,6 +5736,7 @@
     };
     const startPress = (x, y) => {
       if (active) return;
+      clearTextSelection();
       active = true; moved = false; longPressFired = false;
       startX = x; startY = y;
       btn.classList.add("pressing");
@@ -5675,6 +5748,7 @@
         btn.classList.remove("pressing");
         suppressClickUntil = Date.now() + 700;
         try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {}
+        clearTextSelection();
         openActionMenu(id);
       }, 450);
     };
@@ -5701,6 +5775,7 @@
       cancelPress();
       longPressFired = true;
       suppressClickUntil = Date.now() + 700;
+      clearTextSelection();
       openActionMenu(id);
     });
     btn.addEventListener("click", e => {
@@ -5727,6 +5802,7 @@
     $("actionMenuVal").innerHTML = `<span class="num${mask}">${fmtIrtFull(c.valIrt)}</span> تومان`;
     $("actionMenuList").classList.remove("hidden");
     $("actionMenuConfirm").classList.add("hidden");
+    clearSelectionAroundOverlay();
     $("actionMenuBackdrop").classList.add("open");
     syncOverlayLock();
   }
@@ -5982,6 +6058,7 @@
     page.classList.add("open");
     page.setAttribute("aria-hidden", "false");
     document.body.classList.add("asset-page-open");
+    clearSelectionAroundOverlay();
   }
 
   function closeAssetPageNow() {
@@ -6547,6 +6624,7 @@
     updateTxPreview();
     $("txBackdrop").classList.add("open");
     syncOverlayLock();
+    clearSelectionAroundOverlay();
   }
 
   function closeTxSheet() {
@@ -7141,6 +7219,23 @@
       if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
       if (e.preventDefault) e.preventDefault();
     });
+  });
+
+  // Text selection guards: any stray selection outside a real editable field is cleared immediately.
+  document.addEventListener("selectionchange", scheduleSelectionGuard);
+  document.addEventListener("selectstart", e => {
+    if (isEditableElement(e && e.target)) return;
+    clearTextSelection();
+    if (e && e.preventDefault) e.preventDefault();
+  }, true);
+  document.addEventListener("selectionstart", e => {
+    if (isEditableElement(e && e.target)) return;
+    clearTextSelection();
+    if (e && e.preventDefault) e.preventDefault();
+  }, true);
+  document.addEventListener("contextmenu", e => {
+    if (isEditableElement(e && e.target)) return;
+    if (e && e.preventDefault) e.preventDefault();
   });
 
   // iOS virtual keyboard inset: lift bottom sheets above the keyboard so the search box stays visible.

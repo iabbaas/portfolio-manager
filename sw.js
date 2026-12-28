@@ -2,7 +2,7 @@
  * HTML document is network-first (with cache fallback offline) so updates show
  * up immediately; other shell assets are cache-first with background refresh.
  * External market APIs are never intercepted or cached. */
-const CACHE_NAME = "darayi-shell-v13";
+const CACHE_NAME = "darayi-shell-v14";
 const SHELL_ASSETS = [
   "./",
   "./index.html?v=4",
