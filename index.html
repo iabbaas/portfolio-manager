@@ -1535,8 +1535,8 @@
   .chart-dot.up { fill: var(--green); }
   .chart-dot.down { fill: var(--red); }
   .chart-dot.accent { fill: var(--accent); }
-  .ap-body.ap-anim .chart-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sparkdraw 1100ms cubic-bezier(.22, 1, .36, 1) forwards; }
-  .ap-body.ap-anim .chart-line.quiet { stroke-dasharray: 4 4; animation: none; }
+  .ap-body.ap-anim .chart-line { opacity: 1; }
+  .ap-body.ap-anim .chart-line.quiet { stroke-dasharray: 4 4; }
   .ap-body.ap-anim .chart-area-fill { opacity: 0; animation: chartAreaIn 700ms ease-out 180ms forwards; }
   @keyframes chartAreaIn { to { opacity: 1; } }
 
