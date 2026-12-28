@@ -3240,7 +3240,7 @@
     if (isLegacy) {
       const lq = Math.max(0, Number(src.qty) || 0);
       const lp = Math.max(0, Number(src.avgBuyIrt) || 0);
-      if (lq > 0 && lp > 0) {
+      if (lq > 0) {
         work.push({
           id: "__legacy__",
           type: "buy",
@@ -5011,9 +5011,10 @@
         const ago = daysAgoText(t.date);
         const priceTxt = t.priceIrt > 0 ? `<span class="num${mask}">${fmtIrtFull(t.priceIrt)}</span> ت` : "قیمت نامشخص";
         const subParts = [];
-        subParts.push(`جمع <span class="num${mask}">${fmtIrtFull(t.qty * t.priceIrt)}</span> ت`);
+        if (t.priceIrt > 0) subParts.push(`جمع <span class="num${mask}">${fmtIrtFull(t.qty * t.priceIrt)}</span> ت`);
         if (t.feeIrt > 0) subParts.push(`کارمزد <span class="num${mask}">${fmtIrtFull(t.feeIrt)}</span> ت`);
         if (t.note) subParts.push(escapeHtml(t.note));
+        const subHtml = subParts.length ? `<span class="tl-sub">${subParts.join(" · ")}</span>` : "";
         return `<button type="button" class="tl-item" data-tx-id="${escapeHtml(t.id)}"${t.id === "__legacy__" ? " data-synthetic=\"1\"" : ""}>
           <span class="tl-node ${isBuy ? "buy" : "sell"}"></span>
           <span class="tl-card">
@@ -5023,7 +5024,7 @@
               ${ago ? `<span class="tl-ago">${ago}</span>` : ""}
             </span>
             <span class="tl-main"><span class="num">${fmtQty(t.qty)}</span> ${unit} × ${priceTxt}</span>
-            <span class="tl-sub">${subParts.join(" · ")}</span>
+            ${subHtml}
             <span class="tl-run">موجودی پس از این معامله: <span class="num">${fmtQty(item.after)}</span> ${unit}</span>
           </span>
         </button>`;
