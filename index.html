@@ -1665,6 +1665,19 @@
 
   /* metrics card */
   .ap-card .metrics { margin-bottom: 0; }
+  .ap-share-bar {
+    height: 6px;
+    border-radius: var(--r-pill);
+    background: var(--card);
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .ap-share-bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+  }
 
   /* transaction timeline */
   .ap-tl { position: relative; margin-top: 6px; }
@@ -4774,10 +4787,10 @@
         privacy: state.privacy
       });
       const legendParts = [];
-      if (markers.length) {
-        legendParts.push(`<span><span class="lg-dot buy"></span>خرید</span>`);
-        legendParts.push(`<span><span class="lg-dot sell"></span>فروش</span>`);
-      }
+      const hasBuyMk = markers.some(m => m.type !== "sell");
+      const hasSellMk = markers.some(m => m.type === "sell");
+      if (hasBuyMk) legendParts.push(`<span><span class="lg-dot buy"></span>خرید</span>`);
+      if (hasSellMk) legendParts.push(`<span><span class="lg-dot sell"></span>فروش</span>`);
       if (refLine && refVisible) legendParts.push(`<span><span class="lg-line"></span>نقطه سربه‌سر</span>`);
       const pctCls = stats.changePct > 0.0001 ? " up" : stats.changePct < -0.0001 ? " down" : "";
       const pctSign = stats.changePct > 0 ? "+" : "";
@@ -4935,6 +4948,7 @@
     let metrics = "";
     metrics += metric("ارزش فعلی", `<span class="num${mask}">${fmtIrtFull(valIrt)}</span> ت`, `<span class="num${mask}">${fmtUsd(valUsd)}</span>`);
     metrics += metric("مقدار دارایی", `<span class="num">${fmtQty(a.remQty)}</span> ${unit}`, a.remQty > 0 ? "موجودی فعلی" : "به‌طور کامل فروخته شده");
+    metrics += metric("قیمت لحظه‌ای هر واحد", c.unitIrt > 0 ? `<span class="num${mask}">${fmtIrtFull(c.unitIrt)}</span> ت` : "—", (h.assetId !== "custom" && c.unitUsd > 0) ? `<span class="num${mask}">${fmtUsd(c.unitUsd)}</span>` : (h.assetId === "custom" ? "قیمت دستی" : ""));
     if (a.hasCost) {
       metrics += metric("قیمت سربه‌سر", (a.remQty > 0 && a.breakEvenIrt > 0) ? `<span class="num${mask}">${fmtIrtFull(a.breakEvenIrt)}</span> ت` : "—", "قیمت لازم برای برگشت سرمایه");
       metrics += metric("میانگین خرید", `<span class="num${mask}">${fmtIrtFull(a.avgBuyIrt)}</span> ت`, "وزنی بر پایه همه خریدها");
@@ -4958,7 +4972,8 @@
     if (a.totalFeesIrt > 0) {
       metrics += metric("مجموع کارمزد", `<span class="num${mask}">${fmtIrtFull(a.totalFeesIrt)}</span> ت`, "");
     }
-    metrics += metric("سهم از پورتفوی", `<span class="num">${faFixed(share, 1)}٪</span>`, "از ارزش کل دارایی‌ها");
+    const shareClamped = Math.max(0, Math.min(100, share));
+    metrics += `<div class="metric wide"><div class="metric-label">سهم از پورتفوی</div><div class="metric-val"><span class="num">${faFixed(share, 1)}٪</span></div><div class="ap-share-bar" aria-hidden="true"><span style="width:${shareClamped.toFixed(1)}%"></span></div></div>`;
     const metricsCard = `<section class="card ap-card">
       <div class="card-head">
         <h2 class="card-title">جزئیات کامل</h2>
