@@ -1154,49 +1154,163 @@
   }
 
   /* ---------- Debts & loans (طلب و بدهی) ---------- */
+  :root {
+    --debt-lent: #0A8A55;
+    --debt-lent-hi: #3FD196;
+    --debt-lent-solid: #0B7C4B;
+    --debt-borrowed: #C0293A;
+    --debt-borrowed-hi: #FF8A93;
+    --debt-borrowed-solid: #B32636;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --debt-lent: #34C98A;
+      --debt-lent-hi: #8DEEC3;
+      --debt-borrowed: #E95866;
+      --debt-borrowed-hi: #FFA8B0;
+    }
+  }
   .debts-grid { display: block; }
   .debts-grid > * { min-width: 0; }
-  .debts-hero { padding: 16px; }
-  .debt-summary-grid {
+
+  /* Two-option side switch (طلبکاری‌ها / بدهکاری‌ها) */
+  .debt-filter {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    padding: 4px;
+    box-shadow: var(--card-shadow);
+  }
+  .debt-filter .seg-thumb {
+    top: 4px;
+    bottom: 4px;
+    right: 4px;
+    width: calc(50% - 4px);
+    background: linear-gradient(135deg, var(--debt-lent-solid), #1E9E6B);
+    box-shadow: 0 6px 16px rgba(11, 124, 75, .28);
+    transition: transform 340ms cubic-bezier(.22, 1, .36, 1), background 240ms ease;
+  }
+  .debt-filter[data-filter="borrowed"] .seg-thumb {
+    transform: translateX(-100%);
+    background: linear-gradient(135deg, var(--debt-borrowed-solid), #D14352);
+    box-shadow: 0 6px 16px rgba(179, 38, 54, .28);
+  }
+  .debt-filter button {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .debt-filter button.active { color: #FFFFFF; }
+
+  /* Side summary (hero) card */
+  .debts-hero { padding: 16px; }
+  .debt-hero-head { margin-bottom: 12px; }
+  .debt-hero-title {
+    display: flex;
+    align-items: center;
     gap: 8px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .debt-hero-title.lent { color: var(--debt-lent); }
+  .debt-hero-title.borrowed { color: var(--debt-borrowed); }
+  .debt-side-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex: none;
+    background: linear-gradient(135deg, var(--debt-lent), var(--debt-lent-hi));
+    box-shadow: 0 0 0 4px rgba(63, 209, 150, .16);
+  }
+  .debt-hero-title.borrowed .debt-side-dot {
+    background: linear-gradient(135deg, var(--debt-borrowed), var(--debt-borrowed-hi));
+    box-shadow: 0 0 0 4px rgba(255, 138, 147, .16);
+  }
+  .debt-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: var(--quiet);
+    line-height: 1.7;
+  }
+  .debt-hero-meta span { white-space: nowrap; }
+  .debt-hero-meta span + span { position: relative; }
+  .debt-hero-meta span + span::before {
+    content: "·";
+    position: absolute;
+    right: -10px;
+    color: var(--faint);
+  }
+  .debt-hero-top { display: flex; align-items: center; gap: 14px; }
+  .debt-hero-main { flex: 1; min-width: 0; }
+  .debt-hero-l { display: block; font-size: 11.5px; color: var(--quiet); margin-bottom: 3px; }
+  .debt-hero-amt {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: 6px;
+    font-size: clamp(19px, 5.4vw, 25px);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .debt-hero-amt .unit { font-size: 11px; font-weight: 500; color: var(--quiet); }
+  .debt-hero-amt.lent { color: var(--debt-lent); }
+  .debt-hero-amt.borrowed { color: var(--debt-borrowed); }
+  .debt-hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
   }
   .debt-stat {
     background: var(--fill);
     border-radius: var(--r-inner);
-    padding: 10px 11px 11px;
+    padding: 9px 11px 10px;
     min-width: 0;
   }
-  .debt-stat-l { display: block; font-size: 11px; color: var(--quiet); margin-bottom: 4px; }
+  .debt-stat-l {
+    display: block;
+    font-size: 11px;
+    color: var(--quiet);
+    line-height: 1.5;
+    white-space: nowrap;
+  }
   .debt-stat-v {
     display: block;
-    font-size: 15px;
+    margin-top: 3px;
+    font-size: clamp(12px, 3.5vw, 14px);
     font-weight: 700;
-    line-height: 1.35;
+    line-height: 1.45;
     letter-spacing: -0.01em;
-    word-break: break-word;
+    white-space: nowrap;
   }
-  .debt-stat-v .unit,
-  .debt-person-amt .unit,
-  .debt-item-amt .unit { font-size: 10.5px; font-weight: 500; color: var(--quiet); }
-  .debt-stat-s { display: block; margin-top: 4px; font-size: 10.5px; color: var(--quiet); line-height: 1.7; }
-  .debt-stat-lent .debt-stat-v { color: var(--green); }
-  .debt-stat-borrowed .debt-stat-v { color: var(--red); }
-  .debt-stat-net .debt-stat-v.up { color: var(--green); }
-  .debt-stat-net .debt-stat-v.down { color: var(--red); }
-  .debt-hero-foot {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid var(--fill);
+  .debt-stat-v .unit { font-size: 10.5px; font-weight: 500; color: var(--quiet); }
+
+  /* Circular gauge rings */
+  .debt-ring-box { position: relative; flex: none; display: flex; align-items: center; justify-content: center; }
+  .debt-ring-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .debt-ring-track { stroke: var(--fill); }
+  @media (prefers-color-scheme: dark) {
+    .debt-ring-track { stroke: rgba(255, 255, 255, 0.12); }
   }
-  .debt-ring-box { position: relative; width: 72px; height: 72px; flex: none; }
-  .debt-ring-svg { width: 72px; height: 72px; display: block; }
-  .debt-ring-fill { animation: debtRingIn 900ms cubic-bezier(.22, 1, .36, 1) both; }
-  @keyframes debtRingIn { from { stroke-dashoffset: var(--ring-len, 0); } to { stroke-dashoffset: 0; } }
+  .debt-ring-fill { animation: debtRingIn 900ms cubic-bezier(.22, 1, .36, 1); }
+  @keyframes debtRingIn { from { stroke-dashoffset: var(--ring-len, 0); } }
+  .debt-ring-fill.lent { filter: drop-shadow(0 2px 5px rgba(63, 209, 150, .32)); }
+  .debt-ring-fill.borrowed { filter: drop-shadow(0 2px 5px rgba(255, 138, 147, .32)); }
+  .debt-ring-stop-a.lent { stop-color: var(--debt-lent); }
+  .debt-ring-stop-b.lent { stop-color: var(--debt-lent-hi); }
+  .debt-ring-stop-a.borrowed { stop-color: var(--debt-borrowed); }
+  .debt-ring-stop-b.borrowed { stop-color: var(--debt-borrowed-hi); }
   .debt-ring-center {
     position: absolute;
     inset: 0;
@@ -1206,46 +1320,16 @@
     justify-content: center;
     text-align: center;
     pointer-events: none;
+    line-height: 1.1;
   }
-  .debt-ring-center strong { font-size: 16px; font-weight: 700; line-height: 1.1; }
-  .debt-ring-center span { font-size: 9.5px; color: var(--quiet); margin-top: 2px; }
-  .debt-ring-stop-a { stop-color: var(--accent); }
-  .debt-ring-stop-b { stop-color: var(--green); }
-  .debt-hero-foot-main { flex: 1; min-width: 0; font-size: 12px; color: var(--quiet); line-height: 1.85; }
-  .debt-hero-foot-main strong { color: var(--text); font-weight: 600; }
-  .debt-hero-foot-row { display: flex; flex-wrap: wrap; gap: 2px 12px; }
-  .debt-progress { display: block; height: 8px; border-radius: var(--r-pill); background: var(--fill); overflow: hidden; }
-  .debt-progress-fill {
-    display: block;
-    height: 100%;
-    border-radius: var(--r-pill);
-    background: linear-gradient(90deg, var(--green), var(--accent));
-    transition: width 420ms cubic-bezier(.22, 1, .36, 1);
-  }
-  .debt-progress-fill.borrowed { background: linear-gradient(90deg, var(--red), var(--amber)); }
-  .debts-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin: 12px 0;
-  }
-  .debt-filter { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .debt-filter .seg-thumb { width: calc((100% - 6px) / 3); }
-  .debt-filter button { width: 76px; }
-  .debt-filter[data-filter="lent"] .seg-thumb { transform: translateX(-100%); }
-  .debt-filter[data-filter="borrowed"] .seg-thumb { transform: translateX(-200%); }
-  .seg[data-dir="borrowed"] .seg-thumb { transform: translateX(-100%); }
-  .seg[data-unit="USD"] .seg-thumb { transform: translateX(-100%); }
-  .debts-add-btn {
-    min-height: 44px;
-    padding: 0 14px;
-    font-size: 13px;
-    flex: 0 0 auto;
-    gap: 5px;
-  }
-  .debts-add-btn .glyph { width: 16px; height: 16px; }
+  .debt-ring-center strong { font-weight: 700; font-size: var(--ring-fs, 16px); }
+  .debt-ring-center strong.full { font-size: calc(var(--ring-fs, 16px) - 2px); letter-spacing: -0.04em; }
+  .debt-ring-center .debt-ring-l { font-size: 9.5px; color: var(--quiet); margin-top: 2px; white-space: nowrap; }
+  .debt-ring-box.lg { --ring-fs: 17px; }
+  .debt-ring-box.sm { --ring-fs: 12px; }
+  .debt-ring-box.xs { --ring-fs: 9px; }
+
+  /* Trend chart card */
   .debts-chart-card { padding: 16px; }
   .debt-legend {
     display: flex;
@@ -1254,21 +1338,35 @@
     margin: 2px 0 6px;
     font-size: 11px;
     color: var(--quiet);
+    line-height: 1.6;
   }
-  .debt-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .debt-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
   .debt-legend .lg-line { width: 16px; height: 0; border-top: 2px solid var(--green); display: inline-block; flex: none; }
-  .debt-legend .lg-line.lent { border-top-color: var(--green); }
-  .debt-legend .lg-line.borrowed { border-top-color: var(--red); }
+  .debt-legend .lg-line.lent { border-top-color: var(--debt-lent); }
+  .debt-legend .lg-line.borrowed { border-top-color: var(--debt-borrowed); }
   .debt-legend .lg-line.repaid { border-top: 2px dashed var(--accent); }
   .debt-legend .lg-line.capacity { border-top: 2px dashed var(--amber); }
-  .debt-legend .lg-dot.pay { background: var(--green); }
-  .debt-legend .lg-dot.pay-out { background: var(--red); }
+  .debt-legend .lg-dot.pay { background: var(--debt-lent); }
+  .debt-legend .lg-dot.pay-out { background: var(--debt-borrowed); }
   .debts-chart svg { width: 100%; height: auto; display: block; overflow: visible; direction: ltr; }
   .chart-line.accent.quiet { stroke: var(--accent); stroke-width: 1.8; }
   .chart-line.up.quiet { stroke: var(--green); }
   .chart-line.down.quiet { stroke: var(--red); }
   .debt-chart-empty { padding: 18px 8px 10px; text-align: center; font-size: 13px; color: var(--quiet); line-height: 1.8; }
   .debt-chart-empty .glyph { width: 26px; height: 26px; color: var(--faint); margin: 0 auto 6px; display: block; }
+
+  /* List header + person cards */
+  .debt-section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 2px 10px; }
+  .debt-section-title { font-size: 13px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+  .debts-add-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 13px;
+    flex: 0 0 auto;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .debts-add-btn .glyph { width: 16px; height: 16px; }
   .debt-person-card {
     background: var(--card);
     border-radius: var(--r-card);
@@ -1276,12 +1374,13 @@
     margin-top: 12px;
     overflow: hidden;
   }
+  .debt-section-head + .debt-person-card { margin-top: 0; }
   .debt-person-head {
     display: flex;
     align-items: center;
     gap: 10px;
     width: 100%;
-    padding: 13px 14px 10px;
+    padding: 13px 14px;
     text-align: right;
     touch-action: pan-y;
   }
@@ -1299,31 +1398,25 @@
     font-weight: 700;
     box-shadow: var(--card-shadow);
   }
-  .debt-person-main { flex: 1; min-width: 0; }
-  .debt-person-name { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .debt-person-sub { margin-top: 2px; font-size: 11px; color: var(--quiet); line-height: 1.6; }
-  .debt-person-end { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
-  .debt-person-amt { font-size: 14px; font-weight: 700; }
-  .debt-person-amt.lent, .debt-stat-net .debt-stat-v.up { color: var(--green); }
-  .debt-person-amt.borrowed { color: var(--red); }
-  .debt-person-amt.up { color: var(--green); }
-  .debt-person-amt.down { color: var(--red); }
-  .debt-person-rem { font-size: 10.5px; color: var(--quiet); }
-  .debt-person-progress { padding: 0 14px 10px; }
-  .debt-person-progress-meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 10.5px;
-    color: var(--quiet);
-    margin-bottom: 4px;
-  }
+  .debt-person-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .debt-person-name { font-size: 15px; font-weight: 700; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .debt-person-amt { font-size: 13.5px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+  .debt-person-amt.lent { color: var(--debt-lent); }
+  .debt-person-amt.borrowed { color: var(--debt-borrowed); }
+  .debt-person-amt .unit { font-size: 10.5px; font-weight: 500; color: var(--quiet); }
+  .debt-person-sub { font-size: 11px; color: var(--quiet); line-height: 1.6; }
+  .debt-person-chev { width: 15px; height: 15px; color: var(--faint); flex: none; }
+
+  /* Debt rows */
   .debt-items { border-top: 1px solid var(--fill); }
   .debt-item { padding: 11px 14px 12px; border-bottom: 1px solid var(--fill); touch-action: pan-y; }
   .debt-item:last-child { border-bottom: 0; }
   .debt-item.is-settled .debt-item-amt { color: var(--quiet); }
   .debt-item-toggle { display: block; width: 100%; text-align: right; }
-  .debt-item-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .debt-item-top { display: flex; align-items: center; gap: 8px; }
+  .debt-item-amt { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+  .debt-item-amt .unit { font-size: 10.5px; font-weight: 500; color: var(--quiet); }
+  .debt-item-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .debt-badge {
     display: inline-flex;
     align-items: center;
@@ -1332,25 +1425,22 @@
     border-radius: var(--r-pill);
     font-size: 10.5px;
     font-weight: 600;
+    line-height: 1.6;
     white-space: nowrap;
   }
   .debt-badge .glyph { width: 11px; height: 11px; }
-  .debt-badge.lent { background: var(--green-bg); color: var(--green); }
-  .debt-badge.borrowed { background: var(--red-bg); color: var(--red); }
   .debt-badge.overdue { background: var(--amber-bg); color: var(--amber); }
   .debt-badge.settled { background: var(--fill); color: var(--quiet); }
-  .debt-item-amt { font-size: 14px; font-weight: 700; margin-right: auto; }
   .debt-item-chev { width: 18px; height: 18px; color: var(--faint); flex: none; transition: transform 240ms cubic-bezier(.22, 1, .36, 1); }
   .debt-item-chev.open { transform: rotate(180deg); }
-  .debt-item-sub { display: block; margin-top: 5px; font-size: 11.5px; color: var(--quiet); line-height: 1.8; }
+  .debt-item-sub { display: block; margin-top: 4px; font-size: 11.5px; color: var(--quiet); line-height: 1.7; }
   .debt-item-sub strong { color: var(--text); font-weight: 600; }
   .debt-alt { color: var(--faint); font-size: 10.5px; }
-  .debt-item-progress { display: block; margin-top: 7px; }
-  .debt-item-meta { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 6px; font-size: 10.5px; color: var(--quiet); line-height: 1.7; }
-  .debt-item-meta .debt-note { color: var(--faint); }
+  .debt-item-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 10.5px; color: var(--quiet); line-height: 1.7; }
+  .debt-item-meta > span { white-space: nowrap; }
+  .debt-item-meta .debt-note { color: var(--faint); white-space: normal; overflow-wrap: anywhere; flex-basis: 100%; }
   .debt-od-txt { color: var(--amber); }
-  .debt-item-pct { margin-right: auto; align-self: center; font-size: 10.5px; color: var(--quiet); white-space: nowrap; }
-  .debt-item-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .debt-item-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; }
   .debt-act {
     min-height: 44px;
     padding: 0 12px;
@@ -1359,6 +1449,7 @@
     color: var(--text);
     font-size: 12px;
     font-weight: 500;
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -1369,6 +1460,8 @@
   .debt-act.primary { background: var(--key); color: var(--on-key); }
   .debt-act.danger { background: var(--red-bg); color: var(--red); }
   .debt-act.ghost { background: transparent; color: var(--quiet); }
+
+  /* Payment history timeline */
   .debt-tl { margin-top: 8px; padding: 4px 10px 6px; background: var(--fill); border-radius: var(--r-inner); }
   .debt-tl-empty { font-size: 11.5px; color: var(--quiet); padding: 8px 2px; }
   .debt-tl .ap-tl::before { background: var(--card); }
@@ -1386,16 +1479,15 @@
     flex: none;
   }
   .debt-tl-del .glyph { width: 15px; height: 15px; }
-  .debt-section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 16px 2px 2px; }
-  .debt-section-title { font-size: 13px; font-weight: 700; color: var(--quiet); }
-  .debt-section-meta { font-size: 11px; color: var(--faint); }
+
+  /* Settled collapsible + empty states */
   .debt-settled-toggle {
     display: flex;
     align-items: center;
     gap: 6px;
     width: 100%;
     min-height: 48px;
-    padding: 12px 14px;
+    padding: 0 14px;
     background: var(--card);
     border-radius: var(--r-card);
     box-shadow: var(--card-shadow);
@@ -1405,33 +1497,37 @@
     color: var(--quiet);
     touch-action: pan-y;
   }
-  .debt-settled-toggle .glyph { width: 16px; height: 16px; transition: transform 240ms cubic-bezier(.22, 1, .36, 1); }
+  .debt-settled-toggle .glyph { width: 16px; height: 16px; flex: none; transition: transform 240ms cubic-bezier(.22, 1, .36, 1); }
   .debt-settled-toggle.open .glyph { transform: rotate(180deg); }
-  .debt-settled-toggle .count { margin-right: auto; font-size: 11px; color: var(--faint); font-weight: 500; }
-  .debt-empty { padding: 22px 8px 8px; text-align: center; }
+  .debt-settled-toggle .count { margin-right: auto; font-size: 11px; color: var(--faint); font-weight: 500; white-space: nowrap; }
+  .debt-empty { padding: 18px 8px 10px; text-align: center; }
   .debt-empty .glyph { width: 34px; height: 34px; color: var(--faint); margin: 0 auto 10px; display: block; }
-  .debt-empty p { margin: 0 auto 16px; max-width: 300px; font-size: 13.5px; color: var(--quiet); line-height: 1.8; }
+  .debt-empty p { margin: 0 auto 16px; max-width: 290px; font-size: 13.5px; color: var(--quiet); line-height: 1.9; }
+
+  /* Sheets */
   .debt-people-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .debt-people-chips:empty { display: none; }
   .debt-person-chip { min-height: 36px; padding: 0 12px; font-size: 12px; }
   .debt-dir-seg { display: grid; width: 100%; margin-bottom: 2px; }
-  .debt-dir-seg button { width: 100%; min-height: 44px; }
-  .debt-unit-seg button { min-height: 44px; }
+  .debt-dir-seg button { width: 100%; min-height: 44px; padding: 0 6px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+  .debt-dir-seg[data-dir="lent"] .seg-thumb { background: linear-gradient(135deg, var(--debt-lent-solid), #1E9E6B); }
+  .debt-dir-seg[data-dir="borrowed"] .seg-thumb { transform: translateX(-100%); background: linear-gradient(135deg, var(--debt-borrowed-solid), #D14352); }
+  .debt-dir-seg button.active { color: #FFFFFF; }
   .debt-confirm-text { margin: 0 0 16px; font-size: 13.5px; color: var(--quiet); line-height: 1.8; }
   .debt-confirm-text strong { color: var(--text); font-weight: 600; }
+
+  /* Person detail page */
   .debt-pp-head { display: flex; align-items: center; gap: 12px; }
-  .debt-pp-head .debt-avatar { width: 52px; height: 52px; font-size: 21px; }
-  .debt-pp-name { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
-  .debt-pp-sub { font-size: 11.5px; color: var(--quiet); margin-top: 2px; }
-  .debt-pp-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
-  .debt-pp-actions { display: flex; gap: 8px; margin-top: 12px; }
-  .debt-pp-actions .btn { min-height: 46px; font-size: 13px; }
+  .debt-pp-id { flex: 1; min-width: 0; }
+  .debt-pp-head .debt-avatar { width: 48px; height: 48px; font-size: 20px; }
+  .debt-pp-name { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .debt-pp-sub { font-size: 11.5px; color: var(--quiet); margin-top: 2px; line-height: 1.6; }
+  .debt-pp-top { margin-top: 14px; }
+  .debt-pp-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .debt-pp-actions .btn { min-height: 46px; font-size: 13px; white-space: nowrap; }
+  .debt-pp-actions .btn .glyph { width: 16px; height: 16px; }
   .debt-items-page .debt-item { padding-left: 2px; padding-right: 2px; }
   .debt-items-page { border-top: 0; }
-  @media (max-width: 380px) {
-    .debt-summary-grid { grid-template-columns: 1fr 1fr; }
-    .debt-stat-net { grid-column: 1 / -1; }
-  }
 
   /* ---------- Floating bottom nav ---------- */
   .bottom-nav {
@@ -2644,22 +2740,15 @@
   <section class="view" id="view-debts">
     <div class="debts-grid">
       <div class="col-main">
-        <section class="card debts-hero" id="debtsHero" data-rise style="--i:1"></section>
-        <div class="debts-toolbar" data-rise style="--i:2">
-          <div class="seg debt-filter" id="debtFilterSeg" data-filter="all" role="group" aria-label="فیلتر نوع قرض">
-            <span class="seg-thumb" aria-hidden="true"></span>
-            <button type="button" data-filter="all" class="active" aria-pressed="true">همه</button>
-            <button type="button" data-filter="lent" aria-pressed="false">طلبکاری</button>
-            <button type="button" data-filter="borrowed" aria-pressed="false">بدهکاری</button>
-          </div>
-          <button type="button" class="btn btn-primary debts-add-btn" id="btnAddDebt">
-            <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
-            <span>قرض جدید</span>
-          </button>
+        <div class="seg debt-filter" id="debtFilterSeg" data-filter="lent" role="group" aria-label="طلبکاری‌ها یا بدهکاری‌ها">
+          <span class="seg-thumb" aria-hidden="true"></span>
+          <button type="button" data-filter="lent" class="active" aria-pressed="true">طلبکاری‌ها</button>
+          <button type="button" data-filter="borrowed" aria-pressed="false">بدهکاری‌ها</button>
         </div>
+        <section class="card debts-hero" id="debtsHero" data-rise style="--i:2"></section>
         <section class="card debts-chart-card" data-rise style="--i:3">
           <div class="card-head">
-            <h2 class="card-title" id="debtsChartTitle">روند مانده در طول زمان</h2>
+            <h2 class="card-title" id="debtsChartTitle">روند طلبکاری</h2>
             <span class="card-meta" id="debtsChartMeta">تومان · تاریخ شمسی</span>
           </div>
           <div class="debt-legend" id="debtsChartLegend"></div>
@@ -3101,8 +3190,8 @@
 
     <div class="seg debt-dir-seg" id="debtDirSeg" data-dir="lent" role="group" aria-label="جهت قرض">
       <span class="seg-thumb" aria-hidden="true"></span>
-      <button type="button" data-dir="lent" class="active" aria-pressed="true">طلبکاری (قرض دادم)</button>
-      <button type="button" data-dir="borrowed" aria-pressed="false">بدهکاری (قرض گرفتم)</button>
+      <button type="button" data-dir="lent" class="active" aria-pressed="true">طلبکاری</button>
+      <button type="button" data-dir="borrowed" aria-pressed="false">بدهکاری</button>
     </div>
     <div class="field-help" id="debtDirHelp" style="margin:0 0 12px">قرض دادم؛ این مبلغ را از این شخص طلبکارم.</div>
 
@@ -3112,19 +3201,9 @@
       <div class="debt-people-chips" id="debtPeopleChips"></div>
     </div>
 
-    <div class="field-row">
-      <div class="field">
-        <label for="debtAmount">مبلغ</label>
-        <input type="text" inputmode="decimal" class="input ltr" id="debtAmount" placeholder="۰">
-      </div>
-      <div class="field">
-        <label>واحد</label>
-        <div class="seg debt-unit-seg" id="debtUnitSeg" data-unit="IRT" role="group" aria-label="واحد پول">
-          <span class="seg-thumb" aria-hidden="true"></span>
-          <button type="button" data-unit="IRT" class="active" aria-pressed="true">تومان</button>
-          <button type="button" data-unit="USD" aria-pressed="false">دلار</button>
-        </div>
-      </div>
+    <div class="field">
+      <label for="debtAmount">مبلغ (تومان)</label>
+      <input type="text" inputmode="decimal" class="input ltr" id="debtAmount" placeholder="۰">
     </div>
 
     <div class="field">
@@ -3153,7 +3232,7 @@
     </div>
 
     <div class="sheet-preview">
-      <span class="text-quiet" id="debtPreviewLabel">مبلغ ثبت‌شده</span>
+      <span class="text-quiet" id="debtPreviewLabel">مبلغ</span>
       <strong id="debtPreviewVal">—</strong>
     </div>
 
@@ -3179,7 +3258,7 @@
     <div class="tx-asset-line" id="payDebtLine"></div>
 
     <div class="field">
-      <label for="payAmount">مبلغ بازپرداخت</label>
+      <label for="payAmount">مبلغ بازپرداخت (تومان)</label>
       <input type="text" inputmode="decimal" class="input ltr" id="payAmount" placeholder="۰">
       <div class="field-help" id="payMaxHelp">—</div>
       <div class="chip-row">
@@ -4159,6 +4238,31 @@
     return d;
   }
 
+  // Rounded curve without overshoot: cubic control points are clamped to the
+  // segment's own box so unevenly spaced dates never loop or leave the chart.
+  function smoothPathClamped(pts) {
+    if (!pts.length) return "";
+    let d = "M" + pts[0][0].toFixed(2) + "," + pts[0][1].toFixed(2);
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = i > 0 ? pts[i - 1] : pts[i];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = i + 2 < pts.length ? pts[i + 2] : p2;
+      const loX = Math.min(p1[0], p2[0]), hiX = Math.max(p1[0], p2[0]);
+      const loY = Math.min(p1[1], p2[1]), hiY = Math.max(p1[1], p2[1]);
+      let c1x = p1[0] + (p2[0] - p0[0]) / 6;
+      let c1y = p1[1] + (p2[1] - p0[1]) / 6;
+      let c2x = p2[0] - (p3[0] - p1[0]) / 6;
+      let c2y = p2[1] - (p3[1] - p1[1]) / 6;
+      c1x = Math.max(loX, Math.min(hiX, c1x));
+      c2x = Math.max(loX, Math.min(hiX, c2x));
+      c1y = Math.max(loY, Math.min(hiY, c1y));
+      c2y = Math.max(loY, Math.min(hiY, c2y));
+      d += " C" + c1x.toFixed(2) + "," + c1y.toFixed(2) + " " + c2x.toFixed(2) + "," + c2y.toFixed(2) + " " + p2[0].toFixed(2) + "," + p2[1].toFixed(2);
+    }
+    return d;
+  }
+
   function chartEscape(s) {
     return String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
   }
@@ -4227,7 +4331,7 @@
           pts: downsamplePoints(pts, 150),
           kind: (def.kind === "up" || def.kind === "down" || def.kind === "quiet") ? def.kind : "accent",
           area: def.area !== false && !def.dash,
-          smooth: def.smooth !== false,
+          smooth: def.smooth === "clamped" ? "clamped" : (def.smooth !== false),
           dash: !!def.dash
         });
       }
@@ -4271,7 +4375,7 @@
       if (!xy.length) continue;
       let lineD = "";
       if (sr.smooth) {
-        lineD = smoothPath(xy);
+        lineD = sr.smooth === "clamped" ? smoothPathClamped(xy) : smoothPath(xy);
       } else {
         lineD = "M" + f1(xy[0][0]) + "," + f1(xy[0][1]);
         for (let k = 1; k < xy.length; k++) lineD += " L" + f1(xy[k][0]) + "," + f1(xy[k][1]);
@@ -4484,15 +4588,15 @@
     txEditId: null,
     txType: "buy",
     debts: [],
-    debtFilter: "all",
+    debtFilter: loadDebtFilterPref(),
     debtSettledOpen: false,
     expandedDebtId: null,
     debtEditingId: null,
     debtDir: "lent",
-    debtUnit: "IRT",
     payDebtId: null,
     debtConfirm: null,
     personPageName: null,
+    personPageDir: null,
     ppPushed: false,
     refreshing: false,
     shown: { cur: null, main: 0, alt: 0 },
@@ -4612,6 +4716,8 @@
     state.holdings = holdings;
     state.snapshots = snapshots;
     state.debts = loadDebtsStore().debts;
+    // v16: convert legacy USD debts once, if a USD rate is already available.
+    migrateUsdDebtsToIrt();
   }
 
   function indexRates(data) {
@@ -4622,6 +4728,8 @@
     for (const it of data.items) {
       state.ratesMap[it.id] = it;
     }
+    // v16: retry legacy USD -> Toman debt conversion now that the rate is known.
+    migrateUsdDebtsToIrt();
   }
 
   function computeHoldingValue(h) {
@@ -5808,12 +5916,33 @@
   }
 
   // ---------- Debts & loans (طلب و بدهی) ----------
+  // v16: the tab is split into two completely independent views — طلبکاری‌ها (lent)
+  // and بدهکاری‌ها (borrowed). Nothing is ever subtracted or summed across the two
+  // sides, and every amount is Toman-only (no dollar display anywhere).
   const DEBTS_KEY = "darayi:debts:v1";
+  const DEBT_FILTER_PREF_KEY = "pref:debtFilter";
 
   function roundMoney(n) {
     const v = Number(n);
     if (!Number.isFinite(v)) return 0;
     return Math.round(v * 100) / 100;
+  }
+
+  // Only two views exist: "lent" (default) and "borrowed". Any legacy/unknown
+  // value (including the old "all") resolves to "lent".
+  function sanitizeDebtFilter(v) {
+    return v === "borrowed" ? "borrowed" : "lent";
+  }
+
+  function loadDebtFilterPref() {
+    let raw = null;
+    try { raw = localStorage.getItem(DEBT_FILTER_PREF_KEY); } catch (e) {}
+    const f = sanitizeDebtFilter(raw);
+    // Migrate a persisted legacy "all" (or anything else) to "lent" once.
+    if (raw && raw !== f) {
+      try { localStorage.setItem(DEBT_FILTER_PREF_KEY, f); } catch (e) {}
+    }
+    return f;
   }
 
   function normalizeDebtsStore(obj) {
@@ -5826,6 +5955,8 @@
       if (!person) continue;
       const amount = roundMoney(Math.abs(Number(d.amount) || 0));
       if (!(amount > 0)) continue;
+      // "USD" is only kept here so a legacy v15 record can be converted once by
+      // migrateUsdDebtsToIrt(); every saved record is stored as IRT.
       const unit = d.unit === "USD" ? "USD" : "IRT";
       const dir = d.dir === "borrowed" ? "borrowed" : "lent";
       const payments = [];
@@ -5866,6 +5997,49 @@
     return normalizeDebtsStore(obj);
   }
 
+  function persistDebtsStore(debts) {
+    const clean = normalizeDebtsStore({ debts: Array.isArray(debts) ? debts : [] });
+    state.debts = clean.debts;
+    try { localStorage.setItem(DEBTS_KEY, JSON.stringify(clean)); } catch (e) {}
+    return clean.debts;
+  }
+
+  // USD rate is used ONLY for the one-time legacy migration below. The debts
+  // views themselves never read, show or depend on the dollar rate.
+  function debtUsdIrt() {
+    const a = state.ratesData && Number(state.ratesData.usd_irt);
+    if (Number.isFinite(a) && a > 0) return a;
+    const r = state.ratesMap && state.ratesMap.usd && Number(state.ratesMap.usd.price_irt);
+    return Number.isFinite(r) && r > 0 ? r : 0;
+  }
+
+  // Legacy data migration (v15 -> v16): debts stored with unit "USD" are
+  // converted once to Toman at the current USD/IRT rate and written back to
+  // localStorage (payments included). Idempotent: only unit === "USD" records
+  // are touched. If no rate is cached yet nothing changes and the conversion is
+  // retried on the next load / rate refresh.
+  function migrateUsdDebtsToIrt() {
+    const list = Array.isArray(state.debts) ? state.debts : [];
+    if (!list.some(d => d && d.unit === "USD")) return false;
+    const fx = debtUsdIrt();
+    if (!(fx > 0)) return false;
+    const nowIso = new Date().toISOString();
+    const converted = list.map(d => {
+      if (!d || d.unit !== "USD") return d;
+      const payments = (Array.isArray(d.payments) ? d.payments : []).map(p => Object.assign({}, p, {
+        amount: roundMoney(Math.max(0, (Number(p && p.amount) || 0) * fx))
+      }));
+      return Object.assign({}, d, {
+        unit: "IRT",
+        amount: roundMoney(Math.max(0, (Number(d.amount) || 0) * fx)),
+        payments: payments,
+        updatedAt: nowIso
+      });
+    });
+    persistDebtsStore(converted);
+    return true;
+  }
+
   function debtPaid(d) {
     let sum = 0;
     const list = d && Array.isArray(d.payments) ? d.payments : [];
@@ -5900,91 +6074,57 @@
     return n !== null && n > 0 ? n : 0;
   }
 
-  function debtUsdIrt() {
-    const a = state.ratesData && Number(state.ratesData.usd_irt);
-    if (Number.isFinite(a) && a > 0) return a;
-    const r = state.ratesMap && state.ratesMap.usd && Number(state.ratesMap.usd.price_irt);
-    return Number.isFinite(r) && r > 0 ? r : 0;
-  }
-
   function debtMask() {
     return state.privacy ? " privacy-mask" : "";
   }
 
   function saveDebts(debts) {
-    const clean = normalizeDebtsStore({ debts: Array.isArray(debts) ? debts : [] });
-    state.debts = clean.debts;
-    try { localStorage.setItem(DEBTS_KEY, JSON.stringify(clean)); } catch (e) {}
+    persistDebtsStore(debts);
     renderDebts();
     if (state.personPageName) renderPersonPage(true);
     renderExportLink();
   }
 
-  function calcDebtBucket(list, usdIrt, today) {
-    const fx = Number(usdIrt) > 0 ? Number(usdIrt) : 0;
+  // Per-side bucket: computed from the given list only. No cross-side net ever.
+  function calcDebtBucket(list, today) {
     const t = isValidYmd(today) ? today : todayKey();
-    let totalIrt = 0, paidIrt = 0, remIrt = 0;
-    const byUnit = { IRT: { total: 0, paid: 0, rem: 0 }, USD: { total: 0, paid: 0, rem: 0 } };
+    let total = 0, paid = 0, rem = 0;
     let openCount = 0, settledCount = 0, overdueCount = 0;
     for (const d of (Array.isArray(list) ? list : [])) {
       if (!d) continue;
-      const unit = d.unit === "USD" ? "USD" : "IRT";
-      const u = byUnit[unit];
       const amt = Number(d.amount) || 0;
       const pd = debtPaid(d);
       const rm = debtRemaining(d);
-      u.total = roundMoney(u.total + amt);
-      u.paid = roundMoney(u.paid + pd);
-      u.rem = roundMoney(u.rem + rm);
-      const f = unit === "USD" ? fx : 1;
-      totalIrt += amt * f;
-      paidIrt += pd * f;
-      remIrt += rm * f;
+      total += amt;
+      paid += pd;
+      rem += rm;
       if (debtIsSettled(d)) settledCount++;
       else {
         openCount++;
         if (debtIsOverdue(d, t)) overdueCount++;
       }
     }
-    totalIrt = roundMoney(totalIrt);
-    paidIrt = roundMoney(paidIrt);
-    remIrt = roundMoney(remIrt);
+    total = roundMoney(total);
+    paid = roundMoney(paid);
+    rem = roundMoney(rem);
     return {
-      totalIrt: totalIrt,
-      paidIrt: paidIrt,
-      remIrt: remIrt,
-      ratio: totalIrt > 0 ? Math.min(1, paidIrt / totalIrt) : 0,
-      byUnit: byUnit,
+      totalIrt: total,
+      paidIrt: paid,
+      remIrt: rem,
+      ratio: total > 0 ? Math.min(1, paid / total) : 0,
       openCount: openCount,
       settledCount: settledCount,
-      overdueCount: overdueCount,
-      hasUsdWithoutRate: fx <= 0 && byUnit.USD.total > 0
+      overdueCount: overdueCount
     };
   }
 
-  function calcDebtTotals(debts, usdIrt, today) {
-    const list = Array.isArray(debts) ? debts : [];
-    const lent = calcDebtBucket(list.filter(d => d && d.dir !== "borrowed"), usdIrt, today);
-    const borrowed = calcDebtBucket(list.filter(d => d && d.dir === "borrowed"), usdIrt, today);
-    const all = calcDebtBucket(list, usdIrt, today);
-    const people = {};
-    let peopleCount = 0;
-    for (const d of list) {
-      if (d && !people[d.person]) { people[d.person] = 1; peopleCount++; }
+  function debtPeopleCount(list) {
+    const seen = {};
+    let n = 0;
+    for (const d of (Array.isArray(list) ? list : [])) {
+      if (d && d.person && !seen[d.person]) { seen[d.person] = 1; n++; }
     }
-    return {
-      lent: lent,
-      borrowed: borrowed,
-      all: all,
-      netRemIrt: roundMoney(lent.remIrt - borrowed.remIrt),
-      peopleCount: peopleCount,
-      openCount: all.openCount,
-      settledCount: all.settledCount,
-      overdueCount: all.overdueCount,
-      paidRatio: all.ratio,
-      usdIrt: Number(usdIrt) > 0 ? Number(usdIrt) : 0,
-      hasUsdWithoutRate: all.hasUsdWithoutRate
-    };
+    return n;
   }
 
   function compareDebts(a, b) {
@@ -6005,11 +6145,12 @@
 
   function groupDebts(debts, filter, today) {
     const t = isValidYmd(today) ? today : todayKey();
+    const f = sanitizeDebtFilter(filter);
     const map = {};
     const order = [];
     for (const d of (Array.isArray(debts) ? debts : [])) {
       if (!d) continue;
-      if (filter !== "all" && d.dir !== filter) continue;
+      if ((d.dir === "borrowed" ? "borrowed" : "lent") !== f) continue;
       if (!map[d.person]) { map[d.person] = { person: d.person, debts: [] }; order.push(d.person); }
       map[d.person].debts.push(d);
     }
@@ -6042,24 +6183,24 @@
     return groups;
   }
 
-  function buildDebtFlowSeries(debts, dirFilter, usdIrt, today) {
-    const fx = Number(usdIrt) > 0 ? Number(usdIrt) : 0;
+  // Flow series for ONE side only (all amounts are Toman).
+  function buildDebtFlowSeries(debts, dirFilter, today) {
+    const f = sanitizeDebtFilter(dirFilter);
     const t = isValidYmd(today) ? today : todayKey();
     const byDate = {};
     let total = 0;
     let any = false;
     for (const d of (Array.isArray(debts) ? debts : [])) {
       if (!d) continue;
-      if (dirFilter !== "all" && d.dir !== dirFilter) continue;
-      const f = d.unit === "USD" ? fx : 1;
-      const amt = (Number(d.amount) || 0) * f;
+      if ((d.dir === "borrowed" ? "borrowed" : "lent") !== f) continue;
+      const amt = Number(d.amount) || 0;
       if (!(amt > 0) || !isValidYmd(d.date)) continue;
       any = true;
       total += amt;
       if (!byDate[d.date]) byDate[d.date] = { delta: 0, repaid: 0 };
       byDate[d.date].delta += amt;
       for (const p of (Array.isArray(d.payments) ? d.payments : [])) {
-        const pv = (Number(p && p.amount) || 0) * f;
+        const pv = Number(p && p.amount) || 0;
         if (!(pv > 0) || !isValidYmd(p && p.date)) continue;
         if (!byDate[p.date]) byDate[p.date] = { delta: 0, repaid: 0 };
         byDate[p.date].delta -= pv;
@@ -6095,62 +6236,62 @@
     return { outstanding: outstanding, repaid: repaid, total: roundMoney(total) };
   }
 
-  function debtChartHtml(debts, filter, usdIrt, today) {
-    const f = filter === "lent" || filter === "borrowed" ? filter : "all";
+  // Single-side chart: the outstanding line, the dashed cumulative repaid line,
+  // the total capacity reference line and repayment markers — never both sides.
+  // Lines are drawn smooth (rounded caps/joins) for a softer modern look.
+  function debtChartHtml(debts, filter, today) {
+    const f = sanitizeDebtFilter(filter);
     const t = isValidYmd(today) ? today : todayKey();
-    const series = [];
-    let refLine = null;
-    let markers = null;
-    if (f === "all") {
-      const l = buildDebtFlowSeries(debts, "lent", usdIrt, t);
-      const b = buildDebtFlowSeries(debts, "borrowed", usdIrt, t);
-      if (l) series.push({ points: l.outstanding, kind: "up", area: true, smooth: false });
-      if (b) series.push({ points: b.outstanding, kind: "down", area: true, smooth: false });
-    } else {
-      const s = buildDebtFlowSeries(debts, f, usdIrt, t);
-      if (s) {
-        series.push({ points: s.outstanding, kind: f === "lent" ? "up" : "down", area: true, smooth: false });
-        series.push({ points: s.repaid, kind: "accent", area: false, dash: true, smooth: false });
-        if (s.total > 0) {
-          refLine = { value: s.total, label: (f === "lent" ? "کل قرض‌داده‌شده: " : "کل قرض‌گرفته‌شده: ") + chartFmtCompact(s.total) + " ت" };
-        }
-        markers = [];
-        for (const d of (Array.isArray(debts) ? debts : [])) {
-          if (!d || d.dir !== f) continue;
-          for (const p of (Array.isArray(d.payments) ? d.payments : [])) {
-            if (isValidYmd(p && p.date)) markers.push({ date: p.date, type: f === "lent" ? "buy" : "sell" });
-          }
-        }
-        if (!markers.length) markers = null;
+    const s = buildDebtFlowSeries(debts, f, t);
+    if (!s) return "";
+    const series = [
+      { points: s.outstanding, kind: f === "lent" ? "up" : "down", area: true, smooth: "clamped" },
+      { points: s.repaid, kind: "accent", area: false, dash: true, smooth: "clamped" }
+    ];
+    // Capacity line carries no text label: its value is already shown once in
+    // the side summary (deduplicate), and the legend explains the amber line.
+    const refLine = s.total > 0 ? { value: s.total } : null;
+    let markers = [];
+    for (const d of (Array.isArray(debts) ? debts : [])) {
+      if (!d || (d.dir === "borrowed" ? "borrowed" : "lent") !== f) continue;
+      for (const p of (Array.isArray(d.payments) ? d.payments : [])) {
+        if (isValidYmd(p && p.date)) markers.push({ date: p.date, type: f === "lent" ? "buy" : "sell" });
       }
     }
-    if (!series.length) return "";
+    if (!markers.length) markers = null;
     return assetLineChart({ id: "debts-" + f, height: 212, series: series, refLine: refLine, markers: markers, privacy: state.privacy });
   }
 
-  function debtRingSvg(ratio, size, uid) {
-    const s = size || 72;
-    const stroke = 8;
+  function debtRingSvg(ratio, size, uid, kind) {
+    const s = Number(size) > 0 ? Number(size) : 72;
+    const k = kind === "borrowed" ? "borrowed" : "lent";
+    const stroke = s <= 40 ? 4.5 : (s <= 56 ? 5.5 : 8);
     const r = (s - stroke - 2) / 2;
     const cx = s / 2, cy = s / 2;
     const c = 2 * Math.PI * r;
     const pct = Math.max(0, Math.min(1, Number(ratio) || 0));
     const len = c * pct;
-    const gid = "debtRingGrad" + (uid ? String(uid).replace(/[^a-zA-Z0-9_-]/g, "") : "");
+    const safeUid = String(uid === undefined || uid === null ? "0" : uid).replace(/[^a-zA-Z0-9_-]/g, "") || "0";
+    const gid = "drg-" + safeUid;
     const fill = len > 0.5
-      ? `<circle class="debt-ring-fill" cx="${cx}" cy="${cy}" r="${r.toFixed(2)}" fill="none" stroke="url(#${gid})" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${len.toFixed(2)} ${(c - len).toFixed(2)}" stroke-dashoffset="0" transform="rotate(-90 ${cx} ${cy})" style="--ring-len:${len.toFixed(2)}"></circle>`
+      ? `<circle class="debt-ring-fill ${k}" cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${r.toFixed(2)}" fill="none" stroke="url(#${gid})" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${len.toFixed(2)} ${(c - len).toFixed(2)}" stroke-dashoffset="0" transform="rotate(-90 ${cx.toFixed(2)} ${cy.toFixed(2)})" style="--ring-len:${len.toFixed(2)}"></circle>`
       : "";
-    return `<svg class="debt-ring-svg" viewBox="0 0 ${s} ${s}" aria-hidden="true">` +
-      `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">` +
-      `<stop offset="0%" class="debt-ring-stop-a"></stop><stop offset="100%" class="debt-ring-stop-b"></stop>` +
+    return `<svg class="debt-ring-svg ${k}" viewBox="0 0 ${s} ${s}" aria-hidden="true">` +
+      `<defs><linearGradient id="${gid}" x1="0" y1="1" x2="1" y2="0">` +
+      `<stop offset="0%" class="debt-ring-stop-a ${k}"></stop><stop offset="100%" class="debt-ring-stop-b ${k}"></stop>` +
       `</linearGradient></defs>` +
-      `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(2)}" fill="none" stroke="var(--fill)" stroke-width="${stroke}"></circle>` +
+      `<circle class="debt-ring-track" cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${r.toFixed(2)}" fill="none" stroke-width="${stroke}"></circle>` +
       fill + `</svg>`;
   }
 
-  function debtProgressBarHtml(ratio, kind) {
-    const pct = Math.round(Math.max(0, Math.min(1, Number(ratio) || 0)) * 100);
-    return `<span class="debt-progress" role="img" aria-label="${toFa(pct)}٪ بازپرداخت‌شده"><span class="debt-progress-fill${kind === "borrowed" ? " borrowed" : ""}" style="width:${pct}%"></span></span>`;
+  // Ring + centered single percent value (the one place a percentage is shown).
+  function debtRingHtml(ratio, size, uid, kind, label, cls) {
+    const r = Math.max(0, Math.min(1, Number(ratio) || 0));
+    const pct = Math.round(r * 100);
+    return `<span class="debt-ring-box${cls ? " " + cls : ""}" style="width:${size}px;height:${size}px">` +
+      debtRingSvg(r, size, uid, kind) +
+      `<span class="debt-ring-center"><strong class="num${pct >= 100 ? " full" : ""}">${toFa(pct)}٪</strong>` +
+      (label ? `<span class="debt-ring-l">${label}</span>` : "") + `</span></span>`;
   }
 
   function avatarHue(name) {
@@ -6166,104 +6307,84 @@
     return `<span class="debt-avatar" style="background:linear-gradient(135deg,hsl(${hue} 62% 52%),hsl(${(hue + 42) % 360} 64% 40%))" aria-hidden="true">${escapeHtml(initial)}</span>`;
   }
 
-  function fmtDebtUnit(amount, unit, mask) {
-    if (unit === "USD") return `<span class="num${mask}">${fmtUsd(amount)}</span>`;
-    return `<span class="num${mask}">${fmtIrtFull(amount)}</span>`;
+  function debtLegendHtml(filter) {
+    const f = sanitizeDebtFilter(filter);
+    if (f === "lent") {
+      return `<span><i class="lg-line lent"></i>مانده طلبکاری</span><span><i class="lg-line repaid"></i>دریافت تجمعی</span><span><i class="lg-line capacity"></i>کل قرض‌داده‌شده</span><span><i class="lg-dot pay"></i>دریافت بازپرداخت</span>`;
+    }
+    return `<span><i class="lg-line borrowed"></i>مانده بدهکاری</span><span><i class="lg-line repaid"></i>پرداخت تجمعی</span><span><i class="lg-line capacity"></i>کل قرض‌گرفته‌شده</span><span><i class="lg-dot pay-out"></i>پرداخت قسط</span>`;
   }
 
-  function renderDebtsHero(debts, usdIrt, today) {
+  function debtMetaParts(list, bucket, opts) {
+    const parts = [];
+    if (!(opts && opts.skipPeople)) parts.push(`${toFa(debtPeopleCount(list))} نفر`);
+    if (bucket.openCount > 0) parts.push(`${toFa(bucket.openCount)} قرض باز`);
+    else if (bucket.settledCount > 0) parts.push("همه تسویه‌شده");
+    if (bucket.overdueCount > 0) parts.push(`${toFa(bucket.overdueCount)} سررسید گذشته`);
+    return parts;
+  }
+
+  // Side summary card: ONLY the selected side's numbers.
+  function renderDebtsHero(debts, filter, today) {
     const el = $("debtsHero");
-    const t = calcDebtTotals(debts, usdIrt, today);
+    const dir = sanitizeDebtFilter(filter);
+    const isLent = dir === "lent";
+    const list = (Array.isArray(debts) ? debts : []).filter(d => d && (d.dir === "borrowed" ? "borrowed" : "lent") === dir);
+    const b = calcDebtBucket(list, today);
     const mask = debtMask();
-    const fx = t.usdIrt;
-    const metaTxt = `${toFa(t.peopleCount)} نفر · ${toFa(t.openCount)} قرض باز` + (t.overdueCount > 0 ? ` · ${toFa(t.overdueCount)} سررسید گذشته` : "");
-    const netCls = t.netRemIrt >= 0 ? "up" : "down";
-    const netSign = t.netRemIrt < 0 ? "-" : "";
-    const ringPct = Math.round(t.paidRatio * 100);
-    let usdLine = "";
-    if (fx > 0) {
-      usdLine = `<div class="debt-hero-foot-row">` +
-        `<span>طلبکاری <span class="num${mask}">${fmtUsd(t.lent.remIrt / fx)}</span></span>` +
-        `<span>بدهکاری <span class="num${mask}">${fmtUsd(t.borrowed.remIrt / fx)}</span></span>` +
-        `</div>`;
-    } else if (t.hasUsdWithoutRate) {
-      usdLine = `<div class="debt-hero-foot-row"><span>نرخ دلار در دسترس نیست؛ قرض‌های دلاری در جمع تومانی نیامده‌اند.</span></div>`;
-    }
-    el.innerHTML = `<div class="card-head">
-        <h2 class="card-title">خلاصه طلب و بدهی</h2>
-        <span class="card-meta">${metaTxt}</span>
+    const metaParts = list.length ? debtMetaParts(list, b) : ["هنوز قرضی ثبت نشده"];
+    const title = isLent ? "طلبکاری — قرض‌هایی که دادم" : "بدهکاری — قرض‌هایی که گرفتم";
+    const totalLabel = isLent ? "کل قرض‌داده‌شده" : "کل قرض‌گرفته‌شده";
+    const paidLabel = isLent ? "دریافت‌شده" : "پرداخت‌شده";
+    const ring = debtRingHtml(b.ratio, 84, "hero-" + dir, dir, "بازپرداخت", "lg");
+    el.innerHTML = `<div class="debt-hero-head">
+        <h2 class="debt-hero-title ${dir}"><span class="debt-side-dot" aria-hidden="true"></span>${title}</h2>
+        <div class="debt-hero-meta">${metaParts.map(p => `<span>${p}</span>`).join("")}</div>
       </div>
-      <div class="debt-summary-grid">
-        <div class="debt-stat debt-stat-lent">
-          <span class="debt-stat-l">طلبکاری (مانده)</span>
-          <span class="debt-stat-v"><span class="num${mask}">${fmtIrtFull(t.lent.remIrt)}</span> <span class="unit">تومان</span></span>
-          <span class="debt-stat-s">کل <span class="num${mask}">${fmtIrtFull(t.lent.totalIrt)}</span> · دریافت‌شده <span class="num${mask}">${fmtIrtFull(t.lent.paidIrt)}</span></span>
+      <div class="debt-hero-top">
+        <div class="debt-hero-main">
+          <span class="debt-hero-l">مانده</span>
+          <span class="debt-hero-amt ${dir}"><span class="num${mask}">${fmtIrtFull(b.remIrt)}</span> <span class="unit">تومان</span></span>
         </div>
-        <div class="debt-stat debt-stat-borrowed">
-          <span class="debt-stat-l">بدهکاری (مانده)</span>
-          <span class="debt-stat-v"><span class="num${mask}">${fmtIrtFull(t.borrowed.remIrt)}</span> <span class="unit">تومان</span></span>
-          <span class="debt-stat-s">کل <span class="num${mask}">${fmtIrtFull(t.borrowed.totalIrt)}</span> · پرداخت‌شده <span class="num${mask}">${fmtIrtFull(t.borrowed.paidIrt)}</span></span>
-        </div>
-        <div class="debt-stat debt-stat-net">
-          <span class="debt-stat-l">خالص (طلب − بدهی)</span>
-          <span class="debt-stat-v ${netCls}"><span class="num${mask}">${netSign}${fmtIrtFull(Math.abs(t.netRemIrt))}</span> <span class="unit">تومان</span></span>
-          <span class="debt-stat-s">${t.netRemIrt >= 0 ? "در مجموع طلبکارید" : "در مجموع بدهکارید"}</span>
-        </div>
+        ${ring}
       </div>
-      <div class="debt-hero-foot">
-        <div class="debt-ring-box">
-          ${debtRingSvg(t.paidRatio)}
-          <div class="debt-ring-center"><strong class="num">${toFa(ringPct)}٪</strong><span>بازپرداخت</span></div>
+      <div class="debt-hero-stats">
+        <div class="debt-stat">
+          <span class="debt-stat-l">${totalLabel}</span>
+          <span class="debt-stat-v"><span class="num${mask}">${fmtIrtFull(b.totalIrt)}</span> <span class="unit">تومان</span></span>
         </div>
-        <div class="debt-hero-foot-main">
-          <div><strong>${toFa(ringPct)}٪</strong> از کل قرض‌ها بازپرداخت شده · کل <strong><span class="num${mask}">${fmtIrtFull(t.all.totalIrt)}</span> تومان</strong></div>
-          <div>بازپرداخت‌شده <span class="num${mask}">${fmtIrtFull(t.all.paidIrt)}</span> · مانده <span class="num${mask}">${fmtIrtFull(t.all.remIrt)}</span></div>
-          ${usdLine}
+        <div class="debt-stat">
+          <span class="debt-stat-l">${paidLabel}</span>
+          <span class="debt-stat-v"><span class="num${mask}">${fmtIrtFull(b.paidIrt)}</span> <span class="unit">تومان</span></span>
         </div>
       </div>`;
   }
 
-  function renderDebtsChart(debts, filter, usdIrt, today) {
+  function renderDebtsChart(debts, filter, today) {
     const area = $("debtsChartArea");
     const legend = $("debtsChartLegend");
     const titleEl = $("debtsChartTitle");
     const metaEl = $("debtsChartMeta");
     const noteEl = $("debtsChartNote");
-    const f = filter === "lent" || filter === "borrowed" ? filter : "all";
-    const titles = { all: "روند مانده طلب و بدهی", lent: "روند طلبکاری", borrowed: "روند بدهکاری" };
-    titleEl.textContent = titles[f];
+    const f = sanitizeDebtFilter(filter);
+    const isLent = f === "lent";
+    titleEl.textContent = isLent ? "روند طلبکاری" : "روند بدهکاری";
     metaEl.textContent = "تومان · تاریخ شمسی";
     const list = Array.isArray(debts) ? debts : [];
-    const hasAny = list.length > 0;
-    let hasUsd = false;
-    for (const d of list) if (d && d.unit === "USD") hasUsd = true;
-    const rateMissing = hasUsd && !(Number(usdIrt) > 0);
-    const html = debtChartHtml(list, f, usdIrt, today);
-    let lg = "";
-    if (f === "all") {
-      lg = `<span><i class="lg-line lent"></i>مانده طلبکاری</span><span><i class="lg-line borrowed"></i>مانده بدهکاری</span>`;
-    } else if (f === "lent") {
-      lg = `<span><i class="lg-line lent"></i>مانده طلبکاری</span><span><i class="lg-line repaid"></i>دریافت تجمعی</span><span><i class="lg-line capacity"></i>کل قرض‌داده‌شده</span><span><i class="lg-dot pay"></i>دریافت بازپرداخت</span>`;
-    } else {
-      lg = `<span><i class="lg-line borrowed"></i>مانده بدهکاری</span><span><i class="lg-line repaid"></i>پرداخت تجمعی</span><span><i class="lg-line capacity"></i>کل قرض‌گرفته‌شده</span><span><i class="lg-dot pay-out"></i>پرداخت قسط</span>`;
-    }
-    legend.innerHTML = hasAny ? lg : "";
-    const hasFiltered = f === "all" ? hasAny : list.some(d => d && d.dir === f);
-    if (!hasAny || !html) {
-      const msg = !hasAny
-        ? "با ثبت اولین قرض، نمودار روند مانده و بازپرداخت اینجا نمایش داده می‌شود."
-        : (!hasFiltered
-          ? "در این بخش قرضی برای نمایش نمودار نیست."
-          : (rateMissing ? "نرخ دلار در دسترس نیست؛ برای نمودار قرض‌های دلاری باید نرخ دلار دریافت شود." : "برای نمایش نمودار، تاریخ قرض یا بازپرداخت معتبر ثبت کنید."));
+    const sideList = list.filter(d => d && (d.dir === "borrowed" ? "borrowed" : "lent") === f);
+    const html = debtChartHtml(list, f, today);
+    legend.innerHTML = html ? debtLegendHtml(f) : "";
+    if (!html) {
+      const msg = !sideList.length
+        ? (isLent ? "نمودار روند طلبکاری بعد از ثبت اولین قرض این بخش نمایش داده می‌شود." : "نمودار روند بدهکاری بعد از ثبت اولین قرض این بخش نمایش داده می‌شود.")
+        : "برای نمایش نمودار، تاریخ قرض یا بازپرداخت معتبر ثبت کنید.";
       area.innerHTML = `<div class="debt-chart-empty"><svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg><div>${msg}</div></div>`;
       noteEl.textContent = "";
       return;
     }
-    let note = "";
-    if (f === "all") note = "خط سبز مانده طلبکاری و خط قرمز مانده بدهکاری است؛ محور افقی زمان شمسی و محور عمودی مبلغ به تومان است.";
-    else if (f === "lent") note = "خط سبز با تاریخ قرض بالا می‌رود و با دریافت بازپرداخت‌ها پایین می‌آید؛ خط‌چین آبی مجموع دریافت‌ها و خط نارنجی کل مبلغ قرض‌داده‌شده است.";
-    else note = "خط قرمز با تاریخ قرض بالا می‌رود و با پرداخت‌ها پایین می‌آید؛ خط‌چین آبی مجموع پرداخت‌ها و خط نارنجی کل مبلغ قرض‌گرفته‌شده است.";
-    if (rateMissing) note += " نرخ دلار در دسترس نیست؛ قرض‌های دلاری در نمودار و جمع تومانی لحاظ نشده‌اند.";
+    const note = isLent
+      ? "با ثبت قرض، مانده بالا و با دریافت بازپرداخت‌ها پایین می‌آید."
+      : "با ثبت قرض، مانده بالا و با پرداخت‌ها پایین می‌آید.";
     area.innerHTML = html;
     noteEl.textContent = note;
   }
@@ -6281,12 +6402,8 @@
     const isLent = d.dir !== "borrowed";
     const rows = runs.slice().reverse().map(r => {
       const p = r.p;
-      const amtHtml = d.unit === "USD"
-        ? `<span class="num${mask}">${fmtUsd(p.amount)}</span>`
-        : `<span class="num${mask}">${fmtIrtFull(p.amount)}</span> ت`;
-      const remHtml = d.unit === "USD"
-        ? `<span class="num${mask}">${fmtUsd(r.remainAfter)}</span>`
-        : `<span class="num${mask}">${fmtIrtFull(r.remainAfter)}</span> ت`;
+      const amtHtml = `<span class="num${mask}">${fmtIrtFull(p.amount)}</span> تومان`;
+      const remHtml = `<span class="num${mask}">${fmtIrtFull(r.remainAfter)}</span> تومان`;
       return `<div class="tl-item">
           <span class="tl-node ${isLent ? "buy" : "sell"}"></span>
           <div class="tl-card">
@@ -6308,143 +6425,123 @@
     return `<div class="ap-tl">${rows}</div>`;
   }
 
-  function debtItemHtml(d, usdIrt, today, opts) {
+  function debtItemHtml(d, today, opts) {
     opts = opts || {};
     const mask = debtMask();
+    const dir = d.dir === "borrowed" ? "borrowed" : "lent";
+    const isLent = dir === "lent";
     const settled = debtIsSettled(d);
     const overdue = debtIsOverdue(d, today);
     const paid = debtPaid(d);
     const rem = debtRemaining(d);
     const progress = debtProgress(d);
-    const pct = Math.round(progress * 100);
-    const isLent = d.dir !== "borrowed";
-    const fx = Number(usdIrt) > 0 ? Number(usdIrt) : 0;
     const expanded = opts.forceExpanded === true ? true : (
       opts.forceCollapsed === true ? false : state.expandedDebtId === d.id
     );
-    const amtHtml = d.unit === "USD"
-      ? `<span class="num${mask}">${fmtUsd(d.amount)}</span>`
-      : `<span class="num${mask}">${fmtIrtFull(d.amount)}</span> <span class="unit">تومان</span>`;
-    let altAmt = "";
-    if (d.unit === "USD" && fx > 0) altAmt = `<span class="debt-alt"> ≈ <span class="num${mask}">${fmtIrtFull(d.amount * fx)}</span> تومان</span>`;
-    else if (d.unit !== "USD" && fx > 0) altAmt = `<span class="debt-alt"> ≈ <span class="num${mask}">${fmtUsd(d.amount / fx)}</span></span>`;
-    const remHtml = d.unit === "USD" ? `<span class="num${mask}">${fmtUsd(rem)}</span>` : `<span class="num${mask}">${fmtIrtFull(rem)}</span> تومان`;
-    const paidHtml = d.unit === "USD" ? `<span class="num${mask}">${fmtUsd(paid)}</span>` : `<span class="num${mask}">${fmtIrtFull(paid)}</span> تومان`;
+    const amtHtml = `<span class="num${mask}">${fmtIrtFull(d.amount)}</span> <span class="unit">تومان</span>`;
+    const badges = [];
+    if (settled) badges.push(`<span class="debt-badge settled"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>تسویه شد</span>`);
+    else if (overdue) badges.push(`<span class="debt-badge overdue">سررسید گذشته</span>`);
+    // Remaining is only a separate fact when part of the debt was repaid;
+    // for an untouched debt the top amount already IS the remaining.
+    const remLine = (!settled && paid > 0)
+      ? `<span class="debt-item-sub">مانده <strong><span class="num${mask}">${fmtIrtFull(rem)}</span> تومان</strong></span>`
+      : "";
     const meta = [];
     meta.push(`<span>قرض: <span class="num">${fmtShamsiDate(d.date)}</span></span>`);
     if (isValidYmd(d.dueDate)) {
       const od = overdue ? debtDaysOverdue(d, today) : 0;
       meta.push(`<span>سررسید: <span class="num">${fmtShamsiDate(d.dueDate)}</span>${od > 0 ? ` <span class="debt-od-txt">(${toFa(od)} روز گذشته)</span>` : ""}</span>`);
-    } else {
-      meta.push(`<span>بدون سررسید</span>`);
     }
     if (d.note) meta.push(`<span class="debt-note">${escapeHtml(d.note)}</span>`);
-    const badges = [`<span class="debt-badge ${isLent ? "lent" : "borrowed"}">${isLent ? "طلبکاری" : "بدهکاری"}</span>`];
-    if (settled) badges.push(`<span class="debt-badge settled"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>تسویه شد</span>`);
-    else if (overdue) badges.push(`<span class="debt-badge overdue">سررسید گذشته</span>`);
     const payLabel = isLent ? "دریافت شد" : "ثبت بازپرداخت";
     const payBtn = settled ? "" : `<button type="button" class="debt-act primary" data-pay-debt="${escapeHtml(d.id)}"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>${payLabel}</button>`;
     const chev = opts.forceExpanded ? "" : `<svg class="glyph debt-item-chev${expanded ? " open" : ""}" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>`;
     const toggleOpen = opts.forceExpanded ? "" : ` data-toggle-debt="${escapeHtml(d.id)}" aria-expanded="${expanded ? "true" : "false"}"`;
     const toggleTag = opts.forceExpanded ? "div" : "button type=\"button\"";
     const toggleClose = opts.forceExpanded ? "</div>" : "</button>";
+    const ring = debtRingHtml(progress, 34, opts.uid || ("row-" + d.id), dir, "", "xs");
     const timeline = expanded ? `<div class="debt-tl">${debtPaymentTimelineHtml(d, mask)}</div>` : "";
     return `<div class="debt-item${settled ? " is-settled" : ""}" data-debt-item="${escapeHtml(d.id)}">
         <${toggleTag} class="debt-item-toggle"${toggleOpen}>
-          <span class="debt-item-top">${badges.join("")}<span class="debt-item-amt">${amtHtml}</span>${chev}</span>
-          <span class="debt-item-sub">مانده <strong>${remHtml}</strong> از ${d.unit === "USD" ? `<span class="num">${fmtUsd(d.amount)}</span>` : `<span class="num">${fmtIrtFull(d.amount)}</span> تومان`} · بازپرداخت‌شده ${paidHtml}${altAmt}</span>
-          <span class="debt-item-progress">${debtProgressBarHtml(progress, isLent ? "lent" : "borrowed")}</span>
+          <span class="debt-item-top">
+            <span class="debt-item-amt">${amtHtml}</span>
+            ${ring}
+            ${chev}
+          </span>
+          ${badges.length ? `<span class="debt-item-badges">${badges.join("")}</span>` : ""}
+          ${remLine}
           <span class="debt-item-meta">${meta.join("")}</span>
         ${toggleClose}
         <div class="debt-item-actions">
           ${payBtn}
           <button type="button" class="debt-act" data-edit-debt="${escapeHtml(d.id)}"><svg class="glyph" aria-hidden="true"><use href="#glyph-edit"></use></svg>ویرایش</button>
           <button type="button" class="debt-act danger" data-del-debt="${escapeHtml(d.id)}"><svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>حذف</button>
-          ${opts.forceExpanded ? "" : `<span class="debt-item-pct">${toFa(pct)}٪ بازپرداخت</span>`}
         </div>
         ${timeline}
       </div>`;
   }
 
-  function debtPersonCardHtml(group, filter, usdIrt, today, opts) {
+  function debtPersonCardHtml(group, filter, today, opts) {
     opts = opts || {};
     const mask = debtMask();
+    const dir = sanitizeDebtFilter(filter);
     const list = Array.isArray(group.debts) ? group.debts : [];
-    const bucket = calcDebtBucket(list, usdIrt, today);
-    const lentB = calcDebtBucket(list.filter(d => d.dir !== "borrowed"), usdIrt, today);
-    const borrB = calcDebtBucket(list.filter(d => d.dir === "borrowed"), usdIrt, today);
-    const pct = Math.round(bucket.ratio * 100);
+    const bucket = calcDebtBucket(list, today);
     const gw = isNaN(group.overdueCount) ? 0 : group.overdueCount;
-    let mainAmt = "";
-    let mainCls = "";
-    if (filter === "lent") {
-      mainAmt = `<span class="num${mask}">${fmtIrtFull(lentB.remIrt)}</span> <span class="unit">تومان</span>`;
-      mainCls = " lent";
-    } else if (filter === "borrowed") {
-      mainAmt = `<span class="num${mask}">${fmtIrtFull(borrB.remIrt)}</span> <span class="unit">تومان</span>`;
-      mainCls = " borrowed";
-    } else {
-      const net = roundMoney(lentB.remIrt - borrB.remIrt);
-      const sign = net < 0 ? "-" : "";
-      mainAmt = `<span class="num${mask}">${sign}${fmtIrtFull(Math.abs(net))}</span> <span class="unit">تومان</span>`;
-      mainCls = net >= 0 ? " up" : " down";
-    }
-    let sub = `${toFa(group.openCount)} قرض باز` + (group.settledCount ? ` · ${toFa(group.settledCount)} تسویه‌شده` : "");
-    if (group.nextDue) sub += ` · سررسید ${fmtShamsiDate(group.nextDue)}`;
-    if (gw > 0) sub += ` · ${toFa(gw)} سررسید گذشته`;
-    if (filter === "all" && lentB.totalIrt > 0 && borrB.totalIrt > 0) {
-      sub += ` · طلب ${fmtIrtFull(lentB.remIrt)} · بدهی ${fmtIrtFull(borrB.remIrt)}`;
-    }
-    const items = list.map(d => debtItemHtml(d, usdIrt, today, opts)).join("");
+    const subParts = [];
+    if (group.openCount > 0) subParts.push(`${toFa(group.openCount)} قرض باز`);
+    if (group.settledCount > 0) subParts.push(`${toFa(group.settledCount)} تسویه‌شده`);
+    if (gw > 0) subParts.push(`${toFa(gw)} سررسید گذشته`);
+    const uidBase = opts.uid || ("pc-" + group.person);
+    const items = list.map((d, i) => debtItemHtml(d, today, { uid: uidBase + "-i" + i })).join("");
     return `<section class="debt-person-card" data-person-card="${escapeHtml(group.person)}">
-      <button type="button" class="debt-person-head" data-open-person="${escapeHtml(group.person)}">
+      <button type="button" class="debt-person-head" data-open-person="${escapeHtml(group.person)}" data-open-dir="${dir}">
         ${debtAvatarHtml(group.person)}
         <span class="debt-person-main">
           <span class="debt-person-name">${escapeHtml(group.person)}</span>
-          <span class="debt-person-sub">${sub}</span>
+          <span class="debt-person-amt ${dir}"><span class="num${mask}">${fmtIrtFull(bucket.remIrt)}</span> <span class="unit">تومان</span></span>
+          <span class="debt-person-sub">${subParts.join(" · ")}</span>
         </span>
-        <span class="debt-person-end">
-          <span class="debt-person-amt${mainCls}">${mainAmt}</span>
-          <span class="debt-person-rem">${filter === "all" ? "خالص" : "مانده"} · ${toFa(pct)}٪ بازپرداخت</span>
-        </span>
+        ${debtRingHtml(bucket.ratio, 46, uidBase, dir, "", "sm")}
+        <svg class="glyph debt-person-chev" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
       </button>
-      <div class="debt-person-progress">
-        <div class="debt-person-progress-meta"><span>بازپرداخت‌شده ${toFa(pct)}٪</span><span>کل <span class="num${mask}">${fmtIrtFull(bucket.totalIrt)}</span> · بازپرداخت <span class="num${mask}">${fmtIrtFull(bucket.paidIrt)}</span></span></div>
-        ${debtProgressBarHtml(bucket.ratio, filter === "borrowed" ? "borrowed" : "lent")}
-      </div>
       <div class="debt-items">${items}</div>
     </section>`;
   }
 
-  function renderDebtsList(debts, filter, usdIrt, today) {
+  function renderDebtsList(debts, filter, today) {
     const el = $("debtsList");
-    const list = Array.isArray(debts) ? debts : [];
+    const dir = sanitizeDebtFilter(filter);
+    const isLent = dir === "lent";
+    const list = (Array.isArray(debts) ? debts : []).filter(d => d && (d.dir === "borrowed" ? "borrowed" : "lent") === dir);
+    const addBtn = `<button type="button" class="btn btn-primary debts-add-btn" data-add-debt="1"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg><span>قرض جدید</span></button>`;
     if (!list.length) {
+      const msg = isLent
+        ? "هنوز قرضی که دادی ثبت نشده. با زدن «قرض جدید» اولین طلبکاری‌ات را ثبت کن تا مانده و تاریخچه بازپرداخت‌ها اینجا نمایش داده شود."
+        : "هنوز قرضی که گرفتی ثبت نشده. با زدن «قرض جدید» اولین بدهکاری‌ات را ثبت کن تا مانده و تاریخچه بازپرداخت‌ها اینجا نمایش داده شود.";
       el.innerHTML = `<section class="card"><div class="debt-empty">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-scale"></use></svg>
-        <p>هنوز قرضی ثبت نکرده‌اید. با زدن «قرض جدید» طلبکاری یا بدهکاری‌تان را ثبت کنید تا مانده، سررسید و تاریخچه بازپرداخت‌ها را ببینید.</p>
-        <button type="button" class="btn btn-primary btn-block" data-add-debt="1"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg><span>ثبت اولین قرض</span></button>
+        <p>${msg}</p>
+        <button type="button" class="btn btn-primary btn-block" data-add-debt="1"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg><span>ثبت قرض جدید</span></button>
       </div></section>`;
       return;
     }
-    const groups = groupDebts(list, filter, today);
-    if (!groups.length) {
-      el.innerHTML = `<section class="card"><div class="debt-empty"><p>در این بخش قرضی نیست. فیلتر را عوض کنید یا قرض جدید ثبت کنید.</p></div></section>`;
-      return;
-    }
+    const groups = groupDebts(list, dir, today);
     const openGroups = [];
     const settledGroups = [];
     for (const g of groups) {
       const openDebts = g.debts.filter(d => !debtIsSettled(d));
       const settledDebts = g.debts.filter(d => debtIsSettled(d));
-      if (openDebts.length) openGroups.push({ person: g.person, debts: openDebts, openCount: openDebts.length, settledCount: 0, overdueCount: openDebts.filter(d => debtIsOverdue(d, today)).length, nextDue: (function() { let n = null; for (const d of openDebts) if (isValidYmd(d.dueDate) && (!n || d.dueDate < n)) n = d.dueDate; return n; })() });
-      if (settledDebts.length) settledGroups.push({ person: g.person, debts: settledDebts, openCount: 0, settledCount: settledDebts.length, overdueCount: 0, nextDue: null });
+      if (openDebts.length) openGroups.push({ person: g.person, debts: openDebts, openCount: openDebts.length, settledCount: 0, overdueCount: openDebts.filter(d => debtIsOverdue(d, today)).length });
+      if (settledDebts.length) settledGroups.push({ person: g.person, debts: settledDebts, openCount: 0, settledCount: settledDebts.length, overdueCount: 0 });
     }
-    let html = "";
+    let html = `<div class="debt-section-head">
+        <span class="debt-section-title">افراد</span>
+        ${addBtn}
+      </div>`;
     if (openGroups.length) {
-      const openTotal = openGroups.reduce((n, g) => n + g.debts.length, 0);
-      html += `<div class="debt-section-head"><span class="debt-section-title">قرض‌های باز</span><span class="debt-section-meta">${toFa(openTotal)} قرض · ${toFa(openGroups.length)} نفر</span></div>`;
-      html += openGroups.map(g => debtPersonCardHtml(g, filter, usdIrt, today)).join("");
+      html += openGroups.map((g, i) => debtPersonCardHtml(g, dir, today, { uid: "o" + (isLent ? "l" : "b") + i })).join("");
     }
     if (settledGroups.length) {
       const settledTotal = settledGroups.reduce((n, g) => n + g.debts.length, 0);
@@ -6452,7 +6549,7 @@
         <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
         <span>تسویه‌شده‌ها</span><span class="count">${toFa(settledTotal)} قرض · ${toFa(settledGroups.length)} نفر</span>
       </button>`;
-      if (state.debtSettledOpen) html += settledGroups.map(g => debtPersonCardHtml(g, filter, usdIrt, today)).join("");
+      if (state.debtSettledOpen) html += settledGroups.map((g, i) => debtPersonCardHtml(g, dir, today, { uid: "s" + (isLent ? "l" : "b") + i })).join("");
     }
     el.innerHTML = html;
   }
@@ -6460,16 +6557,19 @@
   function renderDebts() {
     const debts = Array.isArray(state.debts) ? state.debts : [];
     const today = todayKey();
-    const usdIrt = debtUsdIrt();
-    const filter = state.debtFilter === "lent" || state.debtFilter === "borrowed" ? state.debtFilter : "all";
-    renderDebtsHero(debts, usdIrt, today);
-    renderDebtsChart(debts, filter, usdIrt, today);
-    renderDebtsList(debts, filter, usdIrt, today);
+    const filter = sanitizeDebtFilter(state.debtFilter);
+    state.debtFilter = filter;
+    applyDebtFilterUi();
+    renderDebtsHero(debts, filter, today);
+    renderDebtsChart(debts, filter, today);
+    renderDebtsList(debts, filter, today);
   }
 
   function setDebtFilter(filter) {
-    const f = filter === "lent" || filter === "borrowed" ? filter : "all";
+    const f = sanitizeDebtFilter(filter);
+    if (state.debtFilter !== f) state.debtSettledOpen = false;
     state.debtFilter = f;
+    try { localStorage.setItem(DEBT_FILTER_PREF_KEY, f); } catch (e) {}
     applyDebtFilterUi();
     renderDebts();
   }
@@ -6491,8 +6591,7 @@
     opts = opts || {};
     const existing = editId ? state.debts.find(d => d.id === editId) : null;
     state.debtEditingId = existing ? existing.id : null;
-    state.debtDir = existing ? existing.dir : (opts.dir === "borrowed" ? "borrowed" : (opts.dir === "lent" ? "lent" : (state.debtFilter === "borrowed" ? "borrowed" : "lent")));
-    state.debtUnit = existing ? existing.unit : "IRT";
+    state.debtDir = existing ? (existing.dir === "borrowed" ? "borrowed" : "lent") : (opts.dir === "borrowed" ? "borrowed" : (opts.dir === "lent" ? "lent" : sanitizeDebtFilter(state.debtFilter)));
     $("debtSheetTitle").textContent = existing ? "ویرایش قرض" : "قرض جدید";
     $("debtPerson").value = existing ? existing.person : (opts.person || "");
     $("debtAmount").value = existing ? fmtInputNum(existing.amount) : "";
@@ -6500,11 +6599,9 @@
     $("debtDueDate").value = existing && existing.dueDate ? existing.dueDate : "";
     $("debtNote").value = existing ? existing.note : "";
     $("btnDeleteDebt").classList.toggle("hidden", !existing);
-    $("debtPreviewLabel").textContent = existing && debtPaid(existing) > 0 ? "مانده پس از کسر بازپرداخت‌ها" : (existing ? "مبلغ ثبت‌شده" : "مبلغ ثبت‌شده");
     syncDateField("debtDate");
     syncDateField("debtDueDate");
     applyDebtDirUi();
-    applyDebtUnitUi();
     renderDebtPeopleChips(existing ? existing.person : "");
     updateDebtPreview();
     clearSelectionAroundOverlay();
@@ -6533,20 +6630,7 @@
     }
     const help = $("debtDirHelp");
     if (help) help.textContent = state.debtDir === "borrowed" ? "قرض گرفتم؛ این مبلغ را به این شخص بدهکارم." : "قرض دادم؛ این مبلغ را از این شخص طلبکارم.";
-    updateDebtPreview();
-  }
-
-  function applyDebtUnitUi() {
-    const seg = $("debtUnitSeg");
-    if (!seg) return;
-    seg.dataset.unit = state.debtUnit;
-    if (seg.querySelectorAll) {
-      seg.querySelectorAll("button").forEach(b => {
-        const on = (b.dataset && b.dataset.unit) === state.debtUnit;
-        b.classList.toggle("active", on);
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-    }
+    renderDebtPeopleChips($("debtPerson").value);
     updateDebtPreview();
   }
 
@@ -6554,21 +6638,12 @@
     const el = $("debtPreviewVal");
     const amt = parseNum($("debtAmount").value);
     const mask = debtMask();
-    const fx = debtUsdIrt();
     const existing = state.debtEditingId ? state.debts.find(d => d.id === state.debtEditingId) : null;
-    const labelEl = $("debtPreviewLabel");
-    if (labelEl) labelEl.textContent = existing && debtPaid(existing) > 0 ? "مانده پس از کسر بازپرداخت‌ها" : "مبلغ ثبت‌شده";
     if (!Number.isFinite(amt) || amt <= 0) { el.innerHTML = "—"; return; }
-    let html = "";
-    if (state.debtUnit === "USD") {
-      html = `<span class="num${mask}">${fmtUsd(amt)}</span>` + (fx > 0 ? ` <span class="text-quiet">≈ <span class="num${mask}">${fmtIrtFull(amt * fx)}</span> تومان</span>` : ` <span class="text-quiet">(نرخ دلار در دسترس نیست)</span>`);
-    } else {
-      html = `<span class="num${mask}">${fmtIrtFull(amt)}</span> تومان` + (fx > 0 ? ` <span class="text-quiet">≈ <span class="num${mask}">${fmtUsd(amt / fx)}</span></span>` : "");
-    }
+    let html = `<span class="num${mask}">${fmtIrtFull(amt)}</span> تومان`;
     if (existing && debtPaid(existing) > 0) {
       const rem = roundMoney(Math.max(0, amt - debtPaid(existing)));
-      const remTxt = state.debtUnit === "USD" ? fmtUsd(rem) : `<span class="num${mask}">${fmtIrtFull(rem)}</span> تومان`;
-      html += `<div class="debt-alt">مانده پس از کسر بازپرداخت‌ها: ${remTxt}</div>`;
+      html += `<div class="debt-alt">مانده پس از کسر بازپرداخت‌ها: <span class="num${mask}">${fmtIrtFull(rem)}</span> تومان</div>`;
     }
     el.innerHTML = html;
   }
@@ -6576,9 +6651,12 @@
   function renderDebtPeopleChips(current) {
     const wrap = $("debtPeopleChips");
     if (!wrap) return;
+    const dir = state.debtDir === "borrowed" ? "borrowed" : "lent";
     const names = [];
     for (const d of (state.debts || [])) {
-      if (d && d.person && names.indexOf(d.person) < 0) names.push(d.person);
+      if (!d || !d.person) continue;
+      if ((d.dir === "borrowed" ? "borrowed" : "lent") !== dir) continue;
+      if (names.indexOf(d.person) < 0) names.push(d.person);
     }
     if (!names.length) { wrap.innerHTML = ""; return; }
     const cur = String(current || "").trim();
@@ -6596,6 +6674,7 @@
     const dueDate = isValidYmd(dueRaw) ? dueRaw : null;
     if (dueDate && dueDate < date) { showToast("سررسید نمی‌تواند قبل از تاریخ قرض باشد"); return; }
     const note = String($("debtNote").value || "").trim().slice(0, 200);
+    const dir = state.debtDir === "borrowed" ? "borrowed" : "lent";
     const nowIso = new Date().toISOString();
     const debts = state.debts.slice();
     if (state.debtEditingId) {
@@ -6603,22 +6682,26 @@
       if (idx < 0) { showToast("قرض پیدا نشد"); return; }
       debts[idx] = Object.assign({}, debts[idx], {
         person: person,
-        dir: state.debtDir === "borrowed" ? "borrowed" : "lent",
-        unit: state.debtUnit === "USD" ? "USD" : "IRT",
+        dir: dir,
+        unit: "IRT",
         amount: roundMoney(amount),
         date: date,
         dueDate: dueDate,
         note: note,
         updatedAt: nowIso
       });
+      // Switch to the saved side so the edited debt stays in view.
+      state.debtFilter = dir;
+      try { localStorage.setItem(DEBT_FILTER_PREF_KEY, dir); } catch (e) {}
+      if (state.personPageName) state.personPageDir = dir;
       saveDebts(debts);
       showToast("قرض ویرایش شد");
     } else {
       debts.push({
         id: genId("d"),
         person: person,
-        dir: state.debtDir === "borrowed" ? "borrowed" : "lent",
-        unit: state.debtUnit === "USD" ? "USD" : "IRT",
+        dir: dir,
+        unit: "IRT",
         amount: roundMoney(amount),
         date: date,
         dueDate: dueDate,
@@ -6627,6 +6710,10 @@
         createdAt: nowIso,
         updatedAt: nowIso
       });
+      // Switch to the saved side so the user sees the debt they just added.
+      state.debtFilter = dir;
+      try { localStorage.setItem(DEBT_FILTER_PREF_KEY, dir); } catch (e) {}
+      if (state.personPageName) state.personPageDir = dir;
       saveDebts(debts);
       showToast("قرض ثبت شد");
     }
@@ -6642,12 +6729,12 @@
     const isLent = d.dir !== "borrowed";
     const mask = debtMask();
     $("payTitle").textContent = isLent ? "ثبت دریافت بازپرداخت" : "ثبت پرداخت بدهی";
-    $("payDebtLine").innerHTML = `${debtAvatarHtml(d.person)}<span>${escapeHtml(d.person)}</span><span class="text-quiet">· مانده: ${d.unit === "USD" ? `<span class="num${mask}">${fmtUsd(rem)}</span>` : `<span class="num${mask}">${fmtIrtFull(rem)}</span> ت`}</span>`;
+    $("payDebtLine").innerHTML = `${debtAvatarHtml(d.person)}<span>${escapeHtml(d.person)}</span><span class="text-quiet">· مانده: <span class="num${mask}">${fmtIrtFull(rem)}</span> تومان</span>`;
     $("payAmount").value = fmtInputNum(rem);
     $("payDate").value = todayKey();
     $("payNote").value = "";
     syncDateField("payDate");
-    $("payMaxHelp").innerHTML = `حداکثر تا کل مانده: ${d.unit === "USD" ? `<span class="num${mask}">${fmtUsd(rem)}</span>` : `<span class="num${mask}">${fmtIrtFull(rem)}</span> تومان`}`;
+    $("payMaxHelp").textContent = "حداکثر تا کل مانده";
     updatePayPreview();
     clearSelectionAroundOverlay();
     $("payBackdrop").classList.add("open");
@@ -6670,9 +6757,7 @@
     const rem = debtRemaining(d);
     if (amt > rem + 0.001) { el.innerHTML = `<span class="text-down">مبلغ بیشتر از مانده قرض است</span>`; return; }
     const after = roundMoney(Math.max(0, rem - amt));
-    el.innerHTML = d.unit === "USD"
-      ? `<span class="num${mask}">${fmtUsd(after)}</span>`
-      : `<span class="num${mask}">${fmtIrtFull(after)}</span> تومان`;
+    el.innerHTML = `<span class="num${mask}">${fmtIrtFull(after)}</span> تومان`;
   }
 
   function savePayment() {
@@ -6704,7 +6789,7 @@
     if (!d) return;
     state.debtConfirm = { type: "debt", debtId: debtId };
     $("debtConfirmTitle").textContent = "حذف قرض";
-    const amtTxt = d.unit === "USD" ? fmtUsd(d.amount) : fmtIrtFull(d.amount) + " تومان";
+    const amtTxt = fmtIrtFull(d.amount) + " تومان";
     $("debtConfirmText").innerHTML = `قرض <strong><span class="num${debtMask()}">${amtTxt}</span></strong> مربوط به <strong>${escapeHtml(d.person)}</strong> و همه بازپرداخت‌هایش حذف شود؟ این کار برگشت‌پذیر نیست.`;
     clearSelectionAroundOverlay();
     $("debtConfirmBackdrop").classList.add("open");
@@ -6718,7 +6803,7 @@
     if (!p) return;
     state.debtConfirm = { type: "payment", debtId: debtId, paymentId: payId };
     $("debtConfirmTitle").textContent = "حذف بازپرداخت";
-    const amtTxt = d.unit === "USD" ? fmtUsd(p.amount) : fmtIrtFull(p.amount) + " تومان";
+    const amtTxt = fmtIrtFull(p.amount) + " تومان";
     $("debtConfirmText").innerHTML = `بازپرداخت <strong><span class="num${debtMask()}">${amtTxt}</span></strong> مورخ <strong class="num">${fmtShamsiDate(p.date) || "بدون تاریخ"}</strong> از ${escapeHtml(d.person)} حذف شود؟`;
     clearSelectionAroundOverlay();
     $("debtConfirmBackdrop").classList.add("open");
@@ -6758,11 +6843,17 @@
     }
   }
 
-  function openPersonPage(person) {
+  function openPersonPage(person, dir) {
     const name = String(person || "").trim();
     if (!name) return;
     if (!state.debts.some(d => d.person === name)) return;
-    if (state.personPageName === name) return;
+    const wantDir = sanitizeDebtFilter(dir === undefined ? state.debtFilter : dir);
+    // Show only the side the card was opened from; if that person has no debt on
+    // that side, fall back to the side they do have debts in.
+    state.personPageDir = state.debts.some(d => d.person === name && (d.dir === "borrowed" ? "borrowed" : "lent") === wantDir)
+      ? wantDir
+      : (state.debts.some(d => d.person === name && d.dir === "borrowed") ? "borrowed" : "lent");
+    if (state.personPageName === name) { renderPersonPage(false); return; }
     if (!state.personPageName) {
       state.ppPushed = false;
       try {
@@ -6788,6 +6879,7 @@
     page.setAttribute("aria-hidden", "true");
     if (!state.assetPageId) document.body.classList.remove("asset-page-open");
     state.personPageName = null;
+    state.personPageDir = null;
   }
 
   function closePersonPage(opts) {
@@ -6800,79 +6892,72 @@
     }
   }
 
+  // Person detail page: one side only (the side it was opened from), no net.
   function renderPersonPage(preserveScroll) {
     const page = $("personPage");
     const name = state.personPageName;
     if (!name) return;
-    const list = state.debts.filter(d => d.person === name);
+    const dir = sanitizeDebtFilter(state.personPageDir || state.debtFilter);
+    state.personPageDir = dir;
+    const isLent = dir === "lent";
+    const list = state.debts.filter(d => d.person === name && (d.dir === "borrowed" ? "borrowed" : "lent") === dir);
     if (!list.length) { closePersonPageNow(); return; }
     const today = todayKey();
-    const usdIrt = debtUsdIrt();
     const mask = debtMask();
     const scrollTop = preserveScroll ? page.scrollTop : 0;
-    const all = calcDebtBucket(list, usdIrt, today);
-    const lent = calcDebtBucket(list.filter(d => d.dir !== "borrowed"), usdIrt, today);
-    const borrowed = calcDebtBucket(list.filter(d => d.dir === "borrowed"), usdIrt, today);
-    const pct = Math.round(all.ratio * 100);
+    const bucket = calcDebtBucket(list, today);
     const openDebts = list.filter(d => !debtIsSettled(d)).sort(compareDebts);
     const settledDebts = list.filter(d => debtIsSettled(d)).sort(compareDebts);
-    const net = roundMoney(lent.remIrt - borrowed.remIrt);
-    const netSign = net < 0 ? "-" : "";
-    const fx = Number(usdIrt) > 0 ? Number(usdIrt) : 0;
+    const metaParts = debtMetaParts(list, bucket, { skipPeople: true });
+    const totalLabel = isLent ? "کل قرض‌داده‌شده" : "کل قرض‌گرفته‌شده";
+    const paidLabel = isLent ? "دریافت‌شده" : "پرداخت‌شده";
     $("ppTopName").textContent = name;
-    $("ppTopSub").textContent = `${toFa(list.length)} قرض · ${toFa(all.openCount)} باز`;
+    $("ppTopSub").textContent = isLent ? "طلبکاری" : "بدهکاری";
     const hero = `<section class="card ap-card">
       <div class="debt-pp-head">
         ${debtAvatarHtml(name)}
-        <div style="min-width:0">
+        <div class="debt-pp-id">
           <div class="debt-pp-name">${escapeHtml(name)}</div>
-          <div class="debt-pp-sub">${toFa(all.openCount)} قرض باز · ${toFa(all.settledCount)} تسویه‌شده${all.overdueCount ? ` · ${toFa(all.overdueCount)} سررسید گذشته` : ""}</div>
+          <div class="debt-pp-sub">${metaParts.join(" · ")}</div>
         </div>
       </div>
-      <div class="debt-pp-stats">
-        <div class="debt-stat debt-stat-lent">
-          <span class="debt-stat-l">طلبکاری (مانده)</span>
-          <span class="debt-stat-v"><span class="num${mask}">${fmtIrtFull(lent.remIrt)}</span> <span class="unit">تومان</span></span>
-          <span class="debt-stat-s">کل <span class="num${mask}">${fmtIrtFull(lent.totalIrt)}</span> · دریافت‌شده <span class="num${mask}">${fmtIrtFull(lent.paidIrt)}</span></span>
+      <div class="debt-hero-top debt-pp-top">
+        <div class="debt-hero-main">
+          <span class="debt-hero-l">مانده</span>
+          <span class="debt-hero-amt ${dir}"><span class="num${mask}">${fmtIrtFull(bucket.remIrt)}</span> <span class="unit">تومان</span></span>
         </div>
-        <div class="debt-stat debt-stat-borrowed">
-          <span class="debt-stat-l">بدهکاری (مانده)</span>
-          <span class="debt-stat-v"><span class="num${mask}">${fmtIrtFull(borrowed.remIrt)}</span> <span class="unit">تومان</span></span>
-          <span class="debt-stat-s">کل <span class="num${mask}">${fmtIrtFull(borrowed.totalIrt)}</span> · پرداخت‌شده <span class="num${mask}">${fmtIrtFull(borrowed.paidIrt)}</span></span>
-        </div>
+        ${debtRingHtml(bucket.ratio, 76, "pp-" + dir, dir, "بازپرداخت", "lg")}
       </div>
-      <div class="debt-hero-foot">
-        <div class="debt-ring-box">
-          ${debtRingSvg(all.ratio, 72, "P")}
-          <div class="debt-ring-center"><strong class="num">${toFa(pct)}٪</strong><span>بازپرداخت</span></div>
+      <div class="debt-hero-stats">
+        <div class="debt-stat">
+          <span class="debt-stat-l">${totalLabel}</span>
+          <span class="debt-stat-v"><span class="num${mask}">${fmtIrtFull(bucket.totalIrt)}</span> <span class="unit">تومان</span></span>
         </div>
-        <div class="debt-hero-foot-main">
-          <div>خالص (طلب − بدهی): <strong class="${net >= 0 ? "text-up" : "text-down"}"><span class="num${mask}">${netSign}${fmtIrtFull(Math.abs(net))}</span> تومان</strong></div>
-          <div>کل قرض‌ها <span class="num${mask}">${fmtIrtFull(all.totalIrt)}</span> · بازپرداخت‌شده <span class="num${mask}">${fmtIrtFull(all.paidIrt)}</span></div>
-          ${fx > 0 ? `<div class="debt-hero-foot-row"><span>≈ طلب‌کاری <span class="num${mask}">${fmtUsd(lent.remIrt / fx)}</span></span><span>بدهکاری <span class="num${mask}">${fmtUsd(borrowed.remIrt / fx)}</span></span></div>` : ""}
+        <div class="debt-stat">
+          <span class="debt-stat-l">${paidLabel}</span>
+          <span class="debt-stat-v"><span class="num${mask}">${fmtIrtFull(bucket.paidIrt)}</span> <span class="unit">تومان</span></span>
         </div>
       </div>
       <div class="debt-pp-actions">
         <button type="button" class="btn btn-primary" style="flex:1" data-add-debt-person="${escapeHtml(name)}"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg><span>قرض جدید برای این شخص</span></button>
       </div>
     </section>`;
-    const chartSvg = debtChartHtml(list, "all", usdIrt, today);
+    const chartSvg = debtChartHtml(list, dir, today);
     const chartCard = `<section class="card ap-card">
       <div class="card-head">
-        <h2 class="card-title">روند مانده این شخص</h2>
+        <h2 class="card-title">${isLent ? "روند طلبکاری" : "روند بدهکاری"}</h2>
         <span class="card-meta">تومان · تاریخ شمسی</span>
       </div>
-      <div class="debt-legend"><span><i class="lg-line lent"></i>مانده طلبکاری</span><span><i class="lg-line borrowed"></i>مانده بدهکاری</span></div>
-      <div class="debts-chart">${chartSvg || `<div class="debt-chart-empty"><svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg><div>تاریخ قرض یا بازپرداخت معتبر برای نمودار ثبت نشده است.</div></div>`}</div>
+      <div class="debt-legend">${debtLegendHtml(dir)}</div>
+      <div class="debts-chart">${chartSvg || `<div class="debt-chart-empty"><svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg><div>برای نمایش نمودار، تاریخ قرض یا بازپرداخت معتبر ثبت کنید.</div></div>`}</div>
     </section>`;
     let openCard = "";
     if (openDebts.length) {
       openCard = `<section class="card ap-card">
         <div class="card-head">
           <h2 class="card-title">قرض‌های باز</h2>
-          <span class="card-meta">${toFa(openDebts.length)} قرض</span>
         </div>
-        <div class="debt-items debt-items-page">${openDebts.map(d => debtItemHtml(d, usdIrt, today, { forceExpanded: true })).join("")}</div>
+        <div class="debt-items debt-items-page">${openDebts.map((d, i) => debtItemHtml(d, today, { forceExpanded: true, uid: "pp-o-" + i })).join("")}</div>
       </section>`;
     } else {
       openCard = `<section class="card ap-card"><div class="debt-empty" style="padding:10px 0 2px"><p style="margin:0">همه قرض‌های این شخص تسویه شده است.</p></div></section>`;
@@ -6882,9 +6967,8 @@
       settledCard = `<section class="card ap-card">
         <div class="card-head">
           <h2 class="card-title">تسویه‌شده‌ها</h2>
-          <span class="card-meta">${toFa(settledDebts.length)} قرض</span>
         </div>
-        <div class="debt-items debt-items-page">${settledDebts.map(d => debtItemHtml(d, usdIrt, today, { forceExpanded: true })).join("")}</div>
+        <div class="debt-items debt-items-page">${settledDebts.map((d, i) => debtItemHtml(d, today, { forceExpanded: true, uid: "pp-s-" + i })).join("")}</div>
       </section>`;
     }
     $("ppBody").innerHTML = hero + chartCard + openCard + settledCard;
@@ -6912,11 +6996,11 @@
       return;
     }
     const personBtn = target.closest("[data-open-person]");
-    if (personBtn) { openPersonPage(personBtn.getAttribute("data-open-person")); return; }
+    if (personBtn) { openPersonPage(personBtn.getAttribute("data-open-person"), personBtn.getAttribute("data-open-dir") || undefined); return; }
     const addPerson = target.closest("[data-add-debt-person]");
-    if (addPerson) { openDebtSheet(null, { person: addPerson.getAttribute("data-add-debt-person") }); return; }
+    if (addPerson) { openDebtSheet(null, { person: addPerson.getAttribute("data-add-debt-person"), dir: state.personPageDir || state.debtFilter }); return; }
     const addDebt = target.closest("[data-add-debt]");
-    if (addDebt) { openDebtSheet(null); return; }
+    if (addDebt) { openDebtSheet(null, { dir: state.debtFilter }); return; }
     const settledTog = target.closest("[data-toggle-settled]");
     if (settledTog) {
       state.debtSettledOpen = !state.debtSettledOpen;
@@ -8445,7 +8529,6 @@
   });
 
   // Debts & loans (طلب و بدهی)
-  $("btnAddDebt").addEventListener("click", () => openDebtSheet(null));
   $("debtFilterSeg").addEventListener("click", e => {
     const b = e.target && e.target.closest ? e.target.closest("button[data-filter]") : null;
     if (!b) return;
@@ -8456,12 +8539,6 @@
     if (!b) return;
     state.debtDir = b.getAttribute("data-dir") === "borrowed" ? "borrowed" : "lent";
     applyDebtDirUi();
-  });
-  $("debtUnitSeg").addEventListener("click", e => {
-    const b = e.target && e.target.closest ? e.target.closest("button[data-unit]") : null;
-    if (!b) return;
-    state.debtUnit = b.getAttribute("data-unit") === "USD" ? "USD" : "IRT";
-    applyDebtUnitUi();
   });
   $("debtPeopleChips").addEventListener("click", e => {
     const chip = e.target && e.target.closest ? e.target.closest("[data-pick-person]") : null;
@@ -8507,7 +8584,7 @@
   $("debtConfirmYes").addEventListener("click", confirmDebtYes);
   $("ppBack").addEventListener("click", () => closePersonPage());
   $("ppAddDebt").addEventListener("click", () => {
-    if (state.personPageName) openDebtSheet(null, { person: state.personPageName });
+    if (state.personPageName) openDebtSheet(null, { person: state.personPageName, dir: state.personPageDir || state.debtFilter });
   });
   $("debtsList").addEventListener("click", handleDebtAreaClick);
   $("ppBody").addEventListener("click", handleDebtAreaClick);

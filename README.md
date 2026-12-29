@@ -9,7 +9,7 @@ Built as a static PWA — it runs entirely in the browser and can be installed o
 - **Portfolio tab** — total value in Toman or USD, 24h change, key-rate tickers with 7-day sparklines, holdings list, allocation donut, privacy blur toggle.
 - **Live markets tab** — searchable list of gold, coins, fiat and crypto with 7-day sparklines.
 - **Converter & tools tab** — instant converter, gold/coin bubble (intrinsic value) calculator, saved daily value history chart, JSON backup export/import, clear all.
-- **Debts & loans tab (طلب و بدهی)** — receivables (قرض دادم) and payables (قرض گرفتم) per person, in Toman or USD, with due dates, partial/full repayment history, overdue badges, settlement, rest-of-balance and cumulative-repaid line charts over time, per-person history page, and totals/net summary.
+- **Debts & loans tab (طلب و بدهی)** — two fully separate views: receivables (طلبکاری‌ها — قرض دادم) and payables (بدهکاری‌ها — قرض گرفتم), per person, in Toman only, with due dates, partial/full repayment history, overdue badges, settlement, rest-of-balance and cumulative-repaid line charts over time, circular repayment rings, and a per-person history page. Lent and borrowed are never netted against each other.
 
 ## Data sources (all fetched directly from the browser, public CORS APIs)
 
